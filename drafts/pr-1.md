@@ -123,3 +123,54 @@ The largest unlisted-branch bound at 42 comes within
 The next level requires another exclusion argument or more
 chain terms. The finite method gives a baseline for a
 uniform argument and leaves m from 43 onward to address.
+
+## Necessary cost of a primitive pencil
+
+Use the inclusion of each projection in the same polygon at
+its own radial tip. The displacement splits into an affine
+part and a Cauchy transform of mass at most 1.03 times the
+log-height deficit. Moving the radial tip to balance only
+changes the positions used by the common collar estimate.
+In the collar test, use the logarithm of the ratio of the
+two colors at the ends of the relevant interval. A change
+less than pi along the short straight link retains the
+inverse branch over the slit plane. This avoids estimating
+the whole derivative of the rational map.
+
+For m at least 38, an odd primitive maximum therefore
+requires a log-height advantage of more than 1/(260(m+2)).
+Combining even very coarse height and price bounds already
+gives an effective polynomial-size endpoint. Improve the
+price by working in the circular domain at an upper tip.
+After opening the slit and mapping the half-disk onto the
+half-plane, compare the upper arc with the semicircle on
+[0,2]. The left and right ends of the lower arc are then
+at -2 and 0. For the two new disks of a split one can use
+the exact mapping obtained by inversion at their tangency,
+followed by a cosine. The first sine coefficient evaluates
+the average remaining height.
+
+## Grouping the intermediate orders
+
+The chain charges and the positive minimum excess at each size
+give both a mandatory subtree and a possible supertree. For a
+specified vertex its position is monotone under all refinements
+on either side, in opposite senses. Extremal positions can
+therefore be computed by two sweeps. For an ear use also the
+largest possible pruned position of the endpoint in the
+desired direction. All further vertices move by at most that
+endpoint's displacement or by an integrated velocity bound.
+Branch only on those optional splits whose treatment as
+simultaneously available makes the angular sum too large.
+A pressure bound can also charge those optional incidences
+against the permitted loss of the near-optimal tree.
+
+For larger systems the Jacobian in the positions with
+the two scales fixed has a rank-two commutator with the
+diagonal of the marks. The inverse has the same property.
+Check a proposed inverse using just two products with column
+vectors and its diagonal residual, then solve for the two
+scale corrections from the endpoint equations. This should
+permit a quadratic rather than cubic cost per certified box.
+The grouping and the accelerated solver still need rigorous
+replays.
