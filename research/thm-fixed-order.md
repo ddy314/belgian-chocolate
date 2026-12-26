@@ -123,3 +123,9 @@ task, nor for writing a minimal polynomial of the answer, is
 asserted. With specified absolute precision $\epsilon$, the
 candidate list gives an $\exp(o(n))\operatorname{poly}(1/\epsilon)$
 bit-time algorithm, including the finitely many direct cases.
+
+For the stronger precision bounds see [T-EXACT-BITS](thm-exact-bits.md).
+There the dependence on $1/\epsilon$ is reduced to a polynomial
+in its bit length, with the same candidate generation. A separate
+algebraic separation estimate gives total bit time $2^{O(n)}$
+for exact selection, including all equality decisions.

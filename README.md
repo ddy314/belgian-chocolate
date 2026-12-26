@@ -29,8 +29,12 @@ uses [subexponential candidate generation](research/thm-tree-search.md)
 and a polynomial-time enclosure in the order. For a prescribed
 width $2^{-p}$ there is a separate [dynamic program](research/thm-profile-search.md)
 using $\operatorname{poly}(\log(n+1))\exp(O(p^4))$ bit operations.
-The exact search bound counts algebraic comparisons. It does
-not bound the bit cost of each such comparison by a polynomial.
+At high precision [each tree](research/thm-tree-bits.md) takes
+polynomial bit time in $n,p$. There are at most
+$\exp(O(n^{767/768}\log n))$ candidates to compare.
+[Exact selection](research/thm-exact-bits.md) including ties has
+a $2^{O(n)}$ bit bound. Whether the total bit cost can be made
+subexponential remains open.
 
 ## Structure and parity
 
@@ -70,7 +74,9 @@ The [formula for $\mathcal C$](research/main-asymptotic.md)
 combines a universal half-plane capacity integral with the geometry
 of the [unrestricted domain](research/thm-global.md). It admits
 [certified evaluation](research/lem-constant-evaluation.md) independently
-of the finite thresholds. There is a [power remainder](research/thm-power-saving.md)
+of the finite thresholds. The [geometric factor](research/thm-circular-bits.md)
+takes polynomial bit time in the requested number of bits.
+There is a [power remainder](research/thm-power-saving.md)
 in the first two limits and a [sharp local length law](research/thm-rational-law.md)
 at rational vertices of optimal trees.
 

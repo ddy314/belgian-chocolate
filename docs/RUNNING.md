@@ -68,6 +68,14 @@ the normalization of the Green flux on the shrinking semicircle.
 For the [fixed-order procedure](../research/main-fixed-order.md),
 distinguish description size, generation of candidates, precision
 cost and the cost of comparing two exact algebraic selectors.
+For [high precision](../research/thm-exact-bits.md), check the
+discarded channel probabilities, continuation across each
+individual slit bank, the overlap errors and the bound on the
+harmonic measure of the top edge. For [separation](../research/lem-tree-separation.md),
+check the triangular coefficient system and the highest power
+of the deformation parameter's reciprocal in the characteristic
+polynomial. Only the precision bound is needed at run time.
+
 The algorithms in these proofs are mathematical constructions.
 The launcher implements none of the proposed search algorithms.
 

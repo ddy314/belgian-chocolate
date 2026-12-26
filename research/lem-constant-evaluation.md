@@ -116,6 +116,11 @@ as well.
 
 ## Circular quantities
 
+The following elementary argument uses only low-accuracy grid
+estimates. For a faster method, [T-CIRCULAR-BITS](thm-circular-bits.md)
+uses one slit bank and gives polynomial time in the number of
+bits for this part.
+
 Use [L-EVALUATE](lem-harmonic-evaluation.md) for $s_\infty$.
 The balanced tip $H$ can be bracketed to width $\epsilon$ in
 time polynomial in $1/\epsilon$ as well. Here are details to

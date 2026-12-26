@@ -26,7 +26,10 @@ at zero, missing degrees and both gain signs are covered.
 | Exact description at any cap | [One polynomial system](thm-common-selector.md#size-and-interpretation) with $O(n^2)$ arithmetic gates and no pattern list |
 | Additive error $O(n^{-1-1/384})$ | [Polynomial bit time in $n$](thm-power-saving.md#error-in-the-finite-search) |
 | Certified width $2^{-p}$ | [Dynamic programming](thm-profile-search.md) in $\operatorname{poly}(\log(n+1))\exp(O(p^4))$ bit operations |
+| One tree and its normalized controller to $p$ bits | [Polynomial bit time in $n,p$](thm-tree-bits.md) |
+| Certified width $2^{-p}$ at high precision | [Candidate evaluation](thm-exact-bits.md) in $\exp(O(n^{767/768}\log n))\operatorname{poly}(n,p)$ bit operations |
 | Exact maximum of uniquely specified tree values | [Subexponential generation](thm-tree-search.md) and [explicit bound](thm-power-saving.md) $\exp(O(n^{767/768}\log n))$ on the number of exact comparisons, with direct elimination only at bounded odd orders |
+| Exact selection with ties, including precision | [Singly exponential bit bound](thm-exact-bits.md#resolving-equality) $2^{O(n)}$ |
 
 The [cost convention](thm-fixed-order.md#cost-conventions)
 distinguishes representing the exact answer, comparing algebraic
@@ -63,6 +66,14 @@ quantifier elimination.
    gives a short description of the transmitted values.
    [Match successive intervals](thm-profile-search.md#matching-successive-intervals)
    by reachability, retaining the least number of leaves.
+5. For high precision on an individual tree, [truncate the
+   channels](lem-cusp-cover.md) and [fit local harmonic
+   polynomials](lem-harmonic-bits.md). Their overlap estimates
+   control the error by the maximum principle. Recover the
+   [real marks and coefficients](thm-tree-bits.md) from the
+   separate exit probabilities. A [quadratic polynomial
+   system and deformation](lem-tree-separation.md) give a
+   sufficient precision even for certifying equality.
 
 ## Obstructions
 
@@ -75,7 +86,8 @@ and changing boundary labels by separate estimates.
 
 ## Next Steps
 
-Bound the bit cost of exact comparison between two ordered
-tree values in terms of their sizes. Is there an effective
-separation estimate for the best distinct values, or a way to
-compare them directly from the two triangulations?
+Can the [precision bound](lem-tree-separation.md#a-uniform-comparison-precision)
+be reduced to $2^{o(n)}$ bits for the screened candidates?
+That would give a subexponential bit bound for the full exact
+selection. A direct comparison from triangulations could also
+bypass worst-case algebraic separation.

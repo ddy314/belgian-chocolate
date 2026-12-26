@@ -27,7 +27,9 @@ Here $\alpha=\delta^*/\sqrt{1-(\delta^*)^2}$, $c>1$ is the
 [marked slit tip](lem-tip-weights.md), and $\kappa$ is a
 [universal integral](def-cell-energy.md) independent of the
 plant. The formula has [rational enclosures](lem-constant-evaluation.md)
-to arbitrary precision. The [elementary bounds](lem-flat-bounds.md)
+to arbitrary precision. The [geometric factor](thm-circular-bits.md)
+$\delta^* J^2/2$ can be evaluated in time polynomial in the
+number of precision bits. The [elementary bounds](lem-flat-bounds.md)
 give $3/\pi\le\kappa\le3\sqrt2/\pi$.
 
 The [marginal law](thm-increment-limit.md) gives
