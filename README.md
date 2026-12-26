@@ -50,7 +50,11 @@ subexponential remains open.
   in total. From order nine a [second rule on the same polygon](research/thm-odd-tree.md)
   determines all boundary multiplicities at primitive maxima.
 * Every even order improves strictly on its predecessor. The
-  [first tie is at nine](research/thm-nine.md). For all sufficiently
+  [first tie is at nine](research/thm-nine.md), followed by ties
+  at [11, 13, 15, 17 and 19](research/thm-odd-nineteen.md).
+  The proof bounds the [motion of the roots](research/lem-odd-displacement.md)
+  on a [simplex of maps](research/thm-component-simplex.md).
+  For all sufficiently
   large $m$ one has [$\delta_{2m+1}^*=\delta_{2m}^*$](research/thm-odd-plateau.md),
   and all relaxed maximizers there are [even maximizers times
   a common factor of degree at most one](research/thm-odd-equality.md).

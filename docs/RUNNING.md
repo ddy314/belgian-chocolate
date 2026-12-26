@@ -52,6 +52,23 @@ size-five table, then four determinant systems. Check
 the exact divisions, all discriminant degrees, the signs after
 the interval transformation and the two gcds in the cubic field.
 Each step includes instructions for reproduction in the proof.
+For the [independent eleven-cap determinant route](../research/thm-eleven.md)
+check the [ranges](../research/lem-eleven-ranges.md), then
+the [Bernstein signs](../research/lem-eleven-signs.md) and
+the phase exclusions at the three remaining boxes.
+
+The [common calculation for the odd orders from nine to nineteen](../research/thm-odd-nineteen.md)
+starts from the same even centers. Check the preceding threshold
+against every row to recover 52 trees. For the chosen colors use
+the last slot before the target in the specified direction. This
+can be in a neighboring run. There are 143 ordinary axes,
+51 limits by ear insertion and 25 samples with two open gaps.
+For the latter check **both** the prescribed position and the
+other target in the split list. The smallest difference between
+distinct group positions in a full-degree certificate exceeds
+$10^{-12}$. The maximum ceiling in the last table is 9732.
+All these replay instructions are independent of the launcher.
+
 For the [greedy counterexample](../research/fail-greedy.md)
 compare all 3,321 one-step refinements of the successive
 prefixes and the two alternative refinements. Use the second

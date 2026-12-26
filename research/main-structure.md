@@ -20,7 +20,8 @@ is [sharp at every improving odd cap](thm-odd-structure.md).
 From order nine both parities use the same polygon. The
 [odd rule](thm-odd-tree.md) leaves one moving root per vertex
 in a pair of projections. The first odd tie is
-[at cap nine](thm-nine.md). For [all sufficiently large orders](thm-odd-plateau.md)
+[at cap nine](thm-nine.md) and [each odd order through
+nineteen](thm-odd-nineteen.md) from there is a tie. For [all sufficiently large orders](thm-odd-plateau.md)
 one has $\delta_{2m+1}^*=\delta_{2m}^*$, with
 [all extremizers classified](thm-odd-equality.md).
 
@@ -80,6 +81,16 @@ For odd caps use the following complementary arguments.
   determines the common tree. [Cancellation](lem-pencil-cancellation.md)
   forces an even multiple. Otherwise [one moving root per run](lem-moving-root.md)
   and [signed stationarity](thm-odd-tree.md) fix the multiplicities.
+- Above the preceding even level the whole component is a
+  [cone on a simplex](thm-component-simplex.md). On the face
+  fixing the endpoints the [joint mark bound](lem-mark-frontier.md)
+  controls the displacement of several roots at once. Use the
+  [displacement test](lem-odd-displacement.md) and
+  [ear limits](lem-ear-insertion.md) for a common proof of the
+  [first six ties](thm-odd-nineteen.md). Independent determinant
+  proofs are available at [nine](thm-nine.md) and
+  [eleven](thm-eleven.md). The latter uses
+  [one-gap bounds](lem-one-gap.md) on the fixed clusters.
 - [Develop the two maps](lem-component-domain.md) into a common
   half-plane. For a sufficiently small even increment
   [boundary displacement](lem-inclusion-motion.md) and a
@@ -98,6 +109,6 @@ particular [reported configuration](index-candidates.md).
 ## Next Steps
 
 Determine the last improving odd order. Do all odd caps starting
-at nine tie the preceding even cap? The first tie and the
-[explicit eventual range](lem-split-upper.md#an-effective-range)
+at nine tie the preceding even cap? The [six ties](thm-odd-nineteen.md)
+and the [explicit eventual range](lem-split-upper.md#an-effective-range)
 do not by themselves exclude isolated later improvements.

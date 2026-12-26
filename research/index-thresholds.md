@@ -32,9 +32,15 @@ the numerator degree to $n$. The first four constants coincide with
 the constant-numerator values in [Ji, Wang and Yu](../docs/REFERENCES.md#jwy),
 §6. The proofs here include arbitrary numerator degrees.
 
-## Higher even orders through twenty
+## Orders ten through twenty
 
-These rows use the [computer-assisted comparison](thm-even-twenty.md).
+The [even comparison](thm-even-twenty.md) and the
+[odd displacement proof](thm-odd-nineteen.md) give the same
+threshold for both orders on each paired row. The listed
+witness works unchanged at both caps. At an odd cap here
+one may multiply it by any common quasi-stable polynomial
+of degree one. For a separate proof of the first pair see
+[order eleven](thm-eleven.md).
 For an exact selector take the indicated [ordered factors](thm-tree-factors.md)
 with exponent $q$ at zero in $L$ and $\alpha\ge3$.
 The order of letters is the decreasing order of the positive root
@@ -42,11 +48,11 @@ parameters. The proof includes both signs of the gain.
 
 | Cap | Ordered factors | $q$ | Approximation | Witness degrees $(x,y,z)$ |
 |---:|---|---:|---:|---|
-| 10 | L1H3K2H1 | 5 | 0.97449930 | $(10,4,12)$ |
-| 12 | H1L2H3K2H1 | 5 | 0.97647435 | $(12,4,14)$ |
-| 14 | H1L2H3K2H2K1 | 6 | 0.97838377 | $(14,6,16)$ |
-| 16 | H1L2H3K2H2K2H1 | 7 | 0.97943845 | $(16,8,18)$ |
-| 18 | L1H2L2H3K2H2K2H1 | 7 | 0.98023453 | $(18,8,20)$ |
+| 10, 11 | L1H3K2H1 | 5 | 0.97449930 | $(10,4,12)$ |
+| 12, 13 | H1L2H3K2H1 | 5 | 0.97647435 | $(12,4,14)$ |
+| 14, 15 | H1L2H3K2H2K1 | 6 | 0.97838377 | $(14,6,16)$ |
+| 16, 17 | H1L2H3K2H2K2H1 | 7 | 0.97943845 | $(16,8,18)$ |
+| 18, 19 | L1H2L2H3K2H2K2H1 | 7 | 0.98023453 | $(18,8,20)$ |
 | 20 | L1H2L2H3K2H2K2H2K1 | 8 | 0.98087272 | $(20,10,22)$ |
 
 At twelve and twenty the [witness certificates](con-improvements.md)
@@ -65,7 +71,7 @@ witness replaces the final two steps of the greedy path.
 ## Arbitrary orders
 
 The [fixed-order procedure](thm-fixed-order.md) gives exact
-algebraic selectors at every cap. The [first plateau](thm-nine.md)
+algebraic selectors at every cap. The [first six plateaus](thm-odd-nineteen.md)
 and the [eventual plateaus](thm-odd-plateau.md) are separate
 results. The latter theorem does not identify the last odd
 improvement. At any odd cap the [common selector](thm-common-selector.md)

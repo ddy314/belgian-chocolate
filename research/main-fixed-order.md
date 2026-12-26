@@ -44,14 +44,17 @@ quantifier elimination.
    at every smaller parameter. For the endpoint use the
    [parity selector](thm-common-selector.md) directly or the
    [colored polygon](thm-tree-factors.md) at even orders.
-2. For odd orders first try the [rational gap test](thm-fixed-order.md#the-exact-selection)
+2. Use the [threshold table](index-thresholds.md) through twenty.
+   For other odd orders first try the [rational gap test](thm-fixed-order.md#the-exact-selection)
    on two neighboring even orders. It succeeds eventually by
    the [plateau theorem](thm-odd-plateau.md). An
    [unconditional cutoff](lem-split-upper.md#an-effective-range)
    also works. At other orders the same three-list selector
    decides the answer, including equality. The
    [odd polygon rule](thm-odd-tree.md) is an alternative for
-   analyzing individual configurations from cap nine.
+   analyzing individual configurations from cap nine. The
+   [mark displacement criterion](lem-odd-displacement.md)
+   can exclude whole trees using one or two gaps at a time.
 3. To screen the even candidates, minimize a
    [priced submodular cost](lem-priced-oracle.md) at neighboring
    prices. The [price limit](thm-price-limit.md) controls the
