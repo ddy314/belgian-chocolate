@@ -11,7 +11,9 @@ requires: [D-FIBERS, L-VARIATION, L-FACE, T-TREE, T-EIGHT, T-LIFT-EQUALITY]
 
 This gives a finite algebraic use of the [tree formula](thm-tree.md).
 One can specify all the systems without evaluating a conformal map.
-Take $m\ge2$ and list the partition vertices from zero to one.
+For $m=1$ the sole tree has $H=K=1$ and $L=u^2$ by direct
+comparison at $4\delta^2-2=1$. For the polygon construction take
+$m\ge2$ and list the partition vertices from zero to one.
 
 ## The rule
 
