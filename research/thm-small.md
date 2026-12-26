@@ -38,10 +38,12 @@ $D(1+T)=1$, so $K=T$. In both cases the indicated triples satisfy
 Write $x=\sum x_j s^j$ with coefficients extended by zero. Summing
 the plant identity through index $j$ over indices of the same parity
 as $j$ gives
+
 $$
 x_j+2\sum_{k\ge1}x_{j-2k}\ \ge\
 2\delta\sum_{k\ge0}x_{j-1-2k}.
 $$
+
 The slack is $y_j+\sum_{k\ge0}z_{j-2k}$. At cap one this gives
 $x_1\ge2\delta x_0$ and $x_0\ge\delta x_1$, hence
 $\delta\le1/\sqrt2$. The example in [L-CLOSURE](lem-closure.md)
@@ -50,9 +52,11 @@ attains this bound in the closure.
 At cap three assume $T>1$. Put $S=x_0+x_2$. Indices one and two give
 $x_1\ge2\delta x_0$ and $2\delta x_1\le S+x_0$, so $x_2\ge T x_0$.
 Indices three and four give
+
 $$
 2\delta S\le x_3+2x_1\le S/\delta+x_1.
 $$
+
 Consequently $TS\le2\delta x_1\le S+x_0$. Here $S>0$ since
 $S\ge\delta(x_1+x_3)$ and $x\ne0$. Thus
 $(T-1)(1+T)\le1$ and $T\le\sqrt2$.

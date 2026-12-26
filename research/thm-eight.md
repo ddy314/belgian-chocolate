@@ -58,9 +58,11 @@ $$
 
 Write $v_0=T_0-1$, $D_0=2-T_0$. Using $g/b\le r^2/3$ in the
 second inequality now gives
+
 $$
 v_0r-D_0r^2/3\le1.
 $$
+
 The left side increases strictly on $[0,3]$ since $v_0>2D_0$.
 It equals one at $p$ by the cubic. Hence $r\le p$. The third
 inequality in (1) gives
@@ -68,12 +70,14 @@ inequality in (1) gives
 $$
 1\ge b\left(v_0-D_0(p+p^2/3)\right)=\frac{b}{3p},
 $$
+
 again by the cubic. We have proved $b\le3p$.
 
 ## Forcing equality
 
 Put $q=b/3$. The two root inequalities give $a\le3q^2$, $g\le q^3$.
 Using the last two inequalities of (1), we obtain
+
 $$
 D_0(1+q)^3\ge\max\{1,\,1+3q-T_0\}.
 $$
@@ -82,9 +86,11 @@ For $q\le T_0/3$ this is impossible. Indeed
 $(2-T)(1+T/3)^3$ decreases for $T\ge30/17$ up to two
 and its value at $30/17$ is $(4/17)(27/17)^3<1$.
 On $[T_0/3,p]$ the strictly convex function
+
 $$
 D_0(1+q)^3-(1+3q-T_0)
 $$
+
 is negative at the left endpoint and zero at the right by the witness.
 Thus $q=p$ and every inequality used in the comparison with
 $1+3q-T_0$ is tight. In particular $T=T_0$ and $H=(u+p)^3$.

@@ -19,6 +19,7 @@ by a full ordered binary tree, with one leaf per interval.
 
 Take the upper arc $C$ and a lower arc $L_P$ in the unit disk,
 including the endpoints on the circle, as follows.
+
 $$
 \begin{aligned}
 C:\ &-\exp\big(\pi i x-\pi\sqrt{(x+1)(-x)}\big),
@@ -27,6 +28,7 @@ L_P:\ &-\exp\big(\pi i x-\pi\sqrt{(x-a)(b-x)}\big),
        && a\le x\le b,\quad [a,b]\in P .
 \end{aligned}
 $$
+
 Here $a,b$ in the second line are the endpoints themselves.
 Write $L_\infty$ for the lower unit semicircle, given by deleting
 the square-root term. The arcs are exponential images of semicircles
@@ -67,9 +69,11 @@ the harmonic measure of the curved edge of a half-disk from a point
 tending to the middle of its diameter, which tends to zero.
 
 There is therefore a unique $h_P$ with
+
 $$
 s(P)=A_P(h_P)=B_P(h_P)\in(0,1/2).
 $$
+
 For any fixed $h$, $s(P)$ lies between $A_P(h)$ and $B_P(h)$.
 Refining the partition moves each changed lower arc strictly outward
 except at its old endpoints. Both $A_P(h)$ and $B_P(h)$ strictly

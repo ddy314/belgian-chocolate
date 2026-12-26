@@ -11,12 +11,15 @@ requires: [D-STABILIZATION, L-CLOSURE, L-ODD-PART]
 
 A fiber over a value is the set of its preimages, counted with local
 multiplicities. For $0<\delta<1$ put
+
 $$
 \alpha=\frac{\delta}{\sqrt{1-\delta^2}},\qquad
 t=\frac{u+1}{u-1},\qquad u=\frac{t+1}{t-1}.
 $$
+
 The nonpositive $u$-axis, including infinity, goes to $[-1,1]$.
 The point $u=1$ goes to infinity, and
+
 $$
 Q(u)=u^2-(4\delta^2-2)u+1
 =(1-\delta^2)(u-1)^2(t^2+\alpha^2).
@@ -38,10 +41,12 @@ $f<0$ on $(-\infty,-1)$.
 ## Equivalence
 
 From [L-ODD-PART](lem-odd-part.md) form
+
 $$
 f(t)=\frac{(u-1)K(u)}{L(u)},\qquad
 1-f(t)=\frac{Q(u)H(u)}{L(u)}. \tag{1}
 $$
+
 These have the stated fibers after cancellation. To see every degree
 loss explicitly, multiply each of
 $(u-1)K,L,QH$ by $(t-1)^{m+1}$. A polynomial of degree $j$ in
@@ -53,11 +58,13 @@ and the resulting $d$ is between two and $m+1$.
 Conversely, write $f=P/R$ with coprime real polynomials and $R$
 monic of degree $d$. Then $\deg P=d-1$ and
 $R-P=(t^2+\alpha^2)S$ with $S$ monic of degree $d-2$. Take
+
 $$
 L=(u-1)^d R(t),\quad
 K=(u-1)^{d-1}P(t),\quad
 H=\frac{(u-1)^{d-2}}{1-\delta^2}S(t).
 $$
+
 Every real root $r$ on the segment contributes the factor
 $(1-r)u+(1+r)$, a positive constant when $r=1$. All three polynomials
 therefore have nonnegative coefficients and only nonpositive roots.

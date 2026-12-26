@@ -18,9 +18,11 @@ finite domains forced by the degree constraint.
 ## The two central triangles
 
 For a value $v$ in the upper half-plane use the coordinates
+
 $$
 \tau=G(v),\qquad \zeta=-1/\tau,\qquad w=-e^{\pi i\zeta}.
 $$
+
 The ideal triangle in $\zeta$ has vertices $0,\infty,-1$ over
 $0,1,\infty$ respectively. Its image in $w$ is the region between
 the real diameter and $C$ in the upper half-disk. The sides
@@ -44,9 +46,11 @@ or leave that side exposed. Repeat on the two new exposed sides.
 On a side with endpoints $a/b,c/d$ the new vertex is
 $(a+c)/(b+d)$. Indeed the first reflection in the semicircle on
 $[0,1]$ sends infinity to $1/2$. More generally
+
 $$
 z\longmapsto\frac{cz+a}{dz+b}
 $$
+
 has determinant one, takes $0,\infty$ to $a/b,c/d$ and takes
 $1$ to the mediant. The old opposite vertex is the image of $-1$
 (the difference of the endpoint columns), initially infinity.
@@ -82,6 +86,7 @@ The rays $(-\infty,-1)$ and $(1,\infty)$ correspond to $C$ and
 the two banks. Their harmonic measures at the preimage of $w=0$
 are equal. By the half-plane Poisson kernel this preimage is
 $-i\alpha$, $\alpha>0$, and
+
 $$
 s(P)=\frac{\arctan\alpha}{\pi},\qquad
 \delta=\frac{\alpha}{\sqrt{1+\alpha^2}}=\sin(\pi s(P)). \tag{1}

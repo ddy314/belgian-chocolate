@@ -66,10 +66,12 @@ the only interior portions of these labels on the final face.
 Crossing one of them last would contradict shortest length.
 
 To apply [L-CUSP](lem-cusp.md), set
+
 $$
 F(w)=f\left(\frac{w+w^{-1}}2\right),\qquad
 \rho=\sqrt{1+\alpha^2}-\alpha.
 $$
+
 The Joukowski map sends the upper half-disk bijectively to the lower
 half-plane, with $i\rho$ going to $-i\alpha$. Indeed the two inverse
 roots are reciprocal, the unit circle maps to the segment, and
@@ -83,9 +85,11 @@ This starts in $T$. Follow the chosen path of faces and approach
 the upper one-point inside the last face. Such a simple tail can be
 drawn since the faces on the path are distinct and the face inverses
 extend to their boundaries. By reflection its cusp is
+
 $$
 R_{s_1}\cdots R_{s_k}(0).
 $$
+
 This cannot be zero. Reading from the right, $R_V(0)=2$. Each
 subsequent reflection differs from the preceding one, so the image
 lies strictly in $(-\infty,0)$ after $R_U$, in $(1,\infty)$ after

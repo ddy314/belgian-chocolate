@@ -51,6 +51,7 @@ The polynomial $P'R-PR'$ has degree $2d-2$ since $\deg P=d-1$.
 It counts every finite critical point with multiplicity, including
 multiple poles. Infinity and the two nonreal one-points are simple.
 Consequently
+
 $$
 \deg B=2d-2-r+e,\qquad \dim\{W:B\mid W\}=2+r-e. \tag{1}
 $$
@@ -102,10 +103,12 @@ improvement at degree $d+1$.
 When $r=1$, let $c$ be the extra critical point. The critical
 polynomial is a nonzero multiple of $B(t)(t-c)/(t^2-1)$.
 For $W=B$ the velocity of the nonreal one-point is
+
 $$
 -\frac{W(i\alpha)}{(P'R-PR')(i\alpha)}
 =\text{a nonzero real multiple of }\frac{-1-\alpha^2}{i\alpha-c}.
 $$
+
 If $c\ne0$ this velocity has nonzero real part, so it cannot equal
 $i\dot\alpha$. The full system with $\alpha$ variable is then
 nonsingular. Indeed there is one free coefficient direction before the

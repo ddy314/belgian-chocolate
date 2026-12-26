@@ -1,0 +1,54 @@
+# Fixed-order thresholds and witnesses
+
+[Research map](../main.md) · [Definitions](def-stabilization.md) · [Configurations](main-structure.md)
+
+These are suprema over **all** proper numerators. Each decimal
+is rounded for orientation. Follow the proof links for the exact
+selectors, inequalities and witnesses. In every row
+$F_n=(0,\delta_n^*)$ by [L-CLOSURE](lem-closure.md).
+
+## Orders one through eight
+
+| Cap $n$ | Exact $\delta_n^*$ | Approximation | Witness degrees $(x,y,z)$ | Proof |
+|---:|---|---:|---|---|
+| 1 | $\cos(\pi/4)$ | 0.70710678 | $(1,0,3)$ | [T-SMALL](thm-small.md) |
+| 2 | $\cos(\pi/6)$ | 0.86602540 | $(2,0,4)$ | [T-SMALL](thm-small.md) |
+| 3 | $\cos(\pi/8)$ | 0.92387953 | $(3,0,5)$ | [T-SMALL](thm-small.md) |
+| 4 | $\cos(\pi/10)$ | 0.95105652 | $(4,0,6)$ | [T-SMALL](thm-small.md) |
+| 5 | $\sqrt{2P+1}/2$ | 0.95212894 | $(5,2,7)$ | [T-FIVE](thm-five.md) |
+| 6 | $d$ | 0.96297396 | $(6,2,8)$ | [C-SIX](con-order-six.md) and [Q-SIX](conj-six.md) |
+| 7 | $\sqrt{3+h}/2$ | 0.96316318 | $(7,2,9)$ | [T-SEVEN](thm-seven.md) |
+| 8 | $\sqrt{2+p+1/(3p)}/2$ | 0.97028831 | $(8,2,10)$ | [T-EIGHT](thm-eight.md) |
+
+- $P$ is the root of $2P^3+P^2-4P-1=0$ in $(13/10,4/3)$.
+- $d$ is the largest real root of $16d^6-16d^4+1=0$.
+- $h$ is the tangency parameter isolated in [L-SEVEN-SIGN](lem-seven-sign.md).
+- $p$ is the root of $3p^3+3p^2-8p-6=0$ in $(31/20,39/25)$.
+
+The degrees are those of one quasi-stable witness at the endpoint.
+The perturbation to strict stability at smaller parameters can raise
+the numerator degree to $n$. The first four constants coincide with
+the constant-numerator values in [Ji, Wang and Yu](../docs/REFERENCES.md#jwy),
+§6. The proofs here include arbitrary numerator degrees.
+
+## Higher even orders through twenty
+
+These rows use the [computer-assisted comparison](thm-even-twenty.md).
+For an exact selector take the indicated [ordered factors](thm-tree-factors.md)
+with exponent $q$ at zero in $L$ and $\alpha\ge3$.
+The order of letters is the decreasing order of the positive root
+parameters. The proof includes both signs of the gain.
+
+| Cap | Ordered factors | $q$ | Approximation | Witness degrees $(x,y,z)$ |
+|---:|---|---:|---:|---|
+| 10 | L1H3K2H1 | 5 | 0.97449930 | $(10,4,12)$ |
+| 12 | H1L2H3K2H1 | 5 | 0.97647435 | $(12,4,14)$ |
+| 14 | H1L2H3K2H2K1 | 6 | 0.97838377 | $(14,6,16)$ |
+| 16 | H1L2H3K2H2K2H1 | 7 | 0.97943845 | $(16,8,18)$ |
+| 18 | L1H2L2H3K2H2K2H1 | 7 | 0.98023453 | $(18,8,20)$ |
+| 20 | L1H2L2H3K2H2K2H2K1 | 8 | 0.98087272 | $(20,10,22)$ |
+
+At twelve and twenty the [witness certificates](con-improvements.md)
+give narrower rational intervals. The [comparison with the preprint](fail-reported-optima.md)
+explains the changed entries. The table makes no assertion of an
+exact value at odd orders starting with nine.

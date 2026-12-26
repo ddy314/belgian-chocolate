@@ -16,9 +16,11 @@ on $C$ or on the slit. Thus $U(0)=s(\infty)$. Let $\mu$ be the
 exit distribution from zero in $\Omega(P,h)$ and let $X_P$ denote
 $A_P(h)$ or $B_P(h)$, respectively. By stopping at the smaller
 boundary,
+
 $$
 s(\infty)-X_P=\int_{L_P} U(w)\,d\mu(w). \tag{1}
 $$
+
 The unchanged boundary parts cancel, and there are only finitely
 many endpoints. By [balance](def-balance.md#balance-and-comparison)
 $s(P)$ lies between the two choices of $X_P$. It suffices to bound
@@ -27,9 +29,11 @@ $s(P)$ lies between the two choices of $X_P$. It suffices to bound
 ## A boundary disk estimate
 
 For any point $z$ on the unit circle and any $r>0$,
+
 $$
 \mu\{w:|w-z|\le r\}\le C_1 r. \tag{2}
 $$
+
 For small $r$, take the Poisson integral in the unit disk of the
 indicator of the arc of angular radius $6r$ around $z$. It is
 $O(r)$ at zero and bounded below by an absolute positive constant
@@ -46,9 +50,11 @@ $w=-e^{\pi ix-\pi y}$ with $y=\sqrt{(x-a)(b-x)}\le\ell/2$.
 It lies in a disk of radius $O(\ell)$ about $-e^{\pi ia}$, so its
 $\mu$-mass is $O(\ell)$ by (2). Put $d=\operatorname{dist}(I,\{0,1\})$.
 On that curve,
+
 $$
 U(w)\le C_2\frac{\ell}{\ell+d}.
 $$
+
 For $\ell$ at least a fixed small multiple of $d$ this follows
 from $U\le1$. Otherwise the point $-e^{\pi ix}$ is at distance
 at least $2d$ from the real axis. Near it $U$ vanishes on the lower

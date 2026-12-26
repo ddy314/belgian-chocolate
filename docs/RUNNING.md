@@ -16,6 +16,35 @@ A successful run prints `PASS research map` with file counts and `PASS order six
 
 Exact rational comparisons enclose $d$ between 0.962973955961026 and 0.962973955961028. The script checks the derivative sign conditions used to select the roots. It verifies two symbolic identities using integer evaluations at $d=0,\ldots,6$ with $A=2d^2-1$. Each coefficient has degree at most three in $A$ and hence at most six in $d$. Seven exact evaluations determine each coefficient.
 
-The strict perturbation is justified analytically in [C-SIX](../research/con-order-six.md). The arithmetic check covers the known lower-bound construction. The [upper bound](../research/conj-six.md) is a separate research question.
+The strict perturbation is justified analytically in [C-SIX](../research/con-order-six.md). The arithmetic check covers the known lower-bound construction. The [upper bound](../research/conj-six.md) is a separate written proof.
+
+## Reviewing the written proofs
+
+The map check validates links and dependencies. It does not verify mathematical inferences. For the [general classification](../research/main-structure.md#proof-routes), check the two endpoints in the segment coordinate, the dimension of the variation space and the order of multiplication in the cusp calculation. For the [rate](../research/goal-rate.md), check both directions of the finite-tree construction and the estimates at a common slit tip.
+
+The [seventh-order sign table](../research/lem-seven-sign.md) gives rational coefficient comparisons after the displayed substitutions. The [twentieth-order enclosure](../research/con-twenty.md) gives the full center, derivative columns and minor recurrence for an independent arithmetic replay. Neither calculation is part of the repository launcher or needed for the even-cap structural theorem.
+
+## Computer-assisted comparisons
+
+The comparisons at [orders ten and twelve](../research/thm-ten-twelve.md)
+and [all even orders through twenty](../research/thm-even-twenty.md)
+are separate from the launcher. Both use the
+[relative gap test](../research/lem-tree-box.md). The smaller proof
+lists the centers and integer checks for all 56 cases. The larger
+one gives a deterministic rational recurrence, starting at $8/5$,
+and the stopping checks for all 6,917 ordered trees of sizes two
+through ten. Round down only at the stated steps, including for
+negative entries. The last two tables give intermediate checks by
+size. Each step has at most nine unknowns. The arithmetic uses
+no floating point assumption.
+
+For an independent replay it suffices to check the final centers by
+any exact method. Verify every polygon count and the full Catalan
+case count. Recompute the signed vertex ratios and the logarithmic
+Jacobian using [the product rule](../research/index-tree-boxes.md#reproducing-a-row).
+Bound the inverse norm by exact elimination or a rational approximate
+inverse with a certified error. Compare the two smallest values of
+$D$ after allowing for the box corrections. A center with small
+residual alone does not certify a comparison.
 
 Keep generated files in `build/`. For a new check, document the command, exact input domain, expected output, exclusions and the statement it supports.

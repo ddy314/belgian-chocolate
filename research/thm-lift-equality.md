@@ -18,21 +18,27 @@ its even parts.
 Orient a relaxed maximum by [reversal](lem-closure.md#reversal) and
 scaling so that $x,y,z$ have nonnegative coefficients. For
 $u=s^2$ and $a^+=a_\delta(-s)$ write
+
 $$
 x=H_e+sH,\qquad a^+y=K_e+sK,\qquad a^+z=L_e+sL.
 $$
+
 The two rows satisfy
+
 $$
 L=QH+(u-1)K,\qquad L_e=QH_e+(u-1)K_e.
 $$
+
 The map $f=(u-1)K/L$ in $t=(u+1)/(u-1)$ is maximal. By
 [T-SEGMENT-MAX](thm-segment-max.md) its degree is $m+1$.
 Thus there was no cancellation in [D-FIBERS](def-three-fibers.md).
 The endpoint conditions give
+
 $$
 \deg H=m-1,\qquad \deg K\le m-1,\qquad \deg L=m+1,\qquad
 H(0)K(0)>0,\quad L(0)=0,
 $$
+
 and $H,L$ have equal leading coefficients.
 
 Put $h=H_e/H$, $k=K_e/K$, $l=L_e/L$, as rational functions of $t$.
@@ -40,6 +46,7 @@ By the [parity fact](lem-odd-part.md#a-parity-fact) these ratios
 have at most simple poles, including at $t=1$ (where $u=\infty$).
 They are regular at $t=-1$ (where $u=0$) and at $t=\infty$
 (where $u=1$). The two rows imply
+
 $$
 l=(1-f)h+fk.
 $$
@@ -47,6 +54,7 @@ $$
 ## A rational function with too many zeros
 
 With derivative in $t$, consider
+
 $$
 V=\frac{f(k-l)}{f'}=\frac{(1-f)(l-h)}{f'}.
 $$
@@ -71,9 +79,11 @@ three distinct zeros $-1,i\alpha,-i\alpha$. It vanishes identically.
 It follows that $h=k=l$. In $u$ their common value is a polynomial
 since $H,K,L$ have no common root. It is affine by the parity fact,
 say $r(u)$. Thus
+
 $$
 (x,a^+y,a^+z)=(s+r(s^2))(H,K,L).
 $$
+
 The nonreal roots of $a^+$ are strictly in the left half-plane,
 whereas $K(s^2)$ has only imaginary roots. Therefore $a^+$ divides
 $s+r(s^2)$. Comparing degrees and the coefficient of $s$ gives

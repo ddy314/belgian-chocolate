@@ -58,9 +58,11 @@ and $(\alpha-\alpha_j)_+=o(\epsilon)$. By
 normalized pair is zero and $\dot\alpha=\dot\delta=0$. Undoing the
 fixed change of coordinates in
 [D-FIBERS](def-three-fibers.md) shows that
+
 $$
 (\dot H,\dot K,\dot L)=\lambda(H,K,L)
 $$
+
 for one real scalar $\lambda$. Indeed only the common normalization
 factor can vary to first order, and $\dot\delta=0$.
 
@@ -75,10 +77,12 @@ limits locally uniformly off the limiting zeros of the denominators
 and $u=\infty$. The pole orders require care.
 
 Each ratio before taking a difference has the representation
+
 $$
 a+b u+\sum_i w_i\frac{u}{u+\beta_i},
 \qquad a,b,w_i\ge0,\quad\beta_i>0.
 $$
+
 This is the [sign criterion for parity ratios](thm-odd-lift.md#a-sign-criterion-for-parity-ratios),
 which applies at either parity of the cap. Evaluation at $u=1$ bounds
 $a,b$ and $\sum w_i/(1+\beta_i)$ uniformly along the sequence.
@@ -113,9 +117,11 @@ The two rows give $l_j=(1-f_j)h_j+f_j k_j$. Consequently
 $\dot l=(1-f)\dot h+f\dot k$. The same rational-function argument
 as in [T-LIFT-EQUALITY](thm-lift-equality.md#a-rational-function-with-too-many-zeros)
 applies to
+
 $$
 V=f(\dot k-\dot l)/f'=(1-f)(\dot l-\dot h)/f'.
 $$
+
 Indeed its only possible finite pole is at the extra critical
 point $c>1$. It is $O(t)$ at infinity and vanishes at $-1,\pm i\alpha$. Hence
 $\dot h=\dot k=\dot l$. This common function has no finite pole

@@ -45,9 +45,11 @@ now gives monic $H,L$ of degrees $m-1,m+1$ and $K$ of degree at
 most $m-1$, with $H(0)K(0)>0$ and $L(0)=0$.
 Their roots off zero are the images of those interior points and
 are strictly negative. Factoring
+
 $$
 x=a_\delta(-s)H(s^2),\qquad y=K(s^2),\qquad z=L(s^2)
 $$
+
 proves the assertion with actual properness. All smaller positive
 parameters are strictly feasible by [L-CLOSURE](lem-closure.md).
 

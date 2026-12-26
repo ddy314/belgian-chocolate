@@ -29,9 +29,11 @@ $\beta>0$. For example write $x=B_x X$ with $\deg X=k_x$, and
 similarly for $y,z$. The residual polynomials have all roots strictly
 in the left half-plane and $k_x+k_y+k_z=k$. For these fixed data
 consider the linear map
+
 $$
 (X,Y,Z)\longmapsto a_\delta B_x X+bB_y Y-B_z Z
 $$
+
 on coefficient spaces of degrees at most $k_x,k_y,k_z$, with
 codomain of degree at most $n+2$. It has $k+3$ columns and $n+3$
 rows.

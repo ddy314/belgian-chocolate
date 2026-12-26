@@ -36,14 +36,18 @@ there and the limiting integrals vanish.
 Thus $x_i=O(\sqrt\epsilon)$, and at an endpoint $x_i=O(\epsilon)$
 because the displacements all have the same sign. Take further
 subsequences so that for every cluster
+
 $$
 M_a=\lim\frac{\sum x_i}{k\epsilon},\qquad
 S_a=\lim\frac{\sum x_i^2}{2k\epsilon}\ge0
 $$
+
 exist. The principal part of $\dot B/B$ at $a$ is
+
 $$
 -\frac{kM_a}{t-a}-\frac{kS_a}{(t-a)^2}.
 $$
+
 Indeed expand the product of the cluster factors. The coefficient
 of order two in the displacements is
 $((\sum x_i)^2-\sum x_i^2)/2$, and all terms of order three and
@@ -56,16 +60,20 @@ only regular terms.
 ## A sum of residues of one sign
 
 Put
+
 $$
 V=\frac{\dot P R-P\dot R}{P'R-PR'}.
 $$
+
 At a marked point this is the quotient of the variations and
 the $t$-derivatives of a local value coordinate $B/C$, with $C$
 nonvanishing there. Use $f$, $1-f$ or $1/f$ as appropriate.
 In particular
+
 $$
 V=\frac{\dot B/B-\dot C/C}{B'/B-C'/C}.
 $$
+
 Hence $V$ has at worst a simple pole of residue $-S_a$ at each
 real mark. At the endpoints $S_a=0$ and $V(a)=-M_a$.
 Implicit differentiation at the two simple nonreal one-points gives
@@ -74,9 +82,11 @@ the only other possible finite pole of $V$ is simple at $c>1$, and the
 degrees give $V=O(t)$ at infinity.
 
 Consider
+
 $$
 \Psi(t)=\frac{(t-c)V(t)}{(t^2-1)(t^2+\alpha^2)}.
 $$
+
 This is $O(t^{-2})$ at infinity. Its only possible poles are simple
 and at the real marks and the nonreal pair. Grouping conjugate
 terms gives nonpositive contributions.

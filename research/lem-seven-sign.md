@@ -11,6 +11,7 @@ requires: []
 
 The two variables $d,e$ will be the sum and product of the two
 smallest positive root parameters of a cubic. Put
+
 $$
 \begin{aligned}
 T&=1+h,\quad D=1-h,\quad w=d+e,\quad v=wd-e,\\
@@ -19,7 +20,9 @@ a&=(w+1)g+vl,\qquad b=d(w+1)g-(d-T)v,\\
 F_h(d,e)&=ak-bg .
 \end{aligned}
 $$
+
 On the upper edge, $F_h(2p,p^2)=p^2 J_h(p)$ with
+
 $$
 \begin{aligned}
 J_h(p)={}&-h^2p^2(2p+3)^2+2h(p^5-7p^3-5p^2+3p)\\
@@ -41,9 +44,11 @@ at $p=0.85+x$ is bounded above coefficientwise by
 $-11x^3-5x^2+4x-5$, negative for $x\ge0$.
 Thus the maximum is unique. With $p_-=0.989682$ and $p_+=0.989684$,
 direct substitution gives
+
 $$
 3<10^6 J_h'(p_-)<5,\qquad -8<10^6 J_h'(p_+)<-5.
 $$
+
 At the left endpoint of $I$, $J_h(p_-)>10^{-8}$.
 At the right endpoint, $J_h(p_-)<-4\cdot10^{-7}$ and the tangent
 at $p_-$ bounds the maximum from above by
@@ -66,9 +71,11 @@ bounds on the resulting coefficients in **ascending** powers of $z$.
 | $e=d^2/4$ | 5 | $2,23,86,135,89,15$ |
 
 For instance the first derivative evaluation before substitution is
+
 $$
 (3-3h-2h^2)d^3+(2h^2+6h-2)d^2-(h+3)d+1.
 $$
+
 Positivity holds also at $d=4$ by the leading coefficient.
 Consequently $F_h(d,e)\le F_h(d,d^2/4)\le0$, with the stated
 equality condition.
@@ -76,15 +83,19 @@ equality condition.
 ## The unbounded range
 
 For $d\ge4$, set $d=4+x$, $e=du$ and expand
+
 $$
 F_h(d,du)/d=\sum_{j=0}^3 A_j(u)x^j.
 $$
+
 Each $A_j$ is cubic. To give short checkable bounds for the two
 ranges of $u$, put
+
 $$
 B_j(z)=(1+z)^3 A_j\left(\frac{5z}{4(1+z)}\right),\qquad
 C_j(z)=A_j(5/4+z).
 $$
+
 The following are strict **upper** bounds on the four coefficients
 of each polynomial, again in ascending order.
 

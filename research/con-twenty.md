@@ -19,6 +19,7 @@ the general structural proof. It gives no upper bound on $\delta_{20}^*$.
 ## Rational data
 
 In the variable $u$ put
+
 $$
 \begin{aligned}
 H&=(u+A_1)^4(u+A_2)^2(u+A_3)^2(u+A_4),\\
@@ -26,6 +27,7 @@ K&=k(u+B_1)^3(u+B_2)^2,\\
 L&=u^7(u+C_1)^2(u+C_2)(u+C_3).
 \end{aligned}
 $$
+
 Let $F$ be the coefficients from $u^{10}$ down to $u^0$ of
 $(u^2+(2-4\delta^2)u+1)H+(u-1)K-L$.
 The coefficient of $u^{11}$ vanishes identically.
@@ -68,12 +70,14 @@ For any root parameter remove one copy of its linear factor in the
 corresponding signed term and multiply that term by the parameter's
 multiplicity. For the last column use $(u-1)K/k$.
 For the table start with $M^{(1)}=M$, $\Delta_0=1$ and use
+
 $$
 \Delta_j=M^{(j)}_{jj},\qquad
 M^{(j+1)}_{rs}=
 \frac{\Delta_j M^{(j)}_{rs}-M^{(j)}_{rj}M^{(j)}_{js}}{\Delta_{j-1}},
 \qquad r,s>j .
 $$
+
 This is fraction-free elimination, equivalently successive Schur
 complements scaled by the preceding minor. The table uses exact
 fractions throughout. It implies positive definiteness by Sylvester's
@@ -84,10 +88,12 @@ for the induced maximum norm.
 
 On $\|x-a\|_\infty\le10^{-16}$ a bound on the sum of the absolute
 second partials of each output coordinate is
+
 $$
 11^2\left(8\cdot3^4\cdot8^2\cdot2^3+
 2\cdot197\cdot2^5+6^2\cdot2\cdot9\right)<10^8.
 $$
+
 Indeed use the coefficient sum norm on each factor, with the
 quadratic bounded by eight also after either derivative. The
 linear factors and scalar are bounded by the displayed majorants

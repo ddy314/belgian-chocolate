@@ -37,17 +37,21 @@ In particular $(v-D/v)b\le1$, so $b<70/19<4$.
 If $b\le T$, the last inequality gives
 $1\le D(1+b/2)^2\le D(1+T/2)^2$.
 If $b>T$, the middle inequality gives
+
 $$
 0\le g(b),\qquad
 g(r)=D(1+r/2)^2-(1+r-T).
 $$
+
 But $g'(r)=D(1+r/2)-1<0$ on $[T,4]$, so
 $0<g(T)=D(1+T/2)^2-1$ in this case.
 
 In either case
+
 $$
 1\le D(1+T/2)^2=16\delta^4(1-\delta^2).
 $$
+
 The right side is strictly decreasing for $\delta>\sqrt{2/3}$
 and equals one at $d$. Thus $\delta=d$, $b=T$ and $a=b^2/4$.
 Equality at index three makes $L$ a multiple of $u^4$ and

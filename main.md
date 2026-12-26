@@ -1,17 +1,48 @@
 # Fixed-order stabilization · Research map
 
-Read the [definitions](research/def-stabilization.md) and one topic map. Each map ends with the next missing implication. For a referenced result, start with the four fields at the top of its file. [AGENTS.md](AGENTS.md) defines the status and dependency rules.
+Start with the [definitions](research/def-stabilization.md).
+The [compactness lemma](research/lem-closure.md) proves that each
+strict feasible set is an open interval and specifies how to
+handle limits at a degree cap. The
+[odd-part projection](research/lem-odd-part.md) is shared by all
+three routes.
 
-| Target | Current evidence | First unresolved step here |
+| Target | Result | Further question |
 |---|---|---|
-| [Order six](research/main-six.md) | [Exact boundary witness](research/con-order-six.md) and a degree-preserving perturbation give a lower bound. | [Exclude all larger parameters](research/conj-six.md) or exhibit a strictly feasible improvement. |
-| [Charles–Boston configurations](research/main-structure.md) | [Reported configurations](research/index-candidates.md) give candidates for even degrees through 20. | [Separate the parity cases](research/conj-configuration.md) and test whether restricting the root pattern loses optimality. |
-| [Order versus accuracy](research/main-asymptotic.md) | [Unrestricted threshold](research/thm-global.md) and monotonicity give convergence. | [Bound the degree cost](research/goal-rate.md) of approaching the endpoint. |
+| [Charles–Boston configurations](research/main-structure.md) | [Every even cap](research/conj-configuration.md), [odd-cap obstruction](research/fail-odd-display.md) and [sharp replacement](research/thm-odd-structure.md) | Which [ordered trees](research/thm-tree-factors.md) maximize the balanced parameter beyond order twenty? |
+| [Order six](research/main-six.md) | [Exact lower](research/con-order-six.md) and [upper](research/conj-six.md) bounds for the full class and a [linear distance bound](research/thm-linear-stability.md) | What is the sharp constant for the distance to the two limits? |
+| [Order versus accuracy](research/main-asymptotic.md) | [Sharp order of the gap](research/goal-rate.md) via [finite covers](research/thm-tree.md) | Does the rescaled gap have a limit? |
+
+## Reading the results
+
+- For a self-contained short calculation, follow the
+  [sixth-order route](research/main-six.md). The other low orders are
+  in the [threshold index](research/index-thresholds.md).
+- For the general theorem follow the
+  [four proof steps](research/main-structure.md#proof-routes).
+  That proof uses neither the odd-order calculations at five and
+  seven nor the subsequent rate analysis.
+- For the [all-caps correction](research/thm-all-caps.md), compare
+  the [rank bound](research/lem-boundary-rank.md) with the
+  [odd-case lower bound](research/thm-odd-structure.md). Alternatively
+  test a single projected map by [linear inequalities](research/thm-odd-lift.md).
+- For the [reported configurations](research/index-candidates.md),
+  distinguish the multiplicity lists, actual witnesses and optimality.
+  At cap twenty the [worked example](research/con-twenty.md) and
+  [Figure 1](research/fail-twenty-row.md) use different lists.
+  [Two new witnesses](research/con-improvements.md) improve the
+  old entries at twelve and twenty. The [exhaustive comparison](research/thm-even-twenty.md)
+  is a separate computer-assisted result.
 
 ## Literature by task
 
-- For the algebraic specification and its original quantifiers, read [Charles and Boston](docs/REFERENCES.md#cb), §§5–7.
-- For the scope of the sixth-degree comparison, read [Ji, Wang and Yu](docs/REFERENCES.md#jwy), Example 6.1. Their constant-numerator upper bound has a smaller domain than the target here.
-- For disk interpolation and the global boundary, start with [Bergweiler and Eremenko](docs/REFERENCES.md#be), [Liu](docs/REFERENCES.md#liu) and [Ji, Wang and Yu](docs/REFERENCES.md#jwy).
+- [Charles and Boston](docs/REFERENCES.md#cb), §§5–7, give the
+  specification and original quantifiers.
+- [Ji, Wang and Yu](docs/REFERENCES.md#jwy), §6, compare numerator
+  classes. Their §§3–4 give the balanced domain and monodromy
+  argument used as starting points for the finite-order analysis.
+- For the disk and unrestricted problem also see
+  [Bergweiler and Eremenko](docs/REFERENCES.md#be) and
+  [Liu](docs/REFERENCES.md#liu).
 
-[Full bibliography](docs/REFERENCES.md) · [PR draft template](drafts/README.md) · [Checks and coverage](docs/RUNNING.md)
+[Full bibliography](docs/REFERENCES.md) · [Research workflow](AGENTS.md) · [PR draft template](drafts/README.md) · [Checks and coverage](docs/RUNNING.md)

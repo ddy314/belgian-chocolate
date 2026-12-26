@@ -46,19 +46,23 @@ This rules out optimality.
 ## The worked list
 
 Instead take the partition with vertices
+
 $$
 0,\quad 1/5,\quad 1/4,\quad 1/3,\quad 1/2,\quad 3/5,\quad
 2/3,\quad 3/4,\quad 4/5,\quad 5/6,\quad 1.
 $$
+
 The polygon counts in order, before the endpoint corrections, are
 $4,1,2,2,4,1,3,2,2,1,5$. The colors are
 $0,\infty,1,\infty,1,\infty,0,1,0,1,\infty$.
 Thus the [tree construction](thm-tree.md) realizes exactly the
 worked lists, with $s^{14}$ in $z$. To identify the parameter,
 the factors of the [enclosed witness](con-twenty.md) are ordered
+
 $$
 C_3>A_2>C_1>A_1>C_2>B_1>A_3>B_2>A_4>0.
 $$
+
 This is exactly the order above. The witness exceeds $4/\sqrt{17}$,
 so [T-TREE-FACTORS](thm-tree-factors.md) identifies it with the
 balanced tree. A [different configuration](con-improvements.md)

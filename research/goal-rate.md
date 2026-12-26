@@ -20,6 +20,7 @@ with at most $m$ leaves. The upper estimate of
 [L-EXIT-COST](lem-exit-cost.md) gives a gap at most $C_0/m$ for this
 mesh. If needed refine to $m$ leaves, which only increases $s(P)$.
 Thus
+
 $$
 c_0/m\le s(\infty)-s_m\le C_0/m.
 $$
@@ -37,13 +38,16 @@ The lower bound there follows from cap two.
 ## Inverse formulation
 
 For $0<\varepsilon<\delta^*$ let
+
 $$
 N(\varepsilon)=\min\{n\ge1:\exists\,\delta\in F_n,\
 \delta>\delta^*-\varepsilon\}.
 $$
+
 Then $N(\varepsilon)\le n$ exactly when
 $\delta^*-\delta_n^*<\varepsilon$ by nesting and the definition of
 a supremum. In particular
+
 $$
 \frac{c}{\varepsilon}<N(\varepsilon)
 \le\left\lfloor C/\varepsilon\right\rfloor+1 .
