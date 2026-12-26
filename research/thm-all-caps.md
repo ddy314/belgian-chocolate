@@ -81,4 +81,9 @@ The rank argument bounds the number of strictly stable roots. It
 does not prescribe their locations or assert that each choice of
 multiplicities has only finitely many solutions. For even caps the
 [stronger classification](thm-lift-equality.md) leaves just the two
-roots of $a_\delta(-s)$.
+roots of $a_\delta(-s)$. At odd caps [T-ODD-STRUCTURE](thm-odd-structure.md)
+gives a matching lower bound $k\ge n$ for every primitive triple.
+In particular the bound above is sharp whenever the odd threshold
+improves on the preceding one. For those caps
+[L-BOUNDARY-RANK](lem-boundary-rank.md) gives one determinant equation
+and one stationary equation per positive root parameter.

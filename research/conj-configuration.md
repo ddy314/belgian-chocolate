@@ -2,12 +2,12 @@
 id: Q-CONFIGURATION
 status: proved
 statement: "Even-cap version of Charles–Boston Conjecture 7.1: for every even n≥2, δ_n* is quasi-admissible at degree at most n via the factor family in Charles–Boston (5.2)–(5.4)."
-requires: [D-STABILIZATION, L-CLOSURE, D-FIBERS, T-SEGMENT-MAX, T-LIFT-EQUALITY]
+requires: [D-STABILIZATION, L-CLOSURE, L-ODD-PART, D-FIBERS, T-SEGMENT-MAX, T-LIFT-EQUALITY]
 ---
 
 # The Charles–Boston conjecture at every even cap
 
-[Route](main-structure.md) · [D-STABILIZATION](def-stabilization.md) · [L-CLOSURE](lem-closure.md) · [D-FIBERS](def-three-fibers.md) · [T-SEGMENT-MAX](thm-segment-max.md) · [T-LIFT-EQUALITY](thm-lift-equality.md)
+[Route](main-structure.md) · [D-STABILIZATION](def-stabilization.md) · [L-CLOSURE](lem-closure.md) · [L-ODD-PART](lem-odd-part.md) · [D-FIBERS](def-three-fibers.md) · [T-SEGMENT-MAX](thm-segment-max.md) · [T-LIFT-EQUALITY](thm-lift-equality.md)
 
 Fix $n=2m\ge2$. At $\delta=\delta_n^*$ there is a triple of the
 form in [Charles and Boston](../docs/REFERENCES.md#cb), (5.2)–(5.4),
@@ -23,9 +23,8 @@ $$
 
 The displayed family allows nonnegative root parameters, nonzero
 real $k$ and $c\ge0$ chosen to give $\deg z=\deg x+2$.
-The theorem gives more. We can take $k>0$, $c$ positive and even,
-and all the listed root
-parameters are strictly positive. There are exactly $m-1$ distinct
+We obtain $k>0$, a positive even $c$ and strictly positive root
+parameters. There are exactly $m-1$ distinct
 parameters in the three lists combined, with no coincidences.
 Multiplicities are positive integers and empty products are allowed.
 
@@ -60,7 +59,9 @@ reversal. In particular all normalized limiting triples come from
 a finite list. This does not require uniqueness of the best
 multiplicity pattern.
 
-Conjecture 7.1 says “for all $n$”. Restricting the displayed equations
-literally at odd caps gives [counterexamples](fail-odd-display.md).
-The [all-caps theorem](thm-all-caps.md) gives an alternative with
-a bound on the total degree left off the imaginary axis.
+Conjecture 7.1 says “for all $n$”. Both the displayed equations
+and the §5 restriction on the number of exceptional roots have
+[odd-cap counterexamples](fail-odd-display.md).
+The [all-caps theorem](thm-all-caps.md) bounds the degree left
+off the imaginary axis. The [odd root count](thm-odd-structure.md)
+proves sharpness when the odd cap improves on the even one.
