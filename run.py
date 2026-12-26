@@ -5,7 +5,12 @@ import subprocess
 import sys
 
 ROOT = Path(__file__).resolve().parent
-CHECKS = {"map": "check_map.py", "six": "check_six.py", "split": "check_split.py"}
+CHECKS = {
+    "map": "check_map.py",
+    "six": "check_six.py",
+    "seven": "check_seven.py",
+    "split": "check_split.py",
+}
 EXTENDED = {
     "early": "check_early.py",
     "twenty-one": "check_twenty_one.py",

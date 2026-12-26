@@ -6,9 +6,10 @@ Run from the repository root with Python 3.10 or later. The lightweight checks, 
 
 | Command | Coverage |
 |---|---|
-| `python3 run.py check` | Run the three lightweight checks, `map`, `six` and `split`. |
+| `python3 run.py check` | Run the four lightweight checks, `map`, `six`, `seven` and `split`. |
 | `python3 run.py map` | Check the [map](../scripts/check_map.py), local Markdown links, simple heading anchors, topic sections, four-field headers, direct dependency links, unique IDs and acyclicity. |
 | `python3 run.py six` | Check the [root brackets and polynomial identity](../scripts/check_six.py) from [C-SIX](../research/con-order-six.md). |
+| `python3 run.py seven` | Check the [tangency bracket and sign tables](../research/lem-seven-sign.md) with [rational interpolation](../scripts/check_seven.py). |
 | `python3 run.py split` | Expand the two [mixed derivative numerators](../research/thm-split-interaction.md#sign-and-integration) exactly by [finite differences](../scripts/check_split.py). Expect 230 and 276 positive coefficients, with all others zero. |
 
 For the six [odd plateaus from 9 to 19](../research/thm-odd-nineteen.md)
@@ -43,7 +44,7 @@ use real ball arithmetic, including the matrix inverse. The proof
 explains the screen, the contraction test and the treatment of
 cancellation limits.
 
-A successful lightweight run prints `PASS research map` with file counts, `PASS order six: root isolation and boundary identity` and `PASS split interaction`. A failed check exits with a nonzero status. The map checker covers the repository's inline relative link convention. It reads the metadata format specified in [AGENTS.md](../AGENTS.md).
+A successful lightweight run prints `PASS research map` with file counts, `PASS order six: root isolation and boundary identity`, `PASS order seven` and `PASS split interaction`. A failed check exits with a nonzero status. The map checker covers the repository's inline relative link convention. It reads the metadata format specified in [AGENTS.md](../AGENTS.md).
 
 ## Scope of the arithmetic check
 
@@ -55,7 +56,7 @@ The strict perturbation is justified analytically in [C-SIX](../research/con-ord
 
 The map check validates links and dependencies. It does not verify mathematical inferences. For the [general classification](../research/main-structure.md#proof-routes), check the two endpoints in the segment coordinate, the dimension of the variation space and the order of multiplication in the cusp calculation. For the [rate](../research/goal-rate.md), check both directions of the finite-tree construction and the estimates at a common slit tip.
 
-The [seventh-order sign table](../research/lem-seven-sign.md) gives rational coefficient comparisons after the displayed substitutions. The [twentieth-order enclosure](../research/con-twenty.md) gives the full center, derivative columns and minor recurrence for an independent arithmetic replay. Neither calculation is part of the repository launcher or needed for the even-cap structural theorem.
+The [seventh-order sign table](../research/lem-seven-sign.md) gives rational coefficient comparisons after the displayed substitutions. The [twentieth-order enclosure](../research/con-twenty.md) gives the full center, derivative columns and minor recurrence for an independent arithmetic replay. The twentieth-order enclosure is independent of the launcher. Neither calculation is needed for the even-cap structural theorem.
 
 ## Computer-assisted comparisons
 
