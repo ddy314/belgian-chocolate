@@ -50,3 +50,11 @@ X. Ji, L. Wang and W. Yu (2026). [The Exact Stabilizability Threshold for the Be
 - Proposition 4.2 uses two annuli to mark a lift for disk parameters at most $1/10$. The [one-annulus calculation](../research/lem-cusp.md) keeps the general cusp column in the outer trace and proves the version needed here through $\sqrt{17}-4$. An additional two-cusp estimate through $\sqrt{10}-3$ suffices for comparing ordered trees. The subsequent [face argument](../research/lem-face.md) uses rationality and the bound on critical points.
 - Example 6.1 separates constant and variable numerators at order six. It also gives the exact [order-six construction](../research/con-order-six.md).
 - Theorem 6.2 classifies sharpness of the continued-fraction bound for **constant** numerators. In this repository $\delta_n^*$ covers all proper numerators. Check the scope whenever reading the same symbol in §6.
+
+## Half-plane capacity
+
+S. P. Lalley, G. F. Lawler and H. Narayanan (2009). [A Geometric Interpretation of Half-Plane Capacity](https://arxiv.org/abs/0909.0488). See [the opening definition](https://www.math.uchicago.edu/~lawler/LLN.pdf) for the Brownian normalization in the upper half-plane. [D-FLAT](../research/def-flat-capacity.md) gives the proofs needed here for semicircular obstacles.
+
+## Submodular minimization
+
+A. Schrijver (2000). [A Combinatorial Algorithm Minimizing Submodular Functions in Strongly Polynomial Time](https://doi.org/10.1006/jctb.2000.1989). Journal of Combinatorial Theory, Series B 80, 346–355. [Author archive](https://ir.cwi.nl/pub/2108/2108D.pdf). We use the minimization theorem for a real-valued submodular function on a finite power set with a value oracle. It bounds the number of oracle calls and arithmetic operations. Costs of providing the values and performing exact real comparisons require separate analysis.
