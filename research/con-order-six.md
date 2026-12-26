@@ -37,4 +37,4 @@ $$
 
 Substitution gives $a_{\delta_h}x_h+b y_h=(s+h)^8$. For $0<h<1$, $T$ maps the closed right half-plane into the open right half-plane, since the numerator of its real part is $h(1+|s|^2)+(1+h^2)\operatorname{Re}s$. The clearing factor vanishes only at $-1/h$. Both transformed polynomials have degree six because $X(1/h)$ and $Y(1/h)$ are positive. Thus all three are strictly Hurwitz. Finally $d-\delta_h=2h(1-d^2)/K$ tends to zero from above.
 
-[Arithmetic check](../scripts/check_six.py) · [Coverage](../docs/RUNNING.md) · [Matching upper-bound question](conj-six.md)
+[Arithmetic check](../scripts/check_six.py) · [Coverage](../docs/RUNNING.md) · [Matching upper bound](conj-six.md)

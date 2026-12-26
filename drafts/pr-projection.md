@@ -60,3 +60,29 @@ existing questions, maps, references and running guide. Keep the
 degree-one obstruction separate from the even-cap theorem. Check whether
 the variational argument also proves strict improvement and gives a
 finite list of isolated systems.
+
+## Integration review
+
+The degree loss is resolved by a single extra critical point on the
+positive exterior ray. In the disk, use the outer trace with a primitive
+column of both variable entries. This handles the range from cap eight
+on. Real inverse faces determine the necessary side of the exterior
+triangle. The ratio of discarded even parts also forces every equality
+case after reversal.
+
+At odd caps, fixing imaginary-axis factors and maximizing their count
+including infinity gives a residual rank bound. Same-parity coefficient
+sums and interlacing yield sharp answers at five and seven. In the
+seventh-order calculation, optimizing only the projected cubic misses
+the constraint from the even part. Use the two smaller roots for the
+interlacing test, reduce to a polynomial inequality, and check the
+unbounded range separately. Exploratory numerical optimizations using
+nonnegative prefix sums suggested the active indices. They did not
+certify stability. The final identities and rational bounds are self-contained.
+
+The face decomposition also yields an exact binary tree formula.
+Compare exit probabilities at a common tip, then use a mesh weighted
+at both endpoints. This proves the two-sided order of the gap.
+Recheck the single-annulus estimate, root brackets and linear
+combinations at integration. Promote the validated arguments in
+separate logical commits and remove this working record.
