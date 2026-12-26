@@ -1,20 +1,53 @@
 ---
 id: G-RATE
-status: blocked
-statement: "Determine sharp asymptotic bounds on δ*−δ_n* for the degree caps of D-STABILIZATION. A first missing step here is a degree-dependent lower bound on the gap."
-requires: [D-STABILIZATION, T-GLOBAL]
+status: proved
+statement: "There are absolute constants 0<c<C such that c/n ≤ δ*−δ_n* ≤ C/n for all n≥1. Equivalently the least order N(ε) for a strictly feasible parameter above δ*−ε is Θ(1/ε) as ε decreases to zero."
+requires: [D-STABILIZATION, D-BALANCE, T-TREE, L-EXIT-COST, L-FAREY-MESH]
 ---
 
 # Order cost of approaching the threshold
 
-[Route](main-asymptotic.md) · [D-STABILIZATION](def-stabilization.md) · [T-GLOBAL](thm-global.md)
+[Route](main-asymptotic.md) · [D-STABILIZATION](def-stabilization.md) · [D-BALANCE](def-balance.md) · [T-TREE](thm-tree.md) · [L-EXIT-COST](lem-exit-cost.md) · [L-FAREY-MESH](lem-farey-mesh.md)
 
-For $0<\varepsilon<\delta^*$, define
+## The two bounds
 
+For $m\ge1$ put $s_m=\max_{|P|=m}s(P)$, where $|P|$ is the
+number of intervals. The [tree formula](thm-tree.md) gives
+$\delta_{2m}^*=\sin(\pi s_m)$. Every such partition satisfies
+$s(\infty)-s(P)\ge c_0/m$ by [L-EXIT-COST](lem-exit-cost.md).
+For the other direction, take the [weighted mesh](lem-farey-mesh.md)
+with at most $m$ leaves. The upper estimate of
+[L-EXIT-COST](lem-exit-cost.md) gives a gap at most $C_0/m$ for this
+mesh. If needed refine to $m$ leaves, which only increases $s(P)$.
+Thus
 $$
-N(\varepsilon)=\min\{n\ge1:\exists\,\delta\in F_n,\ \delta>\delta^*-\varepsilon\}.
+c_0/m\le s(\infty)-s_m\le C_0/m.
 $$
 
-The global theorem ensures existence. By the defining property of the supremum and nesting, $N(\varepsilon)\le n$ exactly when $\delta^*-\delta_n^*<\varepsilon$. The strict inequality avoids an assumption about attainment.
+By nesting the even thresholds tend to $\delta^*$, so this also
+proves $\delta^*=\sin(\pi s(\infty))$. This is the
+[unrestricted formula](thm-global.md) with lower semicircle measure
+$1-2s(\infty)$. The argument here uses the finite domains and gives
+an independent passage to this value. On $[0,s(\infty)]$ the
+derivative of $\sin(\pi s)$ lies between $\pi\cos(\pi s(\infty))>0$
+and $\pi$. This transfers both bounds. Sandwich odd caps between
+adjacent even caps, enlarging the upper constant for $n=1$.
+The lower bound there follows from cap two.
 
-A construction bounds $N$ from above. A uniform obstruction for all controllers up to a given order bounds it from below. Compare both using the same degree convention.
+## Inverse formulation
+
+For $0<\varepsilon<\delta^*$ let
+$$
+N(\varepsilon)=\min\{n\ge1:\exists\,\delta\in F_n,\
+\delta>\delta^*-\varepsilon\}.
+$$
+Then $N(\varepsilon)\le n$ exactly when
+$\delta^*-\delta_n^*<\varepsilon$ by nesting and the definition of
+a supremum. In particular
+$$
+\frac{c}{\varepsilon}<N(\varepsilon)
+\le\left\lfloor C/\varepsilon\right\rfloor+1 .
+$$
+
+This determines the order of growth. Finding a leading constant,
+or proving that no single constant exists, is a finer question.
