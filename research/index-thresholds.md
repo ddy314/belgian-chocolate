@@ -32,10 +32,11 @@ the numerator degree to $n$. The first four constants coincide with
 the constant-numerator values in [Ji, Wang and Yu](../docs/REFERENCES.md#jwy),
 §6. The proofs here include arbitrary numerator degrees.
 
-## Orders ten through twenty
+## Orders ten through twenty-two
 
-The [even comparison](thm-even-twenty.md) and the
-[odd displacement proof](thm-odd-nineteen.md) give the same
+The [even comparison](thm-even-twenty.md), the
+[odd displacement proof](thm-odd-nineteen.md) and the
+[comparison at 21 and 22](thm-twenty-one.md) give the same
 threshold for both orders on each paired row. The listed
 witness works unchanged at both caps. At an odd cap here
 one may multiply it by any common quasi-stable polynomial
@@ -53,7 +54,8 @@ parameters. The proof includes both signs of the gain.
 | 14, 15 | H1L2H3K2H2K1 | 6 | 0.97838377 | $(14,6,16)$ |
 | 16, 17 | H1L2H3K2H2K2H1 | 7 | 0.97943845 | $(16,8,18)$ |
 | 18, 19 | L1H2L2H3K2H2K2H1 | 7 | 0.98023453 | $(18,8,20)$ |
-| 20 | L1H2L2H3K2H2K2H2K1 | 8 | 0.98087272 | $(20,10,22)$ |
+| 20, 21 | L1H2L2H3K2H2K2H2K1 | 8 | 0.98087272 | $(20,10,22)$ |
+| 22 | L1H2L2H4L1K3H2K2H2K1 | 8 | 0.98148774 | $(22,12,24)$ |
 
 At twelve and twenty the [witness certificates](con-improvements.md)
 give narrower rational intervals. The [comparison with the preprint](fail-reported-optima.md)
@@ -71,8 +73,8 @@ witness replaces the final two steps of the greedy path.
 ## Arbitrary orders
 
 The [fixed-order procedure](thm-fixed-order.md) gives exact
-algebraic selectors at every cap. The [first six plateaus](thm-odd-nineteen.md)
-and the [eventual plateaus](thm-odd-plateau.md) are separate
+algebraic selectors at every cap. The [first six plateaus](thm-odd-nineteen.md),
+[the seventh](thm-twenty-one.md) and the [eventual plateaus](thm-odd-plateau.md) are separate
 results. The latter theorem does not identify the last odd
 improvement. At any odd cap the [common selector](thm-common-selector.md)
 decides equality even when a sufficient test is inconclusive.

@@ -20,8 +20,8 @@ is [sharp at every improving odd cap](thm-odd-structure.md).
 From order nine both parities use the same polygon. The
 [odd rule](thm-odd-tree.md) leaves one moving root per vertex
 in a pair of projections. The first odd tie is
-[at cap nine](thm-nine.md) and [each odd order through
-nineteen](thm-odd-nineteen.md) from there is a tie. For [all sufficiently large orders](thm-odd-plateau.md)
+[at cap nine](thm-nine.md). The [ties through nineteen](thm-odd-nineteen.md)
+continue [at twenty-one](thm-twenty-one.md). For [all sufficiently large orders](thm-odd-plateau.md)
 one has $\delta_{2m+1}^*=\delta_{2m}^*$, with
 [all extremizers classified](thm-odd-equality.md).
 
@@ -57,7 +57,8 @@ to the parameter gap at each fixed even cap.
 
 For even caps through twenty the
 [computer-assisted comparison](thm-even-twenty.md) gives a unique
-maximizing tree. It uses a [relative error test](lem-tree-box.md)
+maximizing tree. The [next comparison](thm-twenty-one.md) gives
+uniqueness at twenty-two. Both use a [relative error test](lem-tree-box.md)
 for each candidate. The [smaller cases](thm-ten-twelve.md) also
 have explicit [tables of centers](index-tree-boxes.md).
 The [improvements at twelve and twenty](con-improvements.md)
@@ -85,6 +86,8 @@ For odd caps use the following complementary arguments.
   cancels](lem-pencil-ends.md). The [inverse velocity identities](thm-pencil-residues.md)
   combine all the stationarity conditions into one affine
   function and a rational function with positive real residues.
+  The [quadratic projections](lem-ordered-slopes.md) give an
+  ordering of the ratios at every interior fixed position.
 - Above the preceding even level the whole component is a
   [cone on a simplex](thm-component-simplex.md). On the face
   fixing the endpoints the [joint mark bound](lem-mark-frontier.md)
@@ -101,7 +104,11 @@ For odd caps use the following complementary arguments.
   are disjoint edges of both the coefficient hull and the
   [closed topological simplex](thm-closed-simplex.md). The
   [phase test](lem-phase-hull.md) uses the limiting vertices
-  to exclude a whole tree at once.
+  to exclude a whole tree at once, as [at order 21](thm-twenty-one.md).
+  From this order on the [angle extremes](thm-ear-angles.md)
+  occur among the end losses and the slots facing ears.
+  This uses the [bank bound](lem-bank-bound.md) and the
+  [weight of the real one-points](lem-angle-weight.md).
 - [Develop the two maps](lem-component-domain.md) into a common
   half-plane. For a sufficiently small even increment
   [boundary displacement](lem-inclusion-motion.md) and a
@@ -120,6 +127,7 @@ particular [reported configuration](index-candidates.md).
 ## Next Steps
 
 Determine the last improving odd order. Do all odd caps starting
-at nine tie the preceding even cap? The [six ties](thm-odd-nineteen.md)
-and the [explicit eventual range](lem-split-upper.md#an-effective-range)
-do not by themselves exclude isolated later improvements.
+at nine tie the preceding even cap? The first unresolved cap is 23.
+Bound the [reduced angular range](thm-ear-angles.md) uniformly
+or exclude the remaining trees using the
+[ordered projections](lem-ordered-slopes.md).

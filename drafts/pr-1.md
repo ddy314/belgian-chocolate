@@ -38,3 +38,29 @@ A failure of the phase test alone does not yield a controller.
 Add a proof and independent replay. Update the guides, threshold
 index and verification instructions. Retire this note after
 integration.
+
+## Progress on the phase test
+
+The full 21/22 replay passed. For the general orders the
+two active slots give an exact derivative with respect
+to the log scale. The difficult case is an intervening
+pair of colors K and L. Both endpoints are marked here,
+and the first pole still has multiplicity at least two.
+Compare the images of the two central triangles with
+disks of radii 1/5 and 1 slit along the same radius.
+This gives the upper bound c < 5α/2. Use the coefficient
+inequality on H to control the contribution of its real
+roots after the two nonreal one-points are included.
+This proves monotonicity of the L angle itself, including
+the transfer involving an end loss.
+
+A different idea is to multiply the odd solution by a
+quadratic and arrange two common real factors in its
+projection. Interpolation of a positive increasing
+fractional function of the squared frequency can leave
+an extra root at a negative squared frequency in K.
+For example (v+c) E(-v) - a v B(-v), a,c>0, is positive
+at v=-c for a positive odd part B. It becomes negative
+on the far negative ray when E has degree one higher
+than B and both have positive leading coefficients.
+Such a root cannot be kept in the segment lists.

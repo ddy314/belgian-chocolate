@@ -14,13 +14,11 @@ under [drafts](../drafts/README.md) for new arguments.
 Read the [fixed-order guide](../research/main-fixed-order.md),
 the [structure guide](../research/main-structure.md) and the
 [threshold table](../research/index-thresholds.md). The next
-unresolved odd cap in the table is **21**. For a general
-proof, start at [the phase test](../research/lem-phase-hull.md)
-and [the pencil identities](../research/thm-pencil-residues.md).
-The last mathematical changes are grouped by subject in commits
-`7eb11ea` (comparisons), `42fd797` (closure and hull)
-and `093deff` (the two end projections and residues).
-The links below work independently of commit history.
+unresolved odd cap in the table is **23**. For a general
+proof, start at [the reduced angle test](../research/thm-ear-angles.md)
+and [the ordered projections](../research/lem-ordered-slopes.md).
+The [comparison at 21 and 22](../research/thm-twenty-one.md)
+has an independent runnable check in the [verification guide](RUNNING.md).
 
 Use the [full class](../research/def-stabilization.md) with
 arbitrary proper real numerator and an order **cap**. Keep
@@ -39,12 +37,12 @@ in $r=\eta/(1-\eta)$. They are at the same parameter.
 | Describe the extremizers | [Even classification](../research/thm-lift-equality.md), [failure of the literal odd restriction](../research/fail-odd-display.md), [odd rule from nine](../research/thm-odd-tree.md) and [common factors in a tie](../research/thm-odd-structure.md#the-corrected-specification). |
 | Determine the first-order constant | [T-CONSTANT](../research/thm-leading-constant.md), [power saving](../research/thm-power-saving.md), [adjacent even increments](../research/thm-increment-limit.md) and [evaluation](../research/lem-constant-evaluation.md). The formula is independent of the finite thresholds. |
 | Avoid listing all ordered trees | [T-SEARCH](../research/thm-tree-search.md) screens the split sets. [T-CIRCUIT-SEARCH](../research/thm-circuit-search.md) gives a subexponential count of integer operations and signs. [T-PROFILE](../research/thm-profile-search.md) avoids tree lists at prescribed accuracy. |
-| Check finite results | [Even winners through 20](../research/thm-even-twenty.md) and [all six odd ties from 9 to 19](../research/thm-odd-nineteen.md) are computer-assisted. The general proofs do not depend on these finite lists. |
+| Check finite results | [Even winners through 20](../research/thm-even-twenty.md), [all six odd ties from 9 to 19](../research/thm-odd-nineteen.md) and [orders 21 and 22](../research/thm-twenty-one.md) are computer-assisted. The general proofs do not depend on these finite lists. |
 
 ## Open question 1 · Last odd improvement
 
-The known improving odd orders are $1,3,5,7$. All six checked
-orders $9,11,\ldots,19$ tie the preceding even threshold,
+The known improving odd orders are $1,3,5,7$. All seven checked
+orders $9,11,\ldots,21$ tie the preceding even threshold,
 with no primitive maximizer. The [eventual theorem](../research/thm-odd-plateau.md)
 and [classification](../research/thm-odd-equality.md) apply
 whenever the stated gap test passes, unconditionally for
@@ -65,7 +63,7 @@ An exact selector for each order does not establish this claim.
    Failure of this sufficient exclusion leaves a candidate.
    Use the [joint mark comparison](../research/lem-mark-frontier.md)
    or the [odd determinant](../research/thm-odd-tree.md#use-in-exact-selection)
-   for survivors. For order 21 the two tree sizes are 10 and 11.
+   for survivors. For order 23 the two tree sizes are 11 and 12.
    A new finite result needs certified coverage of all challengers,
    including ties, and exact error margins.
 3. For an order-independent argument use [L-PENCIL-ENDS](../research/lem-pencil-ends.md)
@@ -77,41 +75,21 @@ An exact selector for each order does not establish this claim.
    $2\alpha^2/(\delta(t^2+\alpha^2))$. Setting
    $h(i\alpha)=l(i\alpha)$ would incorrectly remove it.
 
-### Unverified direction left at the stopping point
+### A smaller comparison for all remaining orders
 
-The following is a research lead only. No proof depends on it.
-Try to reduce the phase comparison to the two end losses and
-the two slots facing each interior ear. At a fixed height set
-$I_X=\sum_{x\in X}\arctan(x/\alpha)$ for the real marks of
-color $X$, with multiplicities. Start with the
-[transfer of a gap](../research/lem-mark-frontier.md#comparing-motions)
-from $k$ to $z$, $k<z$. Check the normalization of the field
-of velocities against the change of $\log p$ for the leading
-numerator coefficient $p$. The candidate field is
+By [T-EAR-ANGLES](../research/thm-ear-angles.md) only the two
+end losses and the two slots facing each interior ear are needed
+to bound the real angle sum. This applies to the denominator
+itself. The [estimate on real one-points](../research/lem-angle-weight.md)
+accounts for the nonreal pair. On this shorter list keep track
+of winding. An upper bound on the range below the required
+angle, uniform in the tree size, would settle the question.
 
-$$
-\frac{(1-t^2)(t^2+\alpha^2)}{(c-t)(t-k)(t-z)} .
-$$
-
-For an end loss try the formal place $-1$ or $1$ and
-cancel the corresponding factor. For consecutive slots
-the intervening marks miss at least one color unless
-the slots face an ear. Try to prove monotonicity of
-$I_H$ across such consecutive vertices, using the equality
-of changes of $I_K,I_L$ and the correction from the
-nonreal pair for $I_H$. In passing to the bottom use
-continuous real angles or justify any choice of branch.
-To compare with a primitive pencil one must bound the
-difference between $h(i\alpha)$ and $l(i\alpha)$ via
-$V_0'(i\alpha)$ in [the nonreal pole calculation](../research/thm-pencil-residues.md#the-two-nonreal-poles).
-The prescribed phase applies directly to $K,L$ only.
-
-An exploratory floating-point calculation on the 52 trees
-of the finite comparison left rows $(M,i)=(5,5),(7,61)$
-in the zero-based order of [the odd table](../research/thm-odd-nineteen.md).
-These two cases are already covered there by the certified
-displacement argument. This experiment neither certifies the
-reduction nor settles any higher order.
+A primitive maximum also has an additional full-degree map for
+each interior fixed position, by [L-ORDERED-SLOPES](../research/lem-ordered-slopes.md).
+The two moving marks in its own run straddle the fixed position.
+The ordering holds in a tie as well, using the characterization
+of a collision at the preceding threshold.
 
 ## Open question 2 · Exact bit cost
 
@@ -140,7 +118,7 @@ python3 run.py check
 git diff --check origin/main
 ~~~
 
-On Windows use `python.exe` for Python 3. The launcher checks
+On Windows use `python.exe` for Python 3. The lightweight check covers
 the map, local links, headers, dependencies and the order-six
 arithmetic. It does not validate the analytic proofs or
 replay the larger certificates. The [verification guide](RUNNING.md)

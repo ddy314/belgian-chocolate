@@ -58,11 +58,14 @@ subexponential remains open.
   degree and satisfy [joint residue identities](research/thm-pencil-residues.md).
 * Every even order improves strictly on its predecessor. The
   [first tie is at nine](research/thm-nine.md), followed by ties
-  at [11, 13, 15, 17 and 19](research/thm-odd-nineteen.md).
+  at [11, 13, 15, 17 and 19](research/thm-odd-nineteen.md) and
+  [at 21](research/thm-twenty-one.md).
   The proof bounds the [motion of the roots](research/lem-odd-displacement.md)
   on a [simplex of maps](research/thm-component-simplex.md).
-  For all sufficiently
-  large $m$ one has [$\delta_{2m+1}^*=\delta_{2m}^*$](research/thm-odd-plateau.md),
+  From cap 21 the [angle comparison](research/thm-ear-angles.md)
+  needs only the two ends and the slots facing ears. A primitive
+  maximum also gives [ordered quadratic projections](research/lem-ordered-slopes.md).
+  For all sufficiently large $m$ one has [$\delta_{2m+1}^*=\delta_{2m}^*$](research/thm-odd-plateau.md),
   and all relaxed maximizers there are [even maximizers times
   a common factor of degree at most one](research/thm-odd-equality.md).
   The last improving odd order is not identified.
@@ -99,6 +102,8 @@ The [comparison through order twenty](research/thm-even-twenty.md)
 gives a unique winning tree at each even order in that range,
 with [improvements at twelve and twenty](research/con-improvements.md).
 In particular $0.9808727246213234<\delta_{20}^*<0.9808727246213235$.
+[At order 22](research/thm-twenty-one.md) the winning tree is again
+unique, with $0.98148774141431063097<\delta_{22}^*<0.98148774141431063098$.
 An [integer certificate](research/fail-greedy.md) shows that
 best single refinements fail by 82 leaves and gives strict
 witnesses at caps 72 and 164.

@@ -6,11 +6,18 @@ Run from the repository root with Python 3.10 or later. All checks use the stand
 
 | Command | Coverage |
 |---|---|
-| `python3 run.py check` | Run both checks below. |
+| `python3 run.py check` | Run the two lightweight checks, `map` and `six`. |
 | `python3 run.py map` | Check the [map](../scripts/check_map.py), local Markdown links, simple heading anchors, topic sections, four-field headers, direct dependency links, unique IDs and acyclicity. |
 | `python3 run.py six` | Check the [root brackets and polynomial identity](../scripts/check_six.py) from [C-SIX](../research/con-order-six.md). |
 
-A successful run prints `PASS research map` with file counts and `PASS order six: root isolation and boundary identity`. A failed check exits with a nonzero status. The map checker covers the repository's inline relative link convention. It reads the metadata format specified in [AGENTS.md](../AGENTS.md).
+The extended command `python3 run.py twenty-one` certifies
+[orders 21 and 22](../research/thm-twenty-one.md) from scratch. It runs
+the [tree comparisons](../scripts/tree_centers.py) through 11 leaves
+using up to eight workers, then the [vertex tests](../scripts/check_twenty_one.py).
+It ends with `PASS caps 21 and 22`, 16,796 trees at the last level,
+440 ordinary vertices and 20 unreduced ear limits.
+
+A successful lightweight run prints `PASS research map` with file counts and `PASS order six: root isolation and boundary identity`. A failed check exits with a nonzero status. The map checker covers the repository's inline relative link convention. It reads the metadata format specified in [AGENTS.md](../AGENTS.md).
 
 ## Scope of the arithmetic check
 
