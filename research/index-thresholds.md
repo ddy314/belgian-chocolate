@@ -7,6 +7,11 @@ is rounded for orientation. Follow the proof links for the exact
 selectors, inequalities and witnesses. In every row
 $F_n=(0,\delta_n^*)$ by [L-CLOSURE](lem-closure.md).
 
+By the [parity theorem](thm-parity.md) the thresholds increase
+strictly up to eight. Every subsequent even–odd pair shares
+its even threshold. The [four exceptional odd triples](thm-exceptional-odd.md)
+are unique up to common scale and reversal.
+
 ## Orders one through nine
 
 | Cap $n$ | Exact $\delta_n^*$ | Approximation | Witness degrees $(x,y,z)$ | Proof |
@@ -61,14 +66,15 @@ At twelve and twenty the [witness certificates](con-improvements.md)
 give narrower rational intervals. The [comparison with the preprint](fail-reported-optima.md)
 explains the changed entries.
 
-## Orders 22 through 86
+## Orders 22 through 87
 
 For each $11\le j\le43$ the [winning prefix](thm-chain-ties.md)
 at $2j$ consists of the first $j-1$ entries of the
 [mediant list](../scripts/split_chain.txt). Apply the
 [polygon rule](thm-tree-factors.md) to recover the exact
 selector and relaxed factors. Each odd order $2j+1$ with
-$j\le42$ in this range has the same threshold as $2j$.
+$j\le43$ in this range has the same threshold as $2j$.
+The [high-order proof](thm-high-ties.md) supplies the tie at 87.
 For example the [replay](../docs/RUNNING.md) gives
 
 $$
@@ -87,9 +93,14 @@ witness replaces the final two steps of the greedy path.
 
 ## Arbitrary orders
 
-The [fixed-order procedure](thm-fixed-order.md) gives exact
-algebraic selectors at every cap. The [first six plateaus](thm-odd-nineteen.md),
-[the comparisons through 85](thm-chain-ties.md) and the [eventual plateaus](thm-odd-plateau.md) are separate
-results. The latter theorem does not identify the last odd
-improvement. At any odd cap the [common selector](thm-common-selector.md)
-decides equality even when a sufficient test is inconclusive.
+For any $n\ge8$, set $m=\lfloor n/2\rfloor$. The
+[fixed-order procedure](thm-fixed-order.md) for $2m$ gives the
+exact answer at $n$. All [maximizing trees](thm-tree.md)
+give relaxed extremizers at both caps. At the odd cap allow
+also a common linear factor with nonpositive real root.
+
+The [first six plateaus](thm-odd-nineteen.md),
+[comparisons through 85](thm-chain-ties.md) and
+[all higher plateaus](thm-high-ties.md) exhaust the odd
+orders from nine. The separate [common selector](thm-common-selector.md)
+applies without this reduction.

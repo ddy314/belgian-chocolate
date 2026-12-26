@@ -38,3 +38,6 @@ construction in Charles and Boston, §4, already does so. The
 [all-caps theorem](thm-all-caps.md) and the
 [odd determinant conditions](thm-odd-structure.md#the-corrected-specification)
 give precise replacements.
+
+The [parity theorem](thm-parity.md) settles the condition in
+this criterion. The four specified exceptions are exhaustive.

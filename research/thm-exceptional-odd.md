@@ -1,7 +1,7 @@
 ---
 id: T-EXCEPTIONAL-ODD
 status: proved
-statement: "At each of the caps 1, 3, 5 and 7 the positive monic relaxed maximizer is unique. It is the triple displayed in L-CLOSURE, T-SMALL, T-FIVE or T-SEVEN, respectively. All relaxed maximizers are obtained by common nonzero scaling and possible reversal at the given cap."
+statement: "At each of the caps 1, 3, 5 and 7 the positive relaxed maximizer with x monic is unique. It is the triple displayed in L-CLOSURE, T-SMALL, T-FIVE or T-SEVEN, respectively. All relaxed maximizers are obtained by common nonzero scaling and possible reversal at the given cap."
 requires: [D-STABILIZATION, L-CLOSURE, T-SMALL, T-FIVE, T-SEVEN, L-SEVEN-SIGN]
 ---
 

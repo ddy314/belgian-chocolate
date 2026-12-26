@@ -91,5 +91,6 @@ literal by [L-CLOSURE](lem-closure.md). In particular all sufficiently
 large values of the least sufficient order are even.
 
 This proof supplies a test at any given pair of even orders.
-It does not assert a sharp onset of the equalities or monotonicity
-of the scaled differences in (1).
+It gives no monotonicity of the scaled differences in (1).
+The [sharp onset at nine](thm-parity.md) follows from a
+separate argument with finite certificates.

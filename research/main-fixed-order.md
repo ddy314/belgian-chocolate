@@ -12,10 +12,16 @@ trees and of boundary root patterns.
 
 ## Current Result
 
+By the [parity classification](thm-parity.md) the same
+$m$-leaf tree problem solves both caps $2m$ and $2m+1$
+for $m\ge4$. Use the [four exceptional cases](thm-exceptional-odd.md)
+for the smaller odd caps. This route includes a finite
+computer-assisted proof of the parity reduction.
+
 The [uniform procedure](thm-fixed-order.md) gives an exact
 algebraic selector, recovers a relaxed witness and decides
-strict feasibility by $\delta<\delta_n^*$. Its simplest
-version for either parity is a [single pair of stages](thm-common-selector.md).
+strict feasibility by $\delta<\delta_n^*$. An independent
+version for either parity uses a [single pair of stages](thm-common-selector.md).
 Choose the three real root lists, then solve a linear residue
 test. At fixed $d=\lceil n/2\rceil+1$ the even order allows one
 additional support point in each row. Common entries, roots
@@ -28,7 +34,7 @@ at zero, missing degrees and both gain signs are covered.
 | Certified width $2^{-p}$ | [Dynamic programming](thm-profile-search.md) in $\operatorname{poly}(\log(n+1))\exp(O(p^4))$ bit operations |
 | One tree and its normalized controller to $p$ bits | [Polynomial bit time in $n,p$](thm-tree-bits.md) |
 | Certified width $2^{-p}$ at high precision | [Candidate evaluation](thm-exact-bits.md) in $\exp(O(n^{767/768}\log n))\operatorname{poly}(n,p)$ bit operations |
-| Exact maximum of uniquely specified tree values | [Subexponential generation](thm-tree-search.md) and [explicit bound](thm-power-saving.md) $\exp(O(n^{767/768}\log n))$ on the number of exact comparisons, with direct elimination only at bounded odd orders |
+| Exact maximum of uniquely specified tree values | [Subexponential generation](thm-tree-search.md) and [explicit bound](thm-power-saving.md) $\exp(O(n^{767/768}\log n))$ on the number of exact comparisons for the even representative of each pair |
 | Exact selection using integer operations and signs | [Subexponential operation count](thm-circuit-search.md) $\exp(O(n^{767/768}\log(n+1)))$ |
 | Exact selection with ties, including precision | [Singly exponential bit bound](thm-exact-bits.md#resolving-equality) $2^{O(n)}$, also achievable in [polynomial space](thm-circuit-search.md#polynomial-space-and-singly-exponential-bit-time) |
 
@@ -45,19 +51,14 @@ quantifier elimination.
    at every smaller parameter. For the endpoint use the
    [parity selector](thm-common-selector.md) directly or the
    [colored polygon](thm-tree-factors.md) at even orders.
-2. Use the [threshold table](index-thresholds.md) through 86.
-   For other odd orders first try the [rational gap test](thm-fixed-order.md#the-exact-selection)
-   on two neighboring even orders. It succeeds eventually by
-   the [plateau theorem](thm-odd-plateau.md). An
-   [unconditional cutoff](lem-split-upper.md#an-effective-range)
-   also works. At other orders the same three-list selector
-   decides the answer, including equality. The
-   [odd polygon rule](thm-odd-tree.md) is an alternative for
-   analyzing individual configurations from cap nine. The
-   [mark displacement criterion](lem-odd-displacement.md)
-   can exclude whole trees using one or two gaps at a time.
-   The [phase criterion](lem-phase-hull.md) uses only
-   single-slot limits at the preceding even threshold.
+2. The [threshold table](index-thresholds.md) identifies
+   the even winners through 86. For any larger order one
+   needs only the even cap $2\lfloor n/2\rfloor$.
+   The [height gap and angle bounds](thm-high-ties.md)
+   exclude all primitive odd maxima. The independent
+   [rational gap test](thm-fixed-order.md#the-exact-selection)
+   and the general selector remain available without the
+   finite parity calculation.
 3. To screen the even candidates, minimize a
    [priced submodular cost](lem-priced-oracle.md) at neighboring
    prices. The [price limit](thm-price-limit.md) controls the

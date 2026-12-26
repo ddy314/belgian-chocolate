@@ -9,21 +9,21 @@ always contain a quasi-stable optimum under the full degree cap?
 
 ## Current Result
 
-**[Yes at every even cap](conj-configuration.md).** In fact all
-extremizers in the closure have that form after scaling and possible
-reversal. At [odd caps including three, five and seven](fail-odd-display.md)
-even the two-exception root restriction of §5 fails.
-The [all-caps specification](thm-all-caps.md) leaves at most $n$
-strictly stable roots in the three polynomials combined. This bound
-is [sharp at every improving odd cap](thm-odd-structure.md).
+The [full classification](thm-parity.md) gives the exact answer.
+The factor family contains an optimum at **every cap except
+1, 3, 5 and 7**. At those four orders the
+[positive maximizer](thm-exceptional-odd.md) is unique up to
+scale. At [even caps](conj-configuration.md) every relaxed
+maximum has the specified form up to scaling and reversal.
 
-From order nine both parities use the same polygon. The
-[odd rule](thm-odd-tree.md) leaves one moving root per vertex
-in a pair of projections. The first odd tie is
-[at cap nine](thm-nine.md). The [ties through nineteen](thm-odd-nineteen.md)
-continue [through 85](thm-chain-ties.md). For [all sufficiently large orders](thm-odd-plateau.md)
-one has $\delta_{2m+1}^*=\delta_{2m}^*$, with
-[all extremizers classified](thm-odd-equality.md).
+Every even cap strictly improves on the preceding odd one.
+For every $m\ge4$ the odd cap $2m+1$ has exactly the threshold
+of $2m$. Its relaxed maximizers are precisely the preceding
+ones with a common nonzero quasi-stable factor of degree at most
+one. This is a computer-assisted theorem in the full proper class.
+The [eventual plateau](thm-odd-plateau.md) and its
+[equality cases](thm-odd-equality.md) also have independent
+analytic proofs.
 
 ## Proof Routes
 
@@ -67,7 +67,10 @@ have direct contraction certificates independent of the exhaustive
 comparison. [Neither old pattern](fail-reported-optima.md) can be
 rescued by reordering its factors.
 
-For odd caps use the following complementary arguments.
+For odd caps, first [classify equality at 1, 3, 5 and 7](thm-exceptional-odd.md)
+by the saturated coefficient inequalities. At all higher odd
+orders assume a primitive maximum, including a possible tie.
+The following arguments restrict and then exclude it.
 
 - The [cross product](lem-boundary-rank.md) bounds the kernel
   dimension for any fixed boundary factors. Three
@@ -83,7 +86,7 @@ For odd caps use the following complementary arguments.
   determines the common tree. [Cancellation](lem-pencil-cancellation.md)
   forces an even multiple. Otherwise [one moving root per run](lem-moving-root.md)
   and [signed stationarity](thm-odd-tree.md) fix the multiplicities.
-- At a primitive maximum from nine, [neither end projection
+- Under this hypothesis [neither end projection
   cancels](lem-pencil-ends.md). The [inverse velocity identities](thm-pencil-residues.md)
   combine all the stationarity conditions into one affine
   function and a rational function with positive real residues.
@@ -114,13 +117,21 @@ For odd caps use the following complementary arguments.
   extremes. A [chain of charges](lem-chain-screen.md) from
   [interacting splits](thm-split-interaction.md) and a
   [uniform split bound](lem-split-price.md) excludes whole
-  families before the angle test.
-- [Develop the two maps](lem-component-domain.md) into a common
-  half-plane. For a sufficiently small even increment
-  [boundary displacement](lem-inclusion-motion.md) and a
-  [real collar](lem-real-collar.md) force sign agreement outside
-  a small set. This excludes [any primitive odd optimum](thm-odd-equality.md)
-  in the indicated range.
+  families before the angle test. The [finite comparison](thm-chain-ties.md)
+  covers every odd cap from 21 through 85.
+- For [all odd caps from 87](thm-high-ties.md) use the
+  [inclusion in a tree domain](lem-component-domain.md).
+  Its [Cauchy transform](lem-projection-motion.md) controls
+  both projections away from two short exceptional sets.
+  Local inversion on a slit value plane gives the
+  [necessary height gap](thm-height-gap.md). In particular
+  each terminal split must have appreciable gain.
+  An [upper bound on this gain](lem-high-split.md) gives
+  [2389 possible splits](thm-split-universe.md), including
+  their ancestors. Use a [structured inverse test](lem-structured-box.md)
+  for the tree equations and [bounds on whole families](lem-angle-envelopes.md)
+  to complete the angle comparison. The [replay](../docs/RUNNING.md)
+  needs no list of high-order winners.
 
 ## Obstructions
 
@@ -132,8 +143,7 @@ particular [reported configuration](index-candidates.md).
 
 ## Next Steps
 
-Determine the last improving odd order. Do all odd caps starting
-at nine tie the preceding even cap? The first unresolved cap is 87.
-Bound the [reduced angular range](thm-ear-angles.md) uniformly
-or exclude the remaining trees using the
-[ordered projections](lem-ordered-slopes.md).
+Is the maximizing ordered tree unique at every even cap?
+Uniqueness is verified through 86. The
+[greedy counterexample](fail-greedy.md) shows that one cannot
+deduce uniqueness by assuming that the winners are nested.
