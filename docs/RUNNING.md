@@ -93,6 +93,21 @@ check the triangular coefficient system and the highest power
 of the deformation parameter's reciprocal in the characteristic
 polynomial. Only the precision bound is needed at run time.
 
+For the [integer comparison](../research/thm-tree-circuits.md)
+check the initial [inverse bound](../research/lem-tree-conditioning.md),
+the order of the two updates and the tie margin. In the
+[space calculation](../research/thm-circuit-search.md) check
+the carry direction, the sign of a negative residue class
+after reconstruction and the separate zero test.
+
+For the [bottom level](../research/thm-closed-simplex.md)
+distinguish a common linear factor at an old mark from one
+strictly inside an old leaf. The [endpoint argument](../research/lem-pencil-ends.md)
+needs a separate case when a fixed entry is the extra
+singleton of an enlarged run. In the [residue identities](../research/thm-pencil-residues.md)
+the two nonreal poles use two possibly different values
+$h(i\alpha)$ and $l(i\alpha)$. Retain their contribution to $N$.
+
 The algorithms in these proofs are mathematical constructions.
 The launcher implements none of the proposed search algorithms.
 

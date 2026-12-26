@@ -129,3 +129,7 @@ There the dependence on $1/\epsilon$ is reduced to a polynomial
 in its bit length, with the same candidate generation. A separate
 algebraic separation estimate gives total bit time $2^{O(n)}$
 for exact selection, including all equality decisions.
+The [integer circuit version](thm-circuit-search.md) counts
+the elementary operations inside these comparisons as well.
+It also gives a polynomial-space implementation under the
+same singly exponential bit bound.

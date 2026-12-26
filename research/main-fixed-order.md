@@ -29,7 +29,8 @@ at zero, missing degrees and both gain signs are covered.
 | One tree and its normalized controller to $p$ bits | [Polynomial bit time in $n,p$](thm-tree-bits.md) |
 | Certified width $2^{-p}$ at high precision | [Candidate evaluation](thm-exact-bits.md) in $\exp(O(n^{767/768}\log n))\operatorname{poly}(n,p)$ bit operations |
 | Exact maximum of uniquely specified tree values | [Subexponential generation](thm-tree-search.md) and [explicit bound](thm-power-saving.md) $\exp(O(n^{767/768}\log n))$ on the number of exact comparisons, with direct elimination only at bounded odd orders |
-| Exact selection with ties, including precision | [Singly exponential bit bound](thm-exact-bits.md#resolving-equality) $2^{O(n)}$ |
+| Exact selection using integer operations and signs | [Subexponential operation count](thm-circuit-search.md) $\exp(O(n^{767/768}\log(n+1)))$ |
+| Exact selection with ties, including precision | [Singly exponential bit bound](thm-exact-bits.md#resolving-equality) $2^{O(n)}$, also achievable in [polynomial space](thm-circuit-search.md#polynomial-space-and-singly-exponential-bit-time) |
 
 The [cost convention](thm-fixed-order.md#cost-conventions)
 distinguishes representing the exact answer, comparing algebraic
@@ -55,6 +56,8 @@ quantifier elimination.
    analyzing individual configurations from cap nine. The
    [mark displacement criterion](lem-odd-displacement.md)
    can exclude whole trees using one or two gaps at a time.
+   The [phase criterion](lem-phase-hull.md) uses only
+   single-slot limits at the preceding even threshold.
 3. To screen the even candidates, minimize a
    [priced submodular cost](lem-priced-oracle.md) at neighboring
    prices. The [price limit](thm-price-limit.md) controls the
@@ -77,6 +80,11 @@ quantifier elimination.
    separate exit probabilities. A [quadratic polynomial
    system and deformation](lem-tree-separation.md) give a
    sufficient precision even for certifying equality.
+6. For exact comparisons use the [conditioning bound](lem-tree-conditioning.md)
+   to start a [simultaneous iteration](thm-tree-circuits.md)
+   for the ordered solution and its inverse Jacobian.
+   The [integer search](thm-circuit-search.md) separates the
+   cost of constructing circuits from the bit cost of signs.
 
 ## Obstructions
 

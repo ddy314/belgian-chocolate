@@ -13,6 +13,8 @@ for its limit.
 
 **[Fixed-order guide](research/main-fixed-order.md)** · [Research map](main.md) · [Conventions](research/def-stabilization.md) · [Threshold table](research/index-thresholds.md) · [Bibliography](docs/REFERENCES.md)
 
+For the next research session, see the [handover](docs/HANDOVER.md).
+
 ## Determining the answer at a given order
 
 Strict feasibility holds precisely on
@@ -32,8 +34,11 @@ using $\operatorname{poly}(\log(n+1))\exp(O(p^4))$ bit operations.
 At high precision [each tree](research/thm-tree-bits.md) takes
 polynomial bit time in $n,p$. There are at most
 $\exp(O(n^{767/768}\log n))$ candidates to compare.
-[Exact selection](research/thm-exact-bits.md) including ties has
-a $2^{O(n)}$ bit bound. Whether the total bit cost can be made
+[Exact comparisons](research/thm-tree-circuits.md) reduce to
+signs of short integer circuits. The [full search](research/thm-circuit-search.md)
+uses subexponentially many integer operations and signs.
+A separate implementation uses polynomial space and $2^{O(n)}$
+bit operations. Whether the total bit cost can be made
 subexponential remains open.
 
 ## Structure and parity
@@ -49,6 +54,8 @@ subexponential remains open.
   [exactly $n$ strictly left-half-plane roots](research/thm-odd-structure.md)
   in total. From order nine a [second rule on the same polygon](research/thm-odd-tree.md)
   determines all boundary multiplicities at primitive maxima.
+  Their [end projections](research/lem-pencil-ends.md) retain full
+  degree and satisfy [joint residue identities](research/thm-pencil-residues.md).
 * Every even order improves strictly on its predecessor. The
   [first tie is at nine](research/thm-nine.md), followed by ties
   at [11, 13, 15, 17 and 19](research/thm-odd-nineteen.md).

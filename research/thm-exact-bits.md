@@ -83,3 +83,8 @@ monomials of the deformation, the conjugates of the selected
 roots or the excluded ordered trees. The exact bit bound is
 singly exponential. Whether the whole search has subexponential
 bit cost remains open.
+
+For an alternative implementation see [T-CIRCUIT-SEARCH](thm-circuit-search.md).
+It uses [short integer circuits](thm-tree-circuits.md) and
+can keep the working storage polynomial within the same
+bit-time bound.

@@ -7,6 +7,8 @@ handle limits at a degree cap. The
 [odd-part projection](research/lem-odd-part.md) is shared by all
 the routes below. The [fixed-order guide](research/main-fixed-order.md)
 gives a direct route to an exact answer at any cap.
+The [handover](docs/HANDOVER.md) records the current boundaries
+of the results and the next checks.
 
 | Target | Result | Further question |
 |---|---|---|

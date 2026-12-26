@@ -81,6 +81,10 @@ For odd caps use the following complementary arguments.
   determines the common tree. [Cancellation](lem-pencil-cancellation.md)
   forces an even multiple. Otherwise [one moving root per run](lem-moving-root.md)
   and [signed stationarity](thm-odd-tree.md) fix the multiplicities.
+- At a primitive maximum from nine, [neither end projection
+  cancels](lem-pencil-ends.md). The [inverse velocity identities](thm-pencil-residues.md)
+  combine all the stationarity conditions into one affine
+  function and a rational function with positive real residues.
 - Above the preceding even level the whole component is a
   [cone on a simplex](thm-component-simplex.md). On the face
   fixing the endpoints the [joint mark bound](lem-mark-frontier.md)
@@ -91,6 +95,13 @@ For odd caps use the following complementary arguments.
   proofs are available at [nine](thm-nine.md) and
   [eleven](thm-eleven.md). The latter uses
   [one-gap bounds](lem-one-gap.md) on the fixed clusters.
+- At fixed level the [convex hull of the coefficient pairs](thm-coefficient-simplex.md)
+  is an affine simplex. At the preceding even threshold keep
+  the pairs before cancellation. The [degree-loss segments](thm-cancellation-edges.md)
+  are disjoint edges of both the coefficient hull and the
+  [closed topological simplex](thm-closed-simplex.md). The
+  [phase test](lem-phase-hull.md) uses the limiting vertices
+  to exclude a whole tree at once.
 - [Develop the two maps](lem-component-domain.md) into a common
   half-plane. For a sufficiently small even increment
   [boundary displacement](lem-inclusion-motion.md) and a
