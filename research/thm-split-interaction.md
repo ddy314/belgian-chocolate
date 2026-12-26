@@ -172,10 +172,12 @@ $$
 N_0={}&(c-k)^2\big[(2yB+2T(1-y^2))(c-y)(y-k)
               +(1-y^2)B(2c-3y+k)\big]\\
       &-yA(c-y)(y-k)^2,\\
-N_1={}&cN_0-3ky(T+c^2)(c+1)(c-k)(c-y)(k-y)^2 .
+N_1={}&cN_0+3ky(T+c^2)(c+1)(c-k)(c-y)(k-y)^2 .
 \end{aligned}
 $$
 
+The plus sign in $N_1$ comes from the product of $-yc_r$
+in (3) with the negative endpoint of (2).
 Here is the coefficient check. In $N_e$ replace $k^i$ by
 $(u-1)^i(u+1)^{4-i}$, and likewise $y^j$ with variable $v$.
 This clears positive denominators at $u=(1+k)/(1-k)>0$ and
@@ -207,8 +209,10 @@ $$
 For instance the multiplier for output degree $l$ from input
 degree $i$ is $\sum_a(-1)^{i-a}\binom ia\binom{4-i}{l-a}$.
 These two substitutions and the binomial theorem suffice
-for the tables. An [exact replay](../scripts/check_split.py)
-is available. Both polynomials are strictly positive by (1).
+for the tables. The [exact replay](../scripts/check_split.py) also checks
+the cleared expressions against direct differentiation of
+the velocity and residue on a rational interpolation grid.
+Both polynomials are strictly positive by (1).
 
 Integrating (3) gives a positive rectangular difference for
 $\log\alpha$. Exhaust the open square by compact rectangles.
