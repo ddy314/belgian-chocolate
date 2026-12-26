@@ -86,3 +86,27 @@ at both endpoints. This proves the two-sided order of the gap.
 Recheck the single-annulus estimate, root brackets and linear
 combinations at integration. Promote the validated arguments in
 separate logical commits and remove this working record.
+
+## Final review additions
+
+The fixed boundary matrix admits a stronger rank argument via the
+cross product of two kernel vectors. For primitive odd triples three
+parity minors give the opposite inequality. At an improving odd
+maximum the number of strictly stable roots is therefore exactly
+the cap, ruling out even the two-exception extension of the displayed
+family. An odd lift is equivalent to the signed residue inequalities.
+
+For even caps the residue calculation survives splitting of multiple
+roots in a first-order coefficient limit. This gives strict local
+maximality of every tree and a linear global distance bound. Use
+the tighter two-cusp estimate when the negative ray covers the
+negative axis to identify all trees above the lower cutoff.
+
+The lists at twelve and twenty have strict improvements with separate
+rational contraction certificates. For the computer-assisted appendix
+the first attempt solving from uniformly spaced vertices missed many
+cases. Inserting a vertex into an already treated smaller tree,
+updating the relative gaps and then testing a contraction box
+recovers all cases. Recheck the centers independently with exact
+rational ratios, inverse norm bounds and a separate enumeration of
+the Farey triangles. Use no sampled assertion in the comparison.

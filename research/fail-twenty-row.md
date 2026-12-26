@@ -61,5 +61,7 @@ C_3>A_2>C_1>A_1>C_2>B_1>A_3>B_2>A_4>0.
 $$
 This is exactly the order above. The witness exceeds $4/\sqrt{17}$,
 so [T-TREE-FACTORS](thm-tree-factors.md) identifies it with the
-balanced tree. Comparing it with all other degree-twenty trees
-remains a separate question.
+balanced tree. A [different configuration](con-improvements.md)
+strictly improves its parameter. The separate
+[finite comparison](thm-even-twenty.md) places this worked example
+second among all degree-twenty trees.

@@ -1,13 +1,13 @@
 ---
 id: T-TREE-FACTORS
 status: proved
-statement: "Each m-leaf tree determines an ordered multiplicity pattern for the Charles–Boston equations. With distinct positive parameters in that order and α≥4 the pattern has at most one solution after monic normalization. For m≥4 these systems contain every oriented maximum at cap 2m."
-requires: [D-FIBERS, L-VARIATION, L-FACE, T-TREE, T-EIGHT, T-LIFT-EQUALITY]
+statement: "Each m-leaf tree determines an ordered multiplicity pattern for the Charles–Boston equations. For m≥2 and distinct positive parameters in that order the pattern has exactly one monic solution with α≥3. These systems contain every oriented maximum at cap 2m."
+requires: [D-FIBERS, L-VARIATION, L-FACE, D-BALANCE, T-TREE, T-SMALL, T-LIFT-EQUALITY]
 ---
 
 # Reading the polynomial factors from a tree
 
-[Structure](main-structure.md) · [D-FIBERS](def-three-fibers.md) · [L-VARIATION](lem-variation.md) · [L-FACE](lem-face.md) · [T-TREE](thm-tree.md) · [T-EIGHT](thm-eight.md) · [T-LIFT-EQUALITY](thm-lift-equality.md)
+[Structure](main-structure.md) · [D-FIBERS](def-three-fibers.md) · [L-VARIATION](lem-variation.md) · [L-FACE](lem-face.md) · [D-BALANCE](def-balance.md) · [T-TREE](thm-tree.md) · [T-SMALL](thm-small.md) · [T-LIFT-EQUALITY](thm-lift-equality.md)
 
 This gives a finite algebraic use of the [tree formula](thm-tree.md).
 One can specify all the systems without evaluating a conformal map.
@@ -59,15 +59,22 @@ $A_v=-u=(1+t)/(1-t)$. The two endpoint rules follow from
 once to each color. This gives $\deg H=m-1$, $\deg L=m+1$ and
 the claimed degree of $K$.
 
-## Why there is at most one solution above the cutoff
+## Why there is exactly one solution above the cutoff
+
+Every tree for $m\ge2$ refines the two-leaf partition. By
+[balance](def-balance.md#balance-and-comparison), [T-TREE](thm-tree.md)
+and [T-SMALL](thm-small.md), its parameter is at least
+$\cos(\pi/10)>3/\sqrt{10}$, hence $\alpha>3$.
 
 Conversely the distinct factors preclude cancellation. The fiber
 points on the segment number $m+1$ without multiplicity. As in the
 [critical count](lem-variation.md#local-constraints), the degree
 $m+1$ therefore leaves exactly one critical point outside the three
 fibers. It lies on $(1,\infty)$ since the map is positive there
-and vanishes at both ends. When $\alpha\ge4$,
-[L-FACE](lem-face.md) puts the nonreal one-point on the outer face.
+and vanishes at both ends. Thus on $(-\infty,-1)$ the derivative
+never vanishes and the map decreases from zero to $-\infty$.
+When $\alpha\ge3$, [L-FACE](lem-face.md) therefore puts the
+nonreal one-point on the outer face.
 The reconstruction in [T-TREE](thm-tree.md#from-a-maximum-to-a-tree)
 uses just these properties, so it applies to this solution as well.
 
@@ -82,8 +89,8 @@ then determines the split. Thus the balanced tree construction
 recovers a unique rational map. Coprimality and monic normalization
 recover a unique triple.
 
-For $m\ge4$ the cutoff holds at the maximum by [T-EIGHT](thm-eight.md).
 All maximizing maps are included by [T-TREE](thm-tree.md), and
 [T-LIFT-EQUALITY](thm-lift-equality.md) recovers every oriented
-maximum. The rule supplies an exhaustive list of systems. Comparing
-the solutions at higher orders still requires work.
+maximum. The rule supplies an exhaustive list of systems. The
+[finite comparison](thm-even-twenty.md) carries this out through
+order twenty.

@@ -1,7 +1,7 @@
 ---
 id: L-FACE
 status: proved
-statement: "For a segment map with α≥4 and at most one critical point outside the three fibers counted with multiplicity, the face next to infinity in the lower half-plane touches −iα. In particular the map cannot decrease from 1 to 0 on (1,∞) with f(1)=1."
+statement: "For a segment map with α≥4 and at most one critical point outside the three fibers counted with multiplicity, the face next to infinity in the lower half-plane touches −iα. The same conclusion holds for α≥3 if f decreases from 0 to −∞ on (−∞,−1) without a critical point. In particular the map cannot decrease from 1 to 0 on (1,∞) with f(1)=1."
 requires: [D-FIBERS, L-CUSP]
 ---
 
@@ -75,7 +75,8 @@ half-plane, with $i\rho$ going to $-i\alpha$. Indeed the two inverse
 roots are reciprocal, the unit circle maps to the segment, and
 the imaginary part changes sign inside the disk. The fibers give
 exactly the zero and one-points of the cusp lemma, with $F'(0)>0$
-and $\rho\le\sqrt{17}-4$.
+and $\rho\le\sqrt{17}-4$ for $\alpha\ge4$. For $\alpha\ge3$
+one has $\rho\le\sqrt{10}-3$.
 
 Start just above a small negative real base point in the $w$-plane.
 This starts in $T$. Follow the chosen path of faces and approach
@@ -89,7 +90,13 @@ This cannot be zero. Reading from the right, $R_V(0)=2$. Each
 subsequent reflection differs from the preceding one, so the image
 lies strictly in $(-\infty,0)$ after $R_U$, in $(1,\infty)$ after
 $R_V$, or in $(0,1)$ after $R_W$, by the three formulas in
-[L-CUSP](lem-cusp.md). This contradicts that lemma.
+[L-CUSP](lem-cusp.md). For $\alpha\ge4$ this contradicts that lemma.
+
+For $\alpha\ge3$ under the additional ray hypothesis, the entire
+$V$ side of $T$ is on the real line by local inversion along
+$(-\infty,-1)$. Thus the first crossing cannot be $V$.
+The product then belongs to $(-\infty,0)$ or $(0,1)$, excluding
+both $0$ and $2$ in the [two-cusp bound](lem-cusp.md#the-two-cusp-bound).
 
 Thus $-i\alpha$ is the unique boundary point of $T$ over one.
 In particular if $f(1)=1$ and $f$ decreases from one to zero on

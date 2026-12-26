@@ -1,7 +1,7 @@
 ---
 id: L-CUSP
 status: proved
-statement: "For a real-symmetric holomorphic disk interpolant with simple zero 0, positive derivative there, and just the simple one-points ±iρ, 0<ρ≤√17−4, the upper one-point has cusp 0 in the ideal-triangle normalization below."
+statement: "For a real-symmetric holomorphic disk interpolant with simple zero 0, positive derivative there, and just the simple one-points ±iρ, 0<ρ≤√17−4, the upper one-point has cusp 0 in the ideal-triangle normalization below. Up to ρ≤√10−3 the only possible cusps are 0 and 2."
 requires: []
 ---
 
@@ -11,7 +11,9 @@ requires: []
 
 We adapt the monodromy argument of Ji, Wang and Yu, Proposition 4.2.
 Here we need the marking up to $\rho=\sqrt{17}-4>1/10$.
-Keeping both entries of the cusp vector in the **outer** trace suffices.
+For the ordered tree comparison we allow two possible cusps up to
+$\rho=\sqrt{10}-3$. Keeping both entries of the cusp vector in the
+**outer** trace suffices.
 We include the details, using reflections to specify all conventions.
 
 Let $F$ be holomorphic in the unit disk, with
@@ -129,5 +131,17 @@ The logarithm bounds follow from the first three terms of
 $\log x=2\sum_{j\ge0} ((x-1)/(x+1))^{2j+1}/(2j+1)$ for
 $x=2,37/32$, using $\log37=5\log2+\log(37/32)$.
 
-Hence $q=1,p=0$. The continued triangle at the upper one-point
-has its vertex over one at $0$, as claimed.
+Hence $q=1,p=0$ in this range. The continued triangle at the
+upper one-point has its vertex over one at $0$.
+
+## The two-cusp bound
+
+For $\rho\le\sqrt{10}-3$ use $1<|\xi|<12$ in the same proof,
+since $(\sqrt{10}-3)(12+1/12)<2$. If $q\ge3$ or if $q=1$ and
+$p\notin\{0,2\}$, the absolute trace is at least $70$. This would
+give $2\operatorname{arcosh}35\le 2\pi^2/\log12$. But
+$\operatorname{arcosh}35>\log64>4.14$ and
+$\log12=2\log2+\log3>2.46$ by the same series.
+Thus only the cusps $0,2$ remain. The
+[outer-face argument](lem-face.md) distinguishes them when the
+negative exterior ray maps onto the entire negative axis.
