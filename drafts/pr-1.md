@@ -64,3 +64,17 @@ at v=-c for a positive odd part B. It becomes negative
 on the far negative ray when E has degree one higher
 than B and both have positive leading coefficients.
 Such a root cannot be kept in the segment lists.
+
+## Interacting refinements
+
+Compare a split in two nested trees by cutting the new triangles
+along part of their old sides. The natural parameter along a cut
+is its critical value in a real chart, independent of the other
+cuts. At a fixed radial tip it is easy to compare exit events.
+At a balanced tip a derivative of the exterior critical point
+enters. The square root opening the radial cut is univalent in
+the plane cut along the other marks. Its second coefficient
+controls this derivative. The sign is for log height and hence
+height squared. Do not infer that each prescribed budget has
+a nested optimum. Try a comparison along a chain that is not
+required to be optimal.
