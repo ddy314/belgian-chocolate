@@ -55,6 +55,10 @@ X. Ji, L. Wang and W. Yu (2026). [The Exact Stabilizability Threshold for the Be
 
 S. P. Lalley, G. F. Lawler and H. Narayanan (2009). [A Geometric Interpretation of Half-Plane Capacity](https://arxiv.org/abs/0909.0488). See [the opening definition](https://www.math.uchicago.edu/~lawler/LLN.pdf) for the Brownian normalization in the upper half-plane. [D-FLAT](../research/def-flat-capacity.md) gives the proofs needed here for semicircular obstacles.
 
+## Integer circuits
+
+E. Allender, P. Bürgisser, J. Kjeldgaard-Pedersen and P. Bro Miltersen (2009). [On the Complexity of Numerical Analysis](https://doi.org/10.1137/070697926), SIAM Journal on Computing. See [the author version](https://www.cs.rutgers.edu/~allender/papers/slp.pdf), §2 and Theorem 1.4, for division-free straight-line programs and the counting hierarchy bound on their positivity problem. The [tree comparison circuits](../research/thm-tree-circuits.md) and [space bound](../research/thm-circuit-search.md) have direct proofs here. Only the counting hierarchy corollary uses the external upper bound.
+
 ## Submodular minimization
 
 A. Schrijver (2000). [A Combinatorial Algorithm Minimizing Submodular Functions in Strongly Polynomial Time](https://doi.org/10.1006/jctb.2000.1989). Journal of Combinatorial Theory, Series B 80, 346–355. [Author archive](https://ir.cwi.nl/pub/2108/2108D.pdf). We use the minimization theorem for a real-valued submodular function on a finite power set with a value oracle. It bounds the number of oracle calls and arithmetic operations. Costs of providing the values and performing exact real comparisons require separate analysis.
