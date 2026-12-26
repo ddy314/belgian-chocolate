@@ -49,6 +49,42 @@ exact selectors, uniform approximation and the cost of any
 remaining discrete search. In particular a cutoff for the
 asymptotic problem may not decide the optimum at a fixed order.
 
+## Paired projections and eventual ties
+
+A positive segment map of degree $d=m+2$ above the preceding
+even optimum lives in a compact superlevel component. At the
+component maximum the variation applies just as at a global
+maximum. Thus the component contains a tree. No two different
+labels can collide without dropping the degree, so the runs
+of labels throughout the component are its ordered vertices.
+
+Continue the inverse-triangle chart along the component. The
+images of the preimages of $\pm i$ stay in the same triangles.
+Each face therefore maps to its own tile. All additional real
+critical points are in repeated-label runs, corresponding to
+incursions from vertices. An outer slit from the rightmost run
+is still present.
+
+At odd order take both the odd and the even projections and
+the pencil between them. They belong to a single component.
+The ratio of the two numerator projections is a Stieltjes sum
+after changing coordinates. Its negative set has a fixed positive
+length forced by the roots of the prescribed quadratic.
+
+Embed both images into the tree domain at the shorter of the
+two slits. The upper arc and slit measures change by at most a
+constant times the adjacent difference of even optima. Reflection
+of the smallest symmetric domain bounds the ratio of their changes.
+The upper arc alone controls the derivative of the normalized
+inclusions by Harnack. In disk coordinates a square root estimate
+then makes the displacement $o(1/d)$ off a set of vanishing measure.
+For a real rational map of the reference tree use a weak bound for
+the logarithmic derivative of its derivative to exclude other
+real-value curves within this distance. The two projections must
+therefore land on the very same ordered edge almost everywhere.
+Their numerator signs agree there. If all these implications hold,
+large odd caps eventually tie the preceding even caps.
+
 ## Integration
 
 Use separate nodes for the analytic localization, arithmetic
