@@ -6,11 +6,12 @@ Run from the repository root with Python 3.10 or later. The lightweight checks, 
 
 | Command | Coverage |
 |---|---|
-| `python3 run.py check` | Run the four lightweight checks, `map`, `six`, `seven` and `split`. |
+| `python3 run.py check` | Run the five lightweight checks listed below. |
 | `python3 run.py map` | Check the [map](../scripts/check_map.py), local Markdown links, simple heading anchors, topic sections, four-field headers, direct dependency links, unique IDs and acyclicity. |
 | `python3 run.py six` | Check the [root brackets and polynomial identity](../scripts/check_six.py) from [C-SIX](../research/con-order-six.md). |
 | `python3 run.py seven` | Check the [tangency bracket and sign tables](../research/lem-seven-sign.md) with [rational interpolation](../scripts/check_seven.py). |
 | `python3 run.py split` | Expand the two [mixed derivative numerators](../research/thm-split-interaction.md#sign-and-integration) exactly by [finite differences](../scripts/check_split.py). Expect 230 and 276 positive coefficients, with all others zero. |
+| `python3 run.py estimates` | Replay [scalar inequalities](../scripts/check_estimates.py) for the [angle weights](../research/lem-angle-weight.md), [height gap](../research/thm-height-gap.md) and [split prices](../research/lem-high-split.md) with rational series bounds. |
 
 For the six [odd plateaus from 9 to 19](../research/thm-odd-nineteen.md)
 run `python3 run.py early`. The [integer replay](../scripts/check_early.py)
@@ -44,7 +45,59 @@ use real ball arithmetic, including the matrix inverse. The proof
 explains the screen, the contraction test and the treatment of
 cancellation limits.
 
-A successful lightweight run prints `PASS research map` with file counts, `PASS order six: root isolation and boundary identity`, `PASS order seven` and `PASS split interaction`. A failed check exits with a nonzero status. The map checker covers the repository's inline relative link convention. It reads the metadata format specified in [AGENTS.md](../AGENTS.md).
+## Infinite range and full replay
+
+The [high-order calculation](../research/thm-high-ties.md)
+uses the same Python packages, a 64-bit Linux environment,
+GNU C++17 with libquadmath and the FLINT development files
+with Arb support. The tested native libraries are GCC 16.2
+and FLINT 3.6. The compiler must find `flint/arb.h` and
+link `-lflint -lquadmath`. The Python wheel alone does not
+provide these development files. Set `CXX` to select the
+compiler executable and `CHOCOLATE_WORKERS` to change the
+default of up to twelve simultaneous native checks.
+
+~~~sh
+.venv/bin/python run.py uniform
+~~~
+
+The [driver](../scripts/check_uniform.py) compiles a temporary
+shared library in `build/` and reads the entire
+[split order](../scripts/height_chain.txt). It recomputes the
+[set of 2389 fractions](../research/thm-split-universe.md)
+and its count bound up to 119999. The higher tail is analytic.
+To repeat just this count, use
+`.venv/bin/python scripts/split_prices.py`. The uniform check
+also verifies the height conversion bound and the chain
+prefixes. For the remaining families it computes the
+[angle envelopes](../research/lem-angle-envelopes.md),
+including both directions and every necessary branch.
+There are 704 surviving sizes after the first screening.
+For the grouped calculation see the [totals by batch](../research/thm-high-ties.md#replay-totals).
+The final two lines are
+
+~~~text
+PASS angular bounds 704 15234 13222 47993831739 11
+PASS all odd caps from 87
+~~~
+
+The [floating iteration](../scripts/height_seed.hpp) finds
+centers and two columns. The [native test](../scripts/height_boxes.cpp)
+uses only ball enclosures for the [contraction and inverse
+bounds](../research/lem-structured-box.md). Candidate selection
+and the final angular inequalities use integer arithmetic.
+The program does not read previous outputs or local search data.
+
+Run **all** checks, including the independent 21/22 replay,
+from a clean checkout with the same dependencies by using
+
+~~~sh
+.venv/bin/python run.py all
+~~~
+
+## Interpreting the checks
+
+A successful lightweight run prints `PASS research map` with file counts, `PASS order six: root isolation and boundary identity`, `PASS order seven`, `PASS split interaction` and `PASS scalar estimates`. A failed check exits with a nonzero status. The map checker covers the repository's inline relative link convention. It reads the metadata format specified in [AGENTS.md](../AGENTS.md).
 
 ## Scope of the arithmetic check
 

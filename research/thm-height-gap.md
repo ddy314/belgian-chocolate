@@ -55,7 +55,9 @@ $$
 \frac{56.2+132/1.57}{260}+\frac{8.24}{18.9}<0.977. \tag{1}
 $$
 
-Ignore finite sets of exceptional boundary values.
+The [rational comparisons](../scripts/check_estimates.py)
+include the mass, length and angle margins. Ignore finite
+sets of exceptional boundary values.
 
 ## Staying on one side of the developed map
 

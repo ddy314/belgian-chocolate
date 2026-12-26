@@ -157,6 +157,7 @@ $D$ in each range. The resulting quadratic is concave in
 $\mu$. At $1.2$ and the respective right endpoints its
 values exceed $0.007$ in the first range and $0.04$ in the
 second. This proves the strict claim. All decimal constants
-here are rational. The small exponential comparisons can,
-for instance, use the series through degree 16 with remainder
+here are rational. The [rational replay](../scripts/check_estimates.py)
+checks the scalar comparisons using the exponential series
+through degree 16 with remainder
 at most $x^{17}/(17!(1-x/18))$ for $0\le x\le2.1$.
