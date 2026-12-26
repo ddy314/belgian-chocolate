@@ -21,7 +21,7 @@ From order nine both parities use the same polygon. The
 [odd rule](thm-odd-tree.md) leaves one moving root per vertex
 in a pair of projections. The first odd tie is
 [at cap nine](thm-nine.md). The [ties through nineteen](thm-odd-nineteen.md)
-continue [at twenty-one](thm-twenty-one.md). For [all sufficiently large orders](thm-odd-plateau.md)
+continue [through 85](thm-chain-ties.md). For [all sufficiently large orders](thm-odd-plateau.md)
 one has $\delta_{2m+1}^*=\delta_{2m}^*$, with
 [all extremizers classified](thm-odd-equality.md).
 
@@ -58,7 +58,8 @@ to the parameter gap at each fixed even cap.
 For even caps through twenty the
 [computer-assisted comparison](thm-even-twenty.md) gives a unique
 maximizing tree. The [next comparison](thm-twenty-one.md) gives
-uniqueness at twenty-two. Both use a [relative error test](lem-tree-box.md)
+uniqueness at twenty-two. A [split chain](thm-chain-ties.md)
+extends uniqueness through 86. The two smaller calculations use a [relative error test](lem-tree-box.md)
 for each candidate. The [smaller cases](thm-ten-twelve.md) also
 have explicit [tables of centers](index-tree-boxes.md).
 The [improvements at twelve and twenty](con-improvements.md)
@@ -109,6 +110,11 @@ For odd caps use the following complementary arguments.
   occur among the end losses and the slots facing ears.
   This uses the [bank bound](lem-bank-bound.md) and the
   [weight of the real one-points](lem-angle-weight.md).
+  [Pruning each ear](thm-pruned-angles.md) bounds both
+  extremes. A [chain of charges](lem-chain-screen.md) from
+  [interacting splits](thm-split-interaction.md) and a
+  [uniform split bound](lem-split-price.md) excludes whole
+  families before the angle test.
 - [Develop the two maps](lem-component-domain.md) into a common
   half-plane. For a sufficiently small even increment
   [boundary displacement](lem-inclusion-motion.md) and a
@@ -127,7 +133,7 @@ particular [reported configuration](index-candidates.md).
 ## Next Steps
 
 Determine the last improving odd order. Do all odd caps starting
-at nine tie the preceding even cap? The first unresolved cap is 23.
+at nine tie the preceding even cap? The first unresolved cap is 87.
 Bound the [reduced angular range](thm-ear-angles.md) uniformly
 or exclude the remaining trees using the
 [ordered projections](lem-ordered-slopes.md).

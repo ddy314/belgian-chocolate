@@ -14,8 +14,8 @@ under [drafts](../drafts/README.md) for new arguments.
 Read the [fixed-order guide](../research/main-fixed-order.md),
 the [structure guide](../research/main-structure.md) and the
 [threshold table](../research/index-thresholds.md). The next
-unresolved odd cap in the table is **23**. For a general
-proof, start at [the reduced angle test](../research/thm-ear-angles.md)
+unresolved odd cap in the table is **87**. For a general
+proof, start at [the pruning estimate](../research/thm-pruned-angles.md)
 and [the ordered projections](../research/lem-ordered-slopes.md).
 The [comparison at 21 and 22](../research/thm-twenty-one.md)
 has an independent runnable check in the [verification guide](RUNNING.md).
@@ -37,12 +37,12 @@ in $r=\eta/(1-\eta)$. They are at the same parameter.
 | Describe the extremizers | [Even classification](../research/thm-lift-equality.md), [failure of the literal odd restriction](../research/fail-odd-display.md), [odd rule from nine](../research/thm-odd-tree.md) and [common factors in a tie](../research/thm-odd-structure.md#the-corrected-specification). |
 | Determine the first-order constant | [T-CONSTANT](../research/thm-leading-constant.md), [power saving](../research/thm-power-saving.md), [adjacent even increments](../research/thm-increment-limit.md) and [evaluation](../research/lem-constant-evaluation.md). The formula is independent of the finite thresholds. |
 | Avoid listing all ordered trees | [T-SEARCH](../research/thm-tree-search.md) screens the split sets. [T-CIRCUIT-SEARCH](../research/thm-circuit-search.md) gives a subexponential count of integer operations and signs. [T-PROFILE](../research/thm-profile-search.md) avoids tree lists at prescribed accuracy. |
-| Check finite results | [Even winners through 20](../research/thm-even-twenty.md), [all six odd ties from 9 to 19](../research/thm-odd-nineteen.md) and [orders 21 and 22](../research/thm-twenty-one.md) are computer-assisted. The general proofs do not depend on these finite lists. |
+| Check finite results | [Even winners through 20](../research/thm-even-twenty.md), [all six odd ties from 9 to 19](../research/thm-odd-nineteen.md), [orders 21 and 22](../research/thm-twenty-one.md) and [the chain comparison through 86](../research/thm-chain-ties.md) are computer-assisted. The general proofs do not depend on these finite lists. |
 
 ## Open question 1 · Last odd improvement
 
-The known improving odd orders are $1,3,5,7$. All seven checked
-orders $9,11,\ldots,21$ tie the preceding even threshold,
+The known improving odd orders are $1,3,5,7$. All 39 checked odd
+orders $9,11,\ldots,85$ tie the preceding even threshold,
 with no primitive maximizer. The [eventual theorem](../research/thm-odd-plateau.md)
 and [classification](../research/thm-odd-equality.md) apply
 whenever the stated gap test passes, unconditionally for
@@ -63,7 +63,7 @@ An exact selector for each order does not establish this claim.
    Failure of this sufficient exclusion leaves a candidate.
    Use the [joint mark comparison](../research/lem-mark-frontier.md)
    or the [odd determinant](../research/thm-odd-tree.md#use-in-exact-selection)
-   for survivors. For order 23 the two tree sizes are 11 and 12.
+   for survivors. For order 87 the two tree sizes are 43 and 44.
    A new finite result needs certified coverage of all challengers,
    including ties, and exact error margins.
 3. For an order-independent argument use [L-PENCIL-ENDS](../research/lem-pencil-ends.md)
@@ -90,6 +90,15 @@ each interior fixed position, by [L-ORDERED-SLOPES](../research/lem-ordered-slop
 The two moving marks in its own run straddle the fixed position.
 The ordering holds in a tie as well, using the characterization
 of a collision at the preceding threshold.
+
+[Pruning an ear](../research/thm-pruned-angles.md) bounds each
+of its two slots by the ordered marks before and after deletion.
+The chain comparison uses the [interaction inequality](../research/thm-split-interaction.md)
+and a [price bound](../research/lem-split-price.md) to
+[exclude off-chain trees](../research/lem-chain-screen.md).
+The chain need not be a sequence of winners. A certificate
+at a larger size requires rechecking the root exclusion margin
+and identifying the preceding winning height.
 
 ## Open question 2 · Exact bit cost
 

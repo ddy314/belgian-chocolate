@@ -2,7 +2,7 @@
 
 [Research map](../main.md) · [Workflow](../AGENTS.md)
 
-Run from the repository root with Python 3.10 or later. All checks use the standard library and require no network access.
+Run from the repository root with Python 3.10 or later. The lightweight checks and `twenty-one` use the standard library. All checks run offline once their dependencies are installed.
 
 | Command | Coverage |
 |---|---|
@@ -17,6 +17,25 @@ the [tree comparisons](../scripts/tree_centers.py) through 11 leaves
 using up to eight workers, then the [vertex tests](../scripts/check_twenty_one.py).
 It ends with `PASS caps 21 and 22`, 16,796 trees at the last level,
 440 ordinary vertices and 20 unreduced ear limits.
+
+The separate [chain comparison](../research/thm-chain-ties.md)
+requires NumPy and python-flint. One tested environment uses
+Python 3.13, NumPy 2.5.5 and python-flint 0.9.0.
+
+~~~sh
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy python-flint
+.venv/bin/python run.py parity
+~~~
+
+The [program](../scripts/check_parity.py) uses up to eight workers.
+It checks 194 prefix charges, then one row for each $10\le m\le42$
+in worker completion order. The final line is
+`PASS m=10 to 42 with totals 15816 7077 40035 146`.
+NumPy supplies guesses. [The acceptance tests](../scripts/marked_boxes.py)
+use real ball arithmetic, including the matrix inverse. The proof
+explains the screen, the contraction test and the treatment of
+cancellation limits.
 
 A successful lightweight run prints `PASS research map` with file counts, `PASS order six: root isolation and boundary identity` and `PASS split interaction`. A failed check exits with a nonzero status. The map checker covers the repository's inline relative link convention. It reads the metadata format specified in [AGENTS.md](../AGENTS.md).
 

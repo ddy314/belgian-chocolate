@@ -45,7 +45,7 @@ quantifier elimination.
    at every smaller parameter. For the endpoint use the
    [parity selector](thm-common-selector.md) directly or the
    [colored polygon](thm-tree-factors.md) at even orders.
-2. Use the [threshold table](index-thresholds.md) through twenty-two.
+2. Use the [threshold table](index-thresholds.md) through 86.
    For other odd orders first try the [rational gap test](thm-fixed-order.md#the-exact-selection)
    on two neighboring even orders. It succeeds eventually by
    the [plateau theorem](thm-odd-plateau.md). An

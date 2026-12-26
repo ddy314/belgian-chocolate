@@ -61,6 +61,21 @@ At twelve and twenty the [witness certificates](con-improvements.md)
 give narrower rational intervals. The [comparison with the preprint](fail-reported-optima.md)
 explains the changed entries.
 
+## Orders 22 through 86
+
+For each $11\le j\le43$ the [winning prefix](thm-chain-ties.md)
+at $2j$ consists of the first $j-1$ entries of the
+[mediant list](../scripts/split_chain.txt). Apply the
+[polygon rule](thm-tree-factors.md) to recover the exact
+selector and relaxed factors. Each odd order $2j+1$ with
+$j\le42$ in this range has the same threshold as $2j$.
+For example the [replay](../docs/RUNNING.md) gives
+
+$$
+0.985526115966552693<\delta_{72}^*<0.985526115966552694,
+\qquad 0.985787153982702759<\delta_{86}^*<0.985787153982702760.
+$$
+
 ## Higher-order lower bounds
 
 The [split comparison](fail-greedy.md#witness-and-comparison)
@@ -74,7 +89,7 @@ witness replaces the final two steps of the greedy path.
 
 The [fixed-order procedure](thm-fixed-order.md) gives exact
 algebraic selectors at every cap. The [first six plateaus](thm-odd-nineteen.md),
-[the seventh](thm-twenty-one.md) and the [eventual plateaus](thm-odd-plateau.md) are separate
+[the comparisons through 85](thm-chain-ties.md) and the [eventual plateaus](thm-odd-plateau.md) are separate
 results. The latter theorem does not identify the last odd
 improvement. At any odd cap the [common selector](thm-common-selector.md)
 decides equality even when a sufficient test is inconclusive.

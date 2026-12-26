@@ -6,7 +6,7 @@ import sys
 
 ROOT = Path(__file__).resolve().parent
 CHECKS = {"map": "check_map.py", "six": "check_six.py", "split": "check_split.py"}
-EXTENDED = {"twenty-one": "check_twenty_one.py"}
+EXTENDED = {"twenty-one": "check_twenty_one.py", "parity": "check_parity.py"}
 
 
 def main():

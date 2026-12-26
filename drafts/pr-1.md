@@ -78,3 +78,48 @@ controls this derivative. The sign is for log height and hence
 height squared. Do not infer that each prescribed budget has
 a nested optimum. Try a comparison along a chain that is not
 required to be optimal.
+
+## Pricing the rest of the tree
+
+A chain needs a bound on the splits outside it. Use the Green
+function on the old arc and the larger-domain probability of
+reaching either label after shrinking the old circle to the
+larger child. Near the left endpoint use the half-plane cut
+along the vertical slit, near the right use the half-plane
+outside the adjacent disk. This removes the large constant
+in the corner estimate. At an interior interval a Joukowski
+map gives an integral of a first sine coefficient. At an
+endpoint invert at the shared end. For competitors compare
+log heights only up to the prescribed threshold, so no
+numerical approximation to the unrestricted threshold enters.
+
+## From an ear to its parent
+
+A single cut works all the way to the value of the pruned
+tree, even if that value is below the preceding optimum.
+Follow every ordered mark on the cut and bound it between
+the two endpoint lists. At the preceding level scale both
+lists with that same level's height. Subtract the actual
+angle sum of the top tree separately for K and L. This avoids
+a choice of winding and allows the better of the two colors
+in each direction. The end losses themselves move the angle
+inward from the extrema, by the velocity formula with
+the formal turn at the lost endpoint. Only a small number
+of individual axes need a sharper enclosure.
+
+A test using just the sum of all full angular distances
+can fail already at the twelve-leaf prefix. In particular
+replacing all denominators in the arctangents by their
+respective tree heights loses a nonnegligible term.
+
+## Chain comparison
+
+Checked the phase comparison for m from 10 through 42 inclusive.
+A 194-split chain excludes the entire unlisted complement via
+two upper bounds per interval at a price chosen separately
+for each m. It does not assume a nested sequence of optima.
+The largest unlisted-branch bound at 42 comes within
+0.00000163 in log height of the cutoff after rounding.
+The next level requires another exclusion argument or more
+chain terms. The finite method gives a baseline for a
+uniform argument and leaves m from 43 onward to address.

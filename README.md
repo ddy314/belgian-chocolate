@@ -59,11 +59,11 @@ subexponential remains open.
 * Every even order improves strictly on its predecessor. The
   [first tie is at nine](research/thm-nine.md), followed by ties
   at [11, 13, 15, 17 and 19](research/thm-odd-nineteen.md) and
-  [at 21](research/thm-twenty-one.md).
+  [at every odd cap from 21 to 85](research/thm-chain-ties.md).
   The proof bounds the [motion of the roots](research/lem-odd-displacement.md)
   on a [simplex of maps](research/thm-component-simplex.md).
   From cap 21 the [angle comparison](research/thm-ear-angles.md)
-  needs only the two ends and the slots facing ears. A primitive
+  reduces to [pruning ears](research/thm-pruned-angles.md) and bounding their slots. A primitive
   maximum also gives [ordered quadratic projections](research/lem-ordered-slopes.md).
   For all sufficiently large $m$ one has [$\delta_{2m+1}^*=\delta_{2m}^*$](research/thm-odd-plateau.md),
   and all relaxed maximizers there are [even maximizers times
@@ -104,6 +104,9 @@ with [improvements at twelve and twenty](research/con-improvements.md).
 In particular $0.9808727246213234<\delta_{20}^*<0.9808727246213235$.
 [At order 22](research/thm-twenty-one.md) the winning tree is again
 unique, with $0.98148774141431063097<\delta_{22}^*<0.98148774141431063098$.
+A [chain comparison](research/thm-chain-ties.md) gives the unique
+winning tree at every even order through 86. For example,
+$0.985787153982702759<\delta_{86}^*<0.985787153982702760$.
 An [integer certificate](research/fail-greedy.md) shows that
 best single refinements fail by 82 leaves and gives strict
 witnesses at caps 72 and 164.
