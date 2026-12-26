@@ -53,5 +53,6 @@ $$
 \le\left\lfloor C/\varepsilon\right\rfloor+1 .
 $$
 
-This determines the order of growth. Finding a leading constant,
-or proving that no single constant exists, is a finer question.
+The [leading constant](thm-leading-constant.md) is the same
+for the forward gap and this strict inverse. The
+[power remainder](thm-power-saving.md) applies to both.

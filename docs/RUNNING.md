@@ -47,4 +47,28 @@ inverse with a certified error. Compare the two smallest values of
 $D$ after allowing for the box corrections. A center with small
 residual alone does not certify a comparison.
 
+The [first odd plateau](../research/thm-nine.md) uses the
+size-five table, then four determinant systems. Check
+the exact divisions, all discriminant degrees, the signs after
+the interval transformation and the two gcds in the cubic field.
+Each step includes instructions for reproduction in the proof.
+For the [greedy counterexample](../research/fail-greedy.md)
+compare all 3,321 one-step refinements of the successive
+prefixes and the two alternative refinements. Use the second
+test of [L-TREE-BOX](../research/lem-tree-box.md#a-second-test-through-82-leaves)
+and include the center error when comparing the inequalities.
+The nine-cap and greedy checks are separate from the launcher.
+
+## Reviewing the asymptotic and complexity arguments
+
+The [asymptotic guide](../research/main-asymptotic.md) separates
+the price limit from the marginal result. In the latter, check
+the contribution of paths hitting two different blocks and
+the normalization of the Green flux on the shrinking semicircle.
+For the [fixed-order procedure](../research/main-fixed-order.md),
+distinguish description size, generation of candidates, precision
+cost and the cost of comparing two exact algebraic selectors.
+The algorithms in these proofs are mathematical constructions.
+The launcher implements none of the proposed search algorithms.
+
 Keep generated files in `build/`. For a new check, document the command, exact input domain, expected output, exclusions and the statement it supports.

@@ -90,7 +90,7 @@ about zero and degree loss, so both hold for either sign.
 ## The corrected specification
 
 At a primitive maximum there are $2n+2$ boundary roots in the
-budgets, counting zero and infinity. Enumerate the possible losses,
+budgets, counting zero and infinity. One possible reduction lists the losses,
 zero factors and imaginary conjugate pairs with multiplicities.
 For each resulting pattern the [square matrix](lem-boundary-rank.md#at-a-maximum)
 gives the following polynomial conditions on $\delta$ and all
@@ -119,3 +119,8 @@ the only additional cases are the even optimum itself and its
 multiples by a common real quasi-stable linear factor, up to scale.
 In particular whenever the odd cap strictly improves, **all**
 its relaxed maxima obey the sharp count and determinant conditions.
+
+From cap nine the [odd polygon rule](thm-odd-tree.md)
+determines the two ends and every multiplicity directly from
+a tree. The [common selector](thm-common-selector.md) avoids
+listing patterns at any order.

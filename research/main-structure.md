@@ -17,6 +17,13 @@ The [all-caps specification](thm-all-caps.md) leaves at most $n$
 strictly stable roots in the three polynomials combined. This bound
 is [sharp at every improving odd cap](thm-odd-structure.md).
 
+From order nine both parities use the same polygon. The
+[odd rule](thm-odd-tree.md) leaves one moving root per vertex
+in a pair of projections. The first odd tie is
+[at cap nine](thm-nine.md). For [all sufficiently large orders](thm-odd-plateau.md)
+one has $\delta_{2m+1}^*=\delta_{2m}^*$, with
+[all extremizers classified](thm-odd-equality.md).
+
 ## Proof Routes
 
 Read the following steps in order for the even-cap proof.
@@ -37,7 +44,8 @@ Read the following steps in order for the even-cap proof.
    [Recovering the discarded parts](thm-lift-equality.md) classifies
    every limiting triple and gives $\delta_{2m-1}^*<\delta_{2m}^*$.
 
-For computation, the [tree formula](thm-tree.md) and its
+For computation, use the [fixed-order guide](main-fixed-order.md).
+Before screening, the [tree formula](thm-tree.md) and its
 [polygon rule](thm-tree-factors.md) give at most
 $\frac1m\binom{2m-2}{m-1}$ ordered systems at cap $2m$.
 The rule [distinguishes the two degree-twenty lists](fail-twenty-row.md)
@@ -56,7 +64,7 @@ have direct contraction certificates independent of the exhaustive
 comparison. [Neither old pattern](fail-reported-optima.md) can be
 rescued by reordering its factors.
 
-For odd caps use two complementary approaches.
+For odd caps use the following complementary arguments.
 
 - The [cross product](lem-boundary-rank.md) bounds the kernel
   dimension for any fixed boundary factors. Three
@@ -67,6 +75,17 @@ For odd caps use two complementary approaches.
   [linear lifting test](thm-odd-lift.md) characterizes when the
   preceding odd cap suffices. Its number of unknowns is the
   number of critical points outside the three fibers.
+- The [pencil of projections](lem-parity-pencil.md) has a
+  fixed sign disagreement. A [superlevel component](lem-superlevel-tree.md)
+  determines the common tree. [Cancellation](lem-pencil-cancellation.md)
+  forces an even multiple. Otherwise [one moving root per run](lem-moving-root.md)
+  and [signed stationarity](thm-odd-tree.md) fix the multiplicities.
+- [Develop the two maps](lem-component-domain.md) into a common
+  half-plane. For a sufficiently small even increment
+  [boundary displacement](lem-inclusion-motion.md) and a
+  [real collar](lem-real-collar.md) force sign agreement outside
+  a small set. This excludes [any primitive odd optimum](thm-odd-equality.md)
+  in the indicated range.
 
 ## Obstructions
 
@@ -78,6 +97,7 @@ particular [reported configuration](index-candidates.md).
 
 ## Next Steps
 
-Determine how to compare balanced trees without solving every
-coefficient system. At odd caps, decide whether
-$\delta_{2m+1}^*>\delta_{2m}^*$ always holds.
+Determine the last improving odd order. Do all odd caps starting
+at nine tie the preceding even cap? The first tie and the
+[explicit eventual range](lem-split-upper.md#an-effective-range)
+do not by themselves exclude isolated later improvements.

@@ -7,7 +7,7 @@ is rounded for orientation. Follow the proof links for the exact
 selectors, inequalities and witnesses. In every row
 $F_n=(0,\delta_n^*)$ by [L-CLOSURE](lem-closure.md).
 
-## Orders one through eight
+## Orders one through nine
 
 | Cap $n$ | Exact $\delta_n^*$ | Approximation | Witness degrees $(x,y,z)$ | Proof |
 |---:|---|---:|---|---|
@@ -19,6 +19,7 @@ $F_n=(0,\delta_n^*)$ by [L-CLOSURE](lem-closure.md).
 | 6 | $d$ | 0.96297396 | $(6,2,8)$ | [C-SIX](con-order-six.md) and [Q-SIX](conj-six.md) |
 | 7 | $\sqrt{3+h}/2$ | 0.96316318 | $(7,2,9)$ | [T-SEVEN](thm-seven.md) |
 | 8 | $\sqrt{2+p+1/(3p)}/2$ | 0.97028831 | $(8,2,10)$ | [T-EIGHT](thm-eight.md) |
+| 9 | $\delta_8^*$ | 0.97028831 | $(8,2,10)$ | [T-NINE](thm-nine.md) |
 
 - $P$ is the root of $2P^3+P^2-4P-1=0$ in $(13/10,4/3)$.
 - $d$ is the largest real root of $16d^6-16d^4+1=0$.
@@ -50,5 +51,22 @@ parameters. The proof includes both signs of the gain.
 
 At twelve and twenty the [witness certificates](con-improvements.md)
 give narrower rational intervals. The [comparison with the preprint](fail-reported-optima.md)
-explains the changed entries. The table makes no assertion of an
-exact value at odd orders starting with nine.
+explains the changed entries.
+
+## Higher-order lower bounds
+
+The [split comparison](fail-greedy.md#witness-and-comparison)
+gives $\delta_{72}^*>0.98552611596$ and
+$\delta_{164}^*>0.98646008882$. Each tree is specified by
+its successive mediants. These bounds use the same full
+controller class as the smaller caps. At 164 the better
+witness replaces the final two steps of the greedy path.
+
+## Arbitrary orders
+
+The [fixed-order procedure](thm-fixed-order.md) gives exact
+algebraic selectors at every cap. The [first plateau](thm-nine.md)
+and the [eventual plateaus](thm-odd-plateau.md) are separate
+results. The latter theorem does not identify the last odd
+improvement. At any odd cap the [common selector](thm-common-selector.md)
+decides equality even when a sufficient test is inconclusive.

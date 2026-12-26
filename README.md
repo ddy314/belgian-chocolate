@@ -1,62 +1,95 @@
-# The Belgian chocolate problem
+# The Belgian chocolate problem at fixed order
 
-How much instability can a stable, minimum-phase controller handle
-when its order is capped at $n$? For the plant
+For the plant
 
 $$
 P_\delta(s)=\frac{s^2-1}{s^2-2\delta s+1},\qquad 0<\delta<1,
 $$
 
-we study the supremum $\delta_n^*$ of feasible parameters over proper
-real rational controllers of order at most $n$.
+how large can $\delta$ be for a stable minimum-phase controller
+of order at most $n$? The numerator is arbitrary subject to
+properness. Write $\delta_n^*$ for the supremum and $\delta^*$
+for its limit.
 
-**[Research map](main.md)** · [Problem and conventions](research/def-stabilization.md) · [Thresholds and witnesses](research/index-thresholds.md) · [Annotated bibliography](docs/REFERENCES.md)
+**[Fixed-order guide](research/main-fixed-order.md)** · [Research map](main.md) · [Conventions](research/def-stabilization.md) · [Threshold table](research/index-thresholds.md) · [Bibliography](docs/REFERENCES.md)
 
-## Charles–Boston configurations
+## Determining the answer at a given order
 
-The [even-cap theorem](research/conj-configuration.md) proves that
-the Charles–Boston factor family attains the supremum in the
-quasi-stable class for every even cap. The proof also
-[classifies all limiting triples](research/thm-lift-equality.md)
-up to scaling and reversal. Start with the
-[proof guide](research/main-structure.md).
+Strict feasibility holds precisely on
+[$(0,\delta_n^*)$](research/lem-closure.md). The
+[common selector](research/thm-common-selector.md) gives an
+exact algebraic specification for every $n$. It uses three
+real root lists and a linear test. The only change between
+the two parities at fixed list sizes is one additional allowed
+support point in each row. Reconstruction gives a limiting
+triple and a strict controller at every smaller positive parameter.
 
-The §5 root restriction [fails at odd caps including three, five
-and seven](research/fail-odd-display.md). The [all-caps correction](research/thm-all-caps.md)
-allows at most $n$ strictly left-half-plane roots in total.
-Whenever an odd cap improves on the previous even one, **every**
-optimum has [exactly $n$ such roots](research/thm-odd-structure.md).
-A determinant and its partial derivatives specify the candidates.
-There is also a [linear test](research/thm-odd-lift.md) for
-recovering an odd-cap triple from a segment map.
+The [fixed-order procedure](research/thm-fixed-order.md)
+uses [subexponential candidate generation](research/thm-tree-search.md)
+and a polynomial-time enclosure in the order. For a prescribed
+width $2^{-p}$ there is a separate [dynamic program](research/thm-profile-search.md)
+using $\operatorname{poly}(\log(n+1))\exp(O(p^4))$ bit operations.
+The exact search bound counts algebraic comparisons. It does
+not bound the bit cost of each such comparison by a polynomial.
 
-## Quantitative results
+## Structure and parity
 
-- [Order six](research/conj-six.md) has threshold
-  $d\approx0.962973955961027$, the largest real root of
-  $16d^6-16d^4+1=0$. Three coefficient inequalities and a quadratic
-  discriminant give the upper bound.
-- [Finite trees](research/thm-tree.md) encode all even-order optima.
-  A [polygon rule](research/thm-tree-factors.md) reads off the ordered
-  factors and resolves a [discrepancy at order twenty](research/fail-twenty-row.md).
-- [New witnesses](research/con-improvements.md) improve the reported
-  bounds at twelve and twenty. The separate
-  [computer-assisted comparison](research/thm-even-twenty.md)
-  identifies the unique maximizing tree at each even cap through
-  twenty, giving $0.9808727246213234<\delta_{20}^*<0.9808727246213235$.
-- At any fixed even cap, every tree gives a
-  [strict local maximum](research/thm-linear-stability.md).
-  For $x(1)=1$ the coefficient distance to the set of global
-  extremizers is bounded above and below by positive constants
-  times $\delta_n^*-\delta$.
-- [Order versus accuracy](research/goal-rate.md) gives
-  $\delta^*-\delta_n^*=\Theta(1/n)$, where the
-  [unrestricted threshold](research/thm-global.md) is about $0.987237027$.
+* At every even cap the [Charles–Boston factor family](research/conj-configuration.md)
+  attains the endpoint in the quasi-stable class.
+  [All relaxed maxima](research/thm-lift-equality.md) have that
+  form up to scaling and reversal. A [colored polygon](research/thm-tree-factors.md)
+  gives one ordered algebraic system per tree. Every tree gives
+  a [strict local maximum](research/thm-linear-stability.md).
+* The §5 restriction [fails at odd orders including 3, 5 and 7](research/fail-odd-display.md).
+  At every improving odd order all maximizers have
+  [exactly $n$ strictly left-half-plane roots](research/thm-odd-structure.md)
+  in total. From order nine a [second rule on the same polygon](research/thm-odd-tree.md)
+  determines all boundary multiplicities at primitive maxima.
+* Every even order improves strictly on its predecessor. The
+  [first tie is at nine](research/thm-nine.md). For all sufficiently
+  large $m$ one has [$\delta_{2m+1}^*=\delta_{2m}^*$](research/thm-odd-plateau.md),
+  and all relaxed maximizers there are [even maximizers times
+  a common factor of degree at most one](research/thm-odd-equality.md).
+  The last improving odd order is not identified.
 
-See [AGENTS.md](AGENTS.md) for the workflow and
-[the running guide](docs/RUNNING.md) for the scope of the checks.
-The general classification and the rate proof are independent
-of the finite computations for particular winning trees.
+## Exact asymptotics
+
+With $N(\varepsilon)$ the least sufficient order for a strict
+parameter above $\delta^*-\varepsilon$, the
+[leading constant](research/thm-leading-constant.md) and the
+[marginal law](research/thm-increment-limit.md) give
+
+$$
+\lim_{n\to\infty} n(\delta^*-\delta_n^*)
+=\lim_{\varepsilon\downarrow0}\varepsilon N(\varepsilon)
+=\lim_{m\to\infty}2m^2(\delta_{2m+2}^*-\delta_{2m}^*)
+=\mathcal C.
+$$
+
+The [formula for $\mathcal C$](research/main-asymptotic.md)
+combines a universal half-plane capacity integral with the geometry
+of the [unrestricted domain](research/thm-global.md). It admits
+[certified evaluation](research/lem-constant-evaluation.md) independently
+of the finite thresholds. There is a [power remainder](research/thm-power-saving.md)
+in the first two limits and a [sharp local length law](research/thm-rational-law.md)
+at rational vertices of optimal trees.
+
+## Finite results and checks
+
+[Order six](research/conj-six.md) has threshold the largest real
+root of $16d^6-16d^4+1=0$, about $0.962973955961027$.
+The [comparison through order twenty](research/thm-even-twenty.md)
+gives a unique winning tree at each even order in that range,
+with [improvements at twelve and twenty](research/con-improvements.md).
+In particular $0.9808727246213234<\delta_{20}^*<0.9808727246213235$.
+An [integer certificate](research/fail-greedy.md) shows that
+best single refinements fail by 82 leaves and gives strict
+witnesses at caps 72 and 164.
+
+These are written proofs with separate computer-assisted finite
+comparisons. The [running guide](docs/RUNNING.md) describes what
+the following command checks. See [AGENTS.md](AGENTS.md) for
+the research workflow.
 
 ~~~sh
 python3 run.py check

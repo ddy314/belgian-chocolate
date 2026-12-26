@@ -2,8 +2,9 @@
 
 [Structure](main-structure.md) · [Proof and definitions](thm-ten-twelve.md) · [Polygon rule](thm-tree-factors.md)
 
-The following finite arithmetic is used **only** for the upper
-comparisons at caps ten and twelve. All the inputs are integers.
+The following finite arithmetic gives the upper comparisons at
+caps ten and twelve. The first table also filters the possible
+trees at [cap nine](thm-nine.md). All the inputs are integers.
 The letters give the polynomial and the following digit its
 multiplicity, in decreasing order of the positive root parameters.
 For instance `L1H3K2H1` with $q=5$ means

@@ -1,0 +1,81 @@
+# Selecting a threshold at an arbitrary cap
+
+[Research map](../main.md) · [Structure](main-structure.md) · [Asymptotics](main-asymptotic.md) · [Thresholds](index-thresholds.md)
+
+## Target
+
+Given a positive integer $n$, determine $\delta_n^*$ and the
+whole strict feasible set for [all proper numerators](def-stabilization.md).
+Produce a limiting controller and a strict one at each smaller
+positive parameter. Avoid exponential enumeration of ordered
+trees and of boundary root patterns.
+
+## Current Result
+
+The [uniform procedure](thm-fixed-order.md) gives an exact
+algebraic selector, recovers a relaxed witness and decides
+strict feasibility by $\delta<\delta_n^*$. Its simplest
+version for either parity is a [single pair of stages](thm-common-selector.md).
+Choose the three real root lists, then solve a linear residue
+test. At fixed $d=\lceil n/2\rceil+1$ the even order allows one
+additional support point in each row. Common entries, roots
+at zero, missing degrees and both gain signs are covered.
+
+| Requested output | Bound |
+|---|---|
+| Exact description at any cap | [One polynomial system](thm-common-selector.md#size-and-interpretation) with $O(n^2)$ arithmetic gates and no pattern list |
+| Additive error $O(n^{-1-1/384})$ | [Polynomial bit time in $n$](thm-power-saving.md#error-in-the-finite-search) |
+| Certified width $2^{-p}$ | [Dynamic programming](thm-profile-search.md) in $\operatorname{poly}(\log(n+1))\exp(O(p^4))$ bit operations |
+| Exact maximum of uniquely specified tree values | [Subexponential generation](thm-tree-search.md) and [explicit bound](thm-power-saving.md) $\exp(O(n^{767/768}\log n))$ on the number of exact comparisons, with direct elimination only at bounded odd orders |
+
+The [cost convention](thm-fixed-order.md#cost-conventions)
+distinguishes representing the exact answer, comparing algebraic
+numbers and approximating to a requested width. The first row
+is a description size. It gives no polynomial running time for
+quantifier elimination.
+
+## Proof Routes
+
+1. [Compactness and a strict perturbation](lem-closure.md)
+   identify the endpoint and recover an actual proper controller
+   at every smaller parameter. For the endpoint use the
+   [parity selector](thm-common-selector.md) directly or the
+   [colored polygon](thm-tree-factors.md) at even orders.
+2. For odd orders first try the [rational gap test](thm-fixed-order.md#the-exact-selection)
+   on two neighboring even orders. It succeeds eventually by
+   the [plateau theorem](thm-odd-plateau.md). An
+   [unconditional cutoff](lem-split-upper.md#an-effective-range)
+   also works. At other orders the same three-list selector
+   decides the answer, including equality. The
+   [odd polygon rule](thm-odd-tree.md) is an alternative for
+   analyzing individual configurations from cap nine.
+3. To screen the even candidates, minimize a
+   [priced submodular cost](lem-priced-oracle.md) at neighboring
+   prices. The [price limit](thm-price-limit.md) controls the
+   leaf counts of the union and intersection with an actual
+   maximizer. This gives [computable radii](thm-tree-search.md#a-certified-radius-at-a-retained-tip)
+   in the space of split sets and [subexponential size](thm-tree-search.md#counting-the-remaining-ordered-systems)
+   for the remaining lists.
+4. For a specified width one can bypass the lists altogether.
+   Use [local linear constraints](lem-cylinder-grid.md) for the
+   two probabilities on a cylinder. Along each vertical cut,
+   [reflection or decay in a cusp](lem-column-profiles.md)
+   gives a short description of the transmitted values.
+   [Match successive intervals](thm-profile-search.md#matching-successive-intervals)
+   by reachability, retaining the least number of leaves.
+
+## Obstructions
+
+Submodularity at fixed price does not directly impose a fixed
+leaf count. Balancing two probabilities also changes the tip.
+Even the exact best single refinement [fails by 82 leaves](fail-greedy.md),
+so no chain of nested optima suffices. The ball proof retains
+all necessary ties. The dynamic program handles narrow cusps
+and changing boundary labels by separate estimates.
+
+## Next Steps
+
+Bound the bit cost of exact comparison between two ordered
+tree values in terms of their sizes. Is there an effective
+separation estimate for the best distinct values, or a way to
+compare them directly from the two triangulations?

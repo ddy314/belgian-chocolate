@@ -5,13 +5,15 @@ The [compactness lemma](research/lem-closure.md) proves that each
 strict feasible set is an open interval and specifies how to
 handle limits at a degree cap. The
 [odd-part projection](research/lem-odd-part.md) is shared by all
-three routes.
+the routes below. The [fixed-order guide](research/main-fixed-order.md)
+gives a direct route to an exact answer at any cap.
 
 | Target | Result | Further question |
 |---|---|---|
-| [Charles–Boston configurations](research/main-structure.md) | [Every even cap](research/conj-configuration.md), [odd-cap obstruction](research/fail-odd-display.md) and [sharp replacement](research/thm-odd-structure.md) | Which [ordered trees](research/thm-tree-factors.md) maximize the balanced parameter beyond order twenty? |
+| [All fixed orders](research/main-fixed-order.md) | [One selector for both parities](research/thm-common-selector.md), [subexponential exact candidate search](research/thm-fixed-order.md) and [dynamic programming at any precision](research/thm-profile-search.md) | What is the bit cost of exact tree comparisons? |
+| [Charles–Boston configurations](research/main-structure.md) | [Every even cap](research/conj-configuration.md), [odd-cap obstruction](research/fail-odd-display.md) and [sharp replacement](research/thm-odd-structure.md) | Is [nine](research/thm-nine.md) already the start of the [eventual odd ties](research/thm-odd-plateau.md)? |
 | [Order six](research/main-six.md) | [Exact lower](research/con-order-six.md) and [upper](research/conj-six.md) bounds for the full class and a [linear distance bound](research/thm-linear-stability.md) | What is the sharp constant for the distance to the two limits? |
-| [Order versus accuracy](research/main-asymptotic.md) | [Sharp order of the gap](research/goal-rate.md) via [finite covers](research/thm-tree.md) | Does the rescaled gap have a limit? |
+| [Order versus accuracy](research/main-asymptotic.md) | [Exact constant](research/thm-leading-constant.md), [power saving](research/thm-power-saving.md) and [exact adjacent increments in the limit](research/thm-increment-limit.md) | What is the next term on the even subsequence? |
 
 ## Reading the results
 
@@ -26,6 +28,9 @@ three routes.
   the [rank bound](research/lem-boundary-rank.md) with the
   [odd-case lower bound](research/thm-odd-structure.md). Alternatively
   test a single projected map by [linear inequalities](research/thm-odd-lift.md).
+- For the leading term follow the [price proof](research/thm-price-limit.md)
+  and the [passage to a fixed budget](research/thm-leading-constant.md).
+  For a finer scale read the [local law at rational points](research/thm-rational-law.md).
 - For the [reported configurations](research/index-candidates.md),
   distinguish the multiplicity lists, actual witnesses and optimality.
   At cap twenty the [worked example](research/con-twenty.md) and
