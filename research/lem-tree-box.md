@@ -1,7 +1,7 @@
 ---
 id: L-TREE-BOX
 status: proved
-statement: "For a tree with 2≤m≤10 leaves, the relative-gap test below certifies its unique ordered solution with α≥3 from rational data. The exact value of D=4(1−δ²) differs from the center value by at most nine times the relative radius."
+statement: "For 2≤m≤10 the relative-gap test certifies the unique ordered solution with α≥3 and bounds the error in D=4(1−δ²) by nine times the relative radius. The second test through m=82 gives absolute error below 10⁻¹²."
 requires: [T-TREE-FACTORS]
 ---
 
@@ -15,7 +15,7 @@ bounds depend on the degree alone.
 
 ## The equations at the vertices
 
-Let $2\le m\le10$, let $A_1>\cdots>A_{m-1}>0$ be the interior
+Let $2\le m\le82$, let $A_1>\cdots>A_{m-1}>0$ be the interior
 root parameters, and use a word giving their letters $K,H,L$ and
 multiplicities by the polygon rule. Include the factor $u^q$
 at zero in $L$, and write $K=kK_0$ with $H,K_0,L$ monic. Put
@@ -58,7 +58,7 @@ $$
 E=\max_i|R_i(0)-1|,\qquad B=\|J^{-1}\|_\infty .
 $$
 
-The test at radius $r$ requires the following inequalities.
+For $m\le10$ the test at radius $r$ requires the following inequalities.
 
 $$
 0<r\le10^{-8},\quad 0<D(0)<0.39,\quad E<1,\quad B\le51,\qquad
@@ -79,7 +79,7 @@ partials are below $1.01$ by differentiation. This applies to every
 linear factor magnitude at the vertices.
 
 In $\log D$ there are at most $2m$ such terms with multiplicity.
-Both sums are below $21$, so $D<0.4$ on this box. In particular
+First assume $m\le10$. Both sums are below $21$, so $D<0.4$ on this box. In particular
 
 $$
 |D(x)-D(0)|\le 9r. \tag{1}
@@ -118,3 +118,28 @@ the desired polynomial identity and (1) controls the parameter.
 By [T-TREE-FACTORS](thm-tree-factors.md) any solution found this
 way must be the solution for the specified tree, since
 $D<0.4$ gives $\alpha>3$.
+
+## A second test through 82 leaves
+
+For $2\le m\le82$ take $r=10^{-14}$ and require
+
+$$
+0<D(0)<0.39,\qquad E\le 10^{-19},\qquad B\le2000
+$$
+
+with positive ratios as above. The same argument gives
+$|D(x)-D(0)|<100r$ on this box. Indeed in $\log D$ each
+derivative sum is at most $164\cdot1.01$, so $D<0.4$ and
+the first derivative sum of $D$ is less than $100$.
+For $\log U$ both sums are below $170$. Thus the second
+derivative sum of $\log(1-U)$ is below
+
+$$
+\frac{0.1}{0.9^2}170^2+\frac{0.1}{0.9}170<3600 .
+$$
+
+Adding $2\log(1+A_i)$ and the remaining at most $5m$ linear
+factor terms keeps the row sum below $5000$. The contraction
+has derivative norm at most $2000\cdot5000r=10^{-7}$ and
+displacement at zero at most $2.1\cdot10^{-16}$. This proves
+existence and absolute error below $10^{-12}$ in $D$.
