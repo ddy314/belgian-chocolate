@@ -69,7 +69,7 @@ def system(word, points, p, t2, free, vary):
     return mat, [[v // w] for v, w in zip(f, weights)]
 
 
-def center(word, seed, t2, free, *, vary=False, damp=False):
+def center(word, seed, t2, free, *, vary=False, damp=False, lower=25):
     """Try one starting point. Only the final tests certify the result."""
     p = sum(x * j * ((c == H) - (c == L)) for x, (c, j) in zip(seed, word))
     points = list(seed)
@@ -96,7 +96,7 @@ def center(word, seed, t2, free, *, vary=False, damp=False):
         raise ValueError("iteration limit")
 
     require(min(x - y for x, y in zip(points, points[1:])) > 10**60, "strict order")
-    require(E // 2 < p < 20 * E and 25 * E + 10**60 < t2 < 27 * E - 10**60, "p and T")
+    require(E // 2 < p < 20 * E and lower * E + 10**60 < t2 < 27 * E - 10**60, "p and T")
     require(points[0] < E - 10**60 if 0 in free else points[0] == E, "right end")
     require(points[-1] > -E + 10**60 if len(points) - 1 in free else points[-1] == -E,
             "left end")
@@ -136,13 +136,15 @@ def roots(word, positions, color):
     return [x for (c, j), x in zip(word, positions) if c == color for _ in range(j)]
 
 
-def vertex(word, pt, slot, ear, old_solution):
+def vertex(word, pt, slot, ear, old_solution, *, lower=25, previous=None):
+    if previous is None:
+        previous = OLD
     op, t2, _ = old_solution
     i, count = slot
     if count in (0, word[i][1]):
         # A single end loss leaves all marks of that run together.
         free = range(0, len(word) - 1) if i == 0 else range(1, len(word))
-        coords, _, bound = center(word, pt, t2, free)
+        coords, _, bound = center(word, pt, t2, free, lower=lower)
         return word, coords, bound
 
     if ear is not None and slot in ((ear, word[ear][1] - 1), (ear + 2, 1)):
@@ -151,7 +153,7 @@ def vertex(word, pt, slot, ear, old_solution):
         y = op[ear + 1 if i == ear else ear]
         coords = op[:ear + 1] + (y, y) + op[ear + 1:]
         for color in (K, H, L):
-            require(roots(split, coords, color) == sorted(roots(OLD, op, color) + [y], reverse=True),
+            require(roots(split, coords, color) == sorted(roots(previous, op, color) + [y], reverse=True),
                     "unreduced ear identity")
         return split, coords, 0
 
@@ -161,7 +163,8 @@ def vertex(word, pt, slot, ear, old_solution):
             for frac in fractions:
                 split, seed = split_seed(word, pt, i, count, sign * frac)
                 try:
-                    coords, _, bound = center(split, seed, t2, range(1, len(word)), damp=damp)
+                    coords, _, bound = center(split, seed, t2, range(1, len(word)),
+                                              damp=damp, lower=lower)
                 except (ValueError, StopIteration):
                     continue
                 return split, coords, bound
@@ -200,9 +203,9 @@ OLD = ((K, 5), (L, 1), (H, 2), (L, 2), (H, 3), (K, 2), (H, 2), (K, 2),
        (H, 2), (K, 1), (L, 8))
 
 
-def tree_center(word, seed, floor):
+def tree_center(word, seed, floor, *, lower=25):
     return center(word, initial(seed), 4 * E * D_SCALE // floor - E,
-                  range(1, len(word) - 1), vary=True)
+                  range(1, len(word) - 1), vary=True, lower=lower)
 
 
 def main():

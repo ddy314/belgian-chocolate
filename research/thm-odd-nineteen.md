@@ -248,3 +248,21 @@ For independent determinant calculations at the first two
 orders see [nine](thm-nine.md) and [eleven](thm-eleven.md).
 This finite comparison imposes no cutoff on the general
 displacement test.
+
+## Independent integer replay
+
+The [replay](../scripts/check_early.py) uses `python3 run.py early`.
+It regenerates all trees through ten leaves using the second
+[center test](lem-tree-box.md#a-second-test-through-82-leaves).
+It applies the same separation test as at
+[eleven leaves](thm-twenty-one.md), with $D$ rounded at
+$10^{14}$ and margin 201. It rebuilds each indicated slot and
+sample above, using the [coefficient system](../scripts/check_twenty_one.py)
+with $E=10^{80}$, $16+10^{-20}<T<27-10^{-20}$,
+inverse ceiling $10^6$ and center residual at most $10^{-67}$.
+The [contraction estimates](thm-twenty-one.md#a-common-test-for-the-trees-and-their-vertices)
+apply unchanged. Pinning a position deletes one variable
+from a two-gap system and leaves the same coefficient bounds.
+The output reproduces every row of the results table.
+The last line gives the number of trees above the preceding
+level, the three sample counts and the maximum ceiling.

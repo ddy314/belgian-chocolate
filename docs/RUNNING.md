@@ -2,7 +2,7 @@
 
 [Research map](../main.md) · [Workflow](../AGENTS.md)
 
-Run from the repository root with Python 3.10 or later. The lightweight checks and `twenty-one` use the standard library. All checks run offline once their dependencies are installed.
+Run from the repository root with Python 3.10 or later. The lightweight checks, `early` and `twenty-one` use the standard library. All checks run offline once their dependencies are installed.
 
 | Command | Coverage |
 |---|---|
@@ -10,6 +10,12 @@ Run from the repository root with Python 3.10 or later. The lightweight checks a
 | `python3 run.py map` | Check the [map](../scripts/check_map.py), local Markdown links, simple heading anchors, topic sections, four-field headers, direct dependency links, unique IDs and acyclicity. |
 | `python3 run.py six` | Check the [root brackets and polynomial identity](../scripts/check_six.py) from [C-SIX](../research/con-order-six.md). |
 | `python3 run.py split` | Expand the two [mixed derivative numerators](../research/thm-split-interaction.md#sign-and-integration) exactly by [finite differences](../scripts/check_split.py). Expect 230 and 276 positive coefficients, with all others zero. |
+
+For the six [odd plateaus from 9 to 19](../research/thm-odd-nineteen.md)
+run `python3 run.py early`. The [integer replay](../scripts/check_early.py)
+regenerates the full even levels through ten leaves, checks the
+required axes and paired marks, and ends with
+`PASS odd caps 9 through 19 52 143 51 25 9732`.
 
 The extended command `python3 run.py twenty-one` certifies
 [orders 21 and 22](../research/thm-twenty-one.md) from scratch. It runs
@@ -55,7 +61,7 @@ The [seventh-order sign table](../research/lem-seven-sign.md) gives rational coe
 
 The comparisons at [orders ten and twelve](../research/thm-ten-twelve.md)
 and [all even orders through twenty](../research/thm-even-twenty.md)
-are separate from the launcher. Both use the
+use the original recurrences in their proofs. Both use the
 [relative gap test](../research/lem-tree-box.md). The smaller proof
 lists the centers and integer checks for all 56 cases. The larger
 one gives a deterministic rational recurrence, starting at $8/5$,
@@ -94,7 +100,7 @@ For the latter check **both** the prescribed position and the
 other target in the split list. The smallest difference between
 distinct group positions in a full-degree certificate exceeds
 $10^{-12}$. The maximum ceiling in the last table is 9732.
-All these replay instructions are independent of the launcher.
+The `early` check independently reconstructs those results on a finer grid.
 
 For the [greedy counterexample](../research/fail-greedy.md)
 compare all 3,321 one-step refinements of the successive
