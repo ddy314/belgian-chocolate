@@ -164,3 +164,36 @@ even with interlaced changes. A linear bound in the center
 distance persists with near ties if one pays for the two
 ends of the contour described above. This cannot decide on
 which side of zero the crossing lies.
+
+## Native verification and a longer chain
+
+Timing a single tree separates the two quadratic loops from
+the orchestration. On the 3180-vertex prefix the original
+binary128 iteration took about three times as long as the
+Arb certificate. Ordinary double precision solves the same
+structured linear equations much faster, but its residual is
+too large for the existence test.
+
+Use iterative refinement with double linear solves and scaled
+integer products and quotients for the residuals. Rebuild the
+certificate from scratch at dyadic centers. For the strict
+lower triangle one can bound the errors in the integer
+quotients by verifying just one reciprocal per pair. The
+logarithms, the diagonal checks and the output still use
+Arb. Retain the direct computation as an independent verifier.
+
+One comparison used the first 2389 splits followed by the new
+splits of the size-7000 list sorted by first availability,
+denominator and position. At 512, 1152, 2048, 3180 and 4041
+vertices, the full arrays of integer bounds agreed on both
+paths. The last case needed a less restrictive gap test with
+a tighter inverse residual. A single-core timing put the speed
+ratio between 16 and 21 on these five samples. This is a
+measurement on one machine. The proof needs explicit error
+bounds for every pair of vertices.
+
+The default list gives loose charges near 2000 splits. In a
+trial, the best upper bounds there use splits at indices over
+2389 with many earlier omissions. Move these few splits
+forward and recompute the affected bounds. Reordering is
+permitted as long as all ancestors are still earlier.
