@@ -112,3 +112,35 @@ mark velocity when an adjacent cut is nearly closed.
 The comparison has value even at a transverse tie. It distinguishes
 the positive parameters and orders them at certain common vertices.
 It does not by itself contradict coincidence of the heights.
+
+## Passing through the optimal level
+
+For each opposite pair let $D_{ij}$ be the parent midpoint
+distance in units of $1/m$. For an opening $i$ take the smallest
+of $d_{ij}(e_i+d_{ij})$ over closing steps $j$, where
+$d_{ij}=D_{ij}/m$ and $e_i$ is the nearer end distance. Write
+$r$ for the smallest of these minima and $S$ for their sum.
+Opposite turns stay apart by at least a constant times the
+corresponding term. T-LOCAL-ORDER and T-INCIDENT-ORDER apply
+at squared loss at most $m^{-3}$. In particular
+$S\gg h m^{-3/2+b}$ and $r\gg m^{-3/2+b}/\sqrt h$ for every
+$0<b<59/255$.
+
+Even at a repeated minimum, one may start in the first pair of
+steps, raising the height to the true best by a small tilt.
+Finish by reversing that construction at the other end. In between
+the exact optimal level excludes reversals. The tilt has size
+$O(m^2\epsilon)$ relative to the differential of opening and lasts
+for a gain $O(m^{-2})$ at either end. In the root coordinate
+use $1/|t_v-l|\le 1/\sqrt{|t_v-k||t_v-l|}+
+|k-l|/(|t_v-k||t_v-l|)$. Absorbing half the positive term
+costs $O(m^2\epsilon^2/r)$ in total, against a gain
+$\gg S/m^2$. At the exterior cut the field costs only
+$O(\epsilon)$.
+
+The same turn separation also strengthens the exclusion of a
+repeated minimum. Start the first-return argument at each minimum
+in turn. The loss dominates $m^{-4}$ times the product of the sum
+of the minima in this first excursion and the minimum of the first
+opening in the following excursion. Sum using the inverse squares
+from T-LOCAL-ORDER to remove dependence on the excursion sizes.
