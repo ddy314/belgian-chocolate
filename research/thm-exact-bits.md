@@ -73,7 +73,10 @@ The ordered systems of the winners give exact algebraic
 descriptions of the witnesses. In the plateau range the same
 witnesses work and [T-ODD-EQUALITY](thm-odd-equality.md)
 describes the possible common factors. The bounded odd cases
-use the same direct step as before.
+use the same direct step as before. Alternatively the separate
+[computer-assisted parity theorem](thm-parity.md) reduces every
+$n\ge8$ to one even search and provides formulas for the
+remaining odd orders.
 
 The potentially exponential precision here comes from a
 worst-case upper bound on the height and degree. During the

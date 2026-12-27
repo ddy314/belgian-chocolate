@@ -50,5 +50,5 @@ establishes the classification.
 The preceding even maximizers themselves are given by
 [T-LIFT-EQUALITY](thm-lift-equality.md). In particular no new
 primitive relaxed maximizer occurs at any odd order passing
-the test. The theorem leaves open the possibility of other
-types of equality at orders where this sufficient test fails.
+the test. For the classification at every odd cap, see the separate
+[computer-assisted parity theorem](thm-parity.md).

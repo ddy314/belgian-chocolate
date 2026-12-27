@@ -7,13 +7,16 @@ handle limits at a degree cap. The
 [odd-part projection](research/lem-odd-part.md) is shared by all
 the routes below. The [fixed-order guide](research/main-fixed-order.md)
 gives a direct route to an exact answer at any cap.
+By the [parity theorem](research/thm-parity.md), the last odd
+improvement is at seven. From eight on, $2m$ and $2m+1$
+share a threshold and the same maximizing trees.
 The [handover](docs/HANDOVER.md) records the current boundaries
 of the results and the next checks.
 
 | Target | Result | Further question |
 |---|---|---|
 | [All fixed orders](research/main-fixed-order.md) | [One selector for both parities](research/thm-common-selector.md), [subexponential exact candidate search](research/thm-fixed-order.md) and [dynamic programming at any precision](research/thm-profile-search.md) | Can the [exact bit bound](research/thm-exact-bits.md) be made subexponential? |
-| [Charles–Boston configurations](research/main-structure.md) | [Every even cap](research/conj-configuration.md), [odd-cap obstruction](research/fail-odd-display.md), [sharp replacement](research/thm-odd-structure.md) and [ties from nine to nineteen](research/thm-odd-nineteen.md) | Do the [eventual odd ties](research/thm-odd-plateau.md) extend back to nine? |
+| [Charles–Boston configurations](research/main-structure.md) | [The even factor family](research/conj-configuration.md), [the four exceptional odd caps](research/thm-exceptional-odd.md) and [all equality cases](research/thm-parity.md) | Is the maximizing ordered tree unique at every even cap? |
 | [Order six](research/main-six.md) | [Exact lower](research/con-order-six.md) and [upper](research/conj-six.md) bounds for the full class and a [linear distance bound](research/thm-linear-stability.md) | What is the sharp constant for the distance to the two limits? |
 | [Order versus accuracy](research/main-asymptotic.md) | [Exact constant](research/thm-leading-constant.md), [power saving](research/thm-power-saving.md) and [exact adjacent increments in the limit](research/thm-increment-limit.md) | What is the next term on the even subsequence? |
 
@@ -22,10 +25,15 @@ of the results and the next checks.
 - For a self-contained short calculation, follow the
   [sixth-order route](research/main-six.md). The other low orders are
   in the [threshold index](research/index-thresholds.md).
-- For the general theorem follow the
+- For the even theorem follow the
   [four proof steps](research/main-structure.md#proof-routes).
   That proof uses neither the odd-order calculations at five and
   seven nor the subsequent rate analysis.
+- For both parities start with [the complete classification](research/thm-parity.md).
+  The [finite reduction](research/thm-split-universe.md) and
+  [angular comparison](research/thm-high-ties.md) cover the
+  range beyond the table. Use the [replay guide](docs/RUNNING.md)
+  for the computer-assisted steps.
 - For the [all-caps correction](research/thm-all-caps.md), compare
   the [rank bound](research/lem-boundary-rank.md) with the
   [odd-case lower bound](research/thm-odd-structure.md). Alternatively

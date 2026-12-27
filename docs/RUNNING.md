@@ -2,15 +2,102 @@
 
 [Research map](../main.md) · [Workflow](../AGENTS.md)
 
-Run from the repository root with Python 3.10 or later. All checks use the standard library and require no network access.
+Run from the repository root with Python 3.10 or later. The lightweight checks, `early` and `twenty-one` use the standard library. All checks run offline once their dependencies are installed.
 
 | Command | Coverage |
 |---|---|
-| `python3 run.py check` | Run both checks below. |
+| `python3 run.py check` | Run the five lightweight checks listed below. |
 | `python3 run.py map` | Check the [map](../scripts/check_map.py), local Markdown links, simple heading anchors, topic sections, four-field headers, direct dependency links, unique IDs and acyclicity. |
 | `python3 run.py six` | Check the [root brackets and polynomial identity](../scripts/check_six.py) from [C-SIX](../research/con-order-six.md). |
+| `python3 run.py seven` | Check the [tangency bracket and sign tables](../research/lem-seven-sign.md) with [rational interpolation](../scripts/check_seven.py). |
+| `python3 run.py split` | Expand the two [mixed derivative numerators](../research/thm-split-interaction.md#sign-and-integration) exactly by [finite differences](../scripts/check_split.py). Expect 230 and 276 positive coefficients, with all others zero. |
+| `python3 run.py estimates` | Replay [scalar inequalities](../scripts/check_estimates.py) for the [angle weights](../research/lem-angle-weight.md), [height gap](../research/thm-height-gap.md) and [split prices](../research/lem-high-split.md) with rational series bounds. |
 
-A successful run prints `PASS research map` with file counts and `PASS order six: root isolation and boundary identity`. A failed check exits with a nonzero status. The map checker covers the repository's inline relative link convention. It reads the metadata format specified in [AGENTS.md](../AGENTS.md).
+For the six [odd plateaus from 9 to 19](../research/thm-odd-nineteen.md)
+run `python3 run.py early`. The [integer replay](../scripts/check_early.py)
+regenerates the full even levels through ten leaves, checks the
+required axes and paired marks, and ends with
+`PASS odd caps 9 through 19 52 143 51 25 9732`.
+
+The extended command `python3 run.py twenty-one` certifies
+[orders 21 and 22](../research/thm-twenty-one.md) from scratch. It runs
+the [tree comparisons](../scripts/tree_centers.py) through 11 leaves
+using up to eight workers, then the [vertex tests](../scripts/check_twenty_one.py).
+It ends with `PASS caps 21 and 22`, 16,796 trees at the last level,
+440 ordinary vertices and 20 unreduced ear limits.
+
+The separate [chain comparison](../research/thm-chain-ties.md)
+requires NumPy and python-flint. One tested environment uses
+Python 3.13, NumPy 2.5.5 and python-flint 0.9.0.
+
+~~~sh
+python3 -m venv .venv
+.venv/bin/python -m pip install numpy python-flint
+.venv/bin/python run.py parity
+~~~
+
+The [program](../scripts/check_parity.py) uses up to eight workers.
+It checks 194 prefix charges, then one row for each $10\le m\le42$
+in worker completion order. The final line is
+`PASS m=10 to 42 with totals 15816 7077 40035 146`.
+NumPy supplies guesses. [The acceptance tests](../scripts/marked_boxes.py)
+use real ball arithmetic, including the matrix inverse. The proof
+explains the screen, the contraction test and the treatment of
+cancellation limits.
+
+## Infinite range and full replay
+
+The [high-order calculation](../research/thm-high-ties.md)
+uses the same Python packages, a 64-bit Linux environment,
+GNU C++17 with libquadmath and the FLINT development files
+with Arb support. The tested native libraries are GCC 16.2
+and FLINT 3.6. The compiler must find `flint/arb.h` and
+link `-lflint -lquadmath`. The Python wheel alone does not
+provide these development files. Set `CXX` to select the
+compiler executable and `CHOCOLATE_WORKERS` to change the
+default of up to twelve simultaneous native checks.
+
+~~~sh
+.venv/bin/python run.py uniform
+~~~
+
+The [driver](../scripts/check_uniform.py) compiles a temporary
+shared library in `build/` and reads the entire
+[split order](../scripts/height_chain.txt). It recomputes the
+[set of 2389 fractions](../research/thm-split-universe.md)
+and its count bound up to 119999. The higher tail is analytic.
+To repeat just this count, use
+`.venv/bin/python scripts/split_prices.py`. The uniform check
+also verifies the height conversion bound and the chain
+prefixes. For the remaining families it computes the
+[angle envelopes](../research/lem-angle-envelopes.md),
+including both directions and every necessary branch.
+There are 704 surviving sizes after the first screening.
+For the grouped calculation see the [totals by batch](../research/thm-high-ties.md#replay-totals).
+The final two lines are
+
+~~~text
+PASS angular bounds 704 15234 13222 47993831739 11
+PASS all odd caps from 87
+~~~
+
+The [floating iteration](../scripts/height_seed.hpp) finds
+centers and two columns. The [native test](../scripts/height_boxes.cpp)
+uses only ball enclosures for the [contraction and inverse
+bounds](../research/lem-structured-box.md). Candidate selection
+and the final angular inequalities use integer arithmetic.
+The program does not read previous outputs or local search data.
+
+Run **all** checks, including the independent 21/22 replay,
+from a clean checkout with the same dependencies by using
+
+~~~sh
+.venv/bin/python run.py all
+~~~
+
+## Interpreting the checks
+
+A successful lightweight run prints `PASS research map` with file counts, `PASS order six: root isolation and boundary identity`, `PASS order seven`, `PASS split interaction` and `PASS scalar estimates`. A failed check exits with a nonzero status. The map checker covers the repository's inline relative link convention. It reads the metadata format specified in [AGENTS.md](../AGENTS.md).
 
 ## Scope of the arithmetic check
 
@@ -22,13 +109,13 @@ The strict perturbation is justified analytically in [C-SIX](../research/con-ord
 
 The map check validates links and dependencies. It does not verify mathematical inferences. For the [general classification](../research/main-structure.md#proof-routes), check the two endpoints in the segment coordinate, the dimension of the variation space and the order of multiplication in the cusp calculation. For the [rate](../research/goal-rate.md), check both directions of the finite-tree construction and the estimates at a common slit tip.
 
-The [seventh-order sign table](../research/lem-seven-sign.md) gives rational coefficient comparisons after the displayed substitutions. The [twentieth-order enclosure](../research/con-twenty.md) gives the full center, derivative columns and minor recurrence for an independent arithmetic replay. Neither calculation is part of the repository launcher or needed for the even-cap structural theorem.
+The [seventh-order sign table](../research/lem-seven-sign.md) gives rational coefficient comparisons after the displayed substitutions. The [twentieth-order enclosure](../research/con-twenty.md) gives the full center, derivative columns and minor recurrence for an independent arithmetic replay. The twentieth-order enclosure is independent of the launcher. Neither calculation is needed for the even-cap structural theorem.
 
 ## Computer-assisted comparisons
 
 The comparisons at [orders ten and twelve](../research/thm-ten-twelve.md)
 and [all even orders through twenty](../research/thm-even-twenty.md)
-are separate from the launcher. Both use the
+use the original recurrences in their proofs. Both use the
 [relative gap test](../research/lem-tree-box.md). The smaller proof
 lists the centers and integer checks for all 56 cases. The larger
 one gives a deterministic rational recurrence, starting at $8/5$,
@@ -67,7 +154,7 @@ For the latter check **both** the prescribed position and the
 other target in the split list. The smallest difference between
 distinct group positions in a full-degree certificate exceeds
 $10^{-12}$. The maximum ceiling in the last table is 9732.
-All these replay instructions are independent of the launcher.
+The `early` check independently reconstructs those results on a finer grid.
 
 For the [greedy counterexample](../research/fail-greedy.md)
 compare all 3,321 one-step refinements of the successive

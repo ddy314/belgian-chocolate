@@ -34,8 +34,9 @@ give $3/\pi\le\kappa\le3\sqrt2/\pi$.
 
 The [marginal law](thm-increment-limit.md) gives
 $m^2(\delta_{2m+2}^*-\delta_{2m}^*)\to\mathcal C/2$.
-The [odd increments](thm-odd-plateau.md) vanish for every
-sufficiently large $m$. Near-optimal even trees have a common
+The [odd increments](thm-parity.md) vanish for every $m\ge4$.
+There is also an independent [analytic proof for large orders](thm-odd-plateau.md).
+Near-optimal even trees have a common
 [limiting vertex distribution](thm-leading-constant.md#where-the-splits-concentrate).
 The [mesh theorem](thm-optimal-mesh.md) locates all possible
 splits of exact optimizers between two explicit types of cutoff.
@@ -66,6 +67,8 @@ including the two endpoints.
    give the [power saving](thm-power-saving.md).
 5. For individual steps use the [upper bound for a split](lem-split-upper.md)
    and [a lower bound by hitting and escaping](thm-even-increment.md).
+   Each split gains strictly more in log height on a finer
+   tree, even [after rebalancing](thm-split-interaction.md).
    At odd orders use the two [projections](lem-parity-pencil.md)
    in a common tree domain as in the [plateau proof](thm-odd-plateau.md).
 6. Compute the [first split gain at the attachment](lem-end-split.md)

@@ -7,6 +7,11 @@ is rounded for orientation. Follow the proof links for the exact
 selectors, inequalities and witnesses. In every row
 $F_n=(0,\delta_n^*)$ by [L-CLOSURE](lem-closure.md).
 
+By the [parity theorem](thm-parity.md) the thresholds increase
+strictly up to eight. Every subsequent even–odd pair shares
+its even threshold. The [four exceptional odd triples](thm-exceptional-odd.md)
+are unique up to common scale and reversal.
+
 ## Orders one through nine
 
 | Cap $n$ | Exact $\delta_n^*$ | Approximation | Witness degrees $(x,y,z)$ | Proof |
@@ -32,10 +37,11 @@ the numerator degree to $n$. The first four constants coincide with
 the constant-numerator values in [Ji, Wang and Yu](../docs/REFERENCES.md#jwy),
 §6. The proofs here include arbitrary numerator degrees.
 
-## Orders ten through twenty
+## Orders ten through twenty-two
 
-The [even comparison](thm-even-twenty.md) and the
-[odd displacement proof](thm-odd-nineteen.md) give the same
+The [even comparison](thm-even-twenty.md), the
+[odd displacement proof](thm-odd-nineteen.md) and the
+[comparison at 21 and 22](thm-twenty-one.md) give the same
 threshold for both orders on each paired row. The listed
 witness works unchanged at both caps. At an odd cap here
 one may multiply it by any common quasi-stable polynomial
@@ -53,11 +59,28 @@ parameters. The proof includes both signs of the gain.
 | 14, 15 | H1L2H3K2H2K1 | 6 | 0.97838377 | $(14,6,16)$ |
 | 16, 17 | H1L2H3K2H2K2H1 | 7 | 0.97943845 | $(16,8,18)$ |
 | 18, 19 | L1H2L2H3K2H2K2H1 | 7 | 0.98023453 | $(18,8,20)$ |
-| 20 | L1H2L2H3K2H2K2H2K1 | 8 | 0.98087272 | $(20,10,22)$ |
+| 20, 21 | L1H2L2H3K2H2K2H2K1 | 8 | 0.98087272 | $(20,10,22)$ |
+| 22 | L1H2L2H4L1K3H2K2H2K1 | 8 | 0.98148774 | $(22,12,24)$ |
 
 At twelve and twenty the [witness certificates](con-improvements.md)
 give narrower rational intervals. The [comparison with the preprint](fail-reported-optima.md)
 explains the changed entries.
+
+## Orders 22 through 87
+
+For each $11\le j\le43$ the [winning prefix](thm-chain-ties.md)
+at $2j$ consists of the first $j-1$ entries of the
+[mediant list](../scripts/split_chain.txt). Apply the
+[polygon rule](thm-tree-factors.md) to recover the exact
+selector and relaxed factors. Each odd order $2j+1$ with
+$j\le43$ in this range has the same threshold as $2j$.
+The [high-order proof](thm-high-ties.md) supplies the tie at 87.
+For example the [replay](../docs/RUNNING.md) gives
+
+$$
+0.985526115966552693<\delta_{72}^*<0.985526115966552694,
+\qquad 0.985787153982702759<\delta_{86}^*<0.985787153982702760.
+$$
 
 ## Higher-order lower bounds
 
@@ -70,9 +93,14 @@ witness replaces the final two steps of the greedy path.
 
 ## Arbitrary orders
 
-The [fixed-order procedure](thm-fixed-order.md) gives exact
-algebraic selectors at every cap. The [first six plateaus](thm-odd-nineteen.md)
-and the [eventual plateaus](thm-odd-plateau.md) are separate
-results. The latter theorem does not identify the last odd
-improvement. At any odd cap the [common selector](thm-common-selector.md)
-decides equality even when a sufficient test is inconclusive.
+For any $n\ge8$, set $m=\lfloor n/2\rfloor$. The
+[fixed-order procedure](thm-fixed-order.md) for $2m$ gives the
+exact answer at $n$. All [maximizing trees](thm-tree.md)
+give relaxed extremizers at both caps. At the odd cap allow
+also a common linear factor with nonpositive real root.
+
+The [first six plateaus](thm-odd-nineteen.md),
+[comparisons through 85](thm-chain-ties.md) and
+[all higher plateaus](thm-high-ties.md) exhaust the odd
+orders from nine. The separate [common selector](thm-common-selector.md)
+applies without this reduction.

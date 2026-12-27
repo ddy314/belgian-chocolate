@@ -15,6 +15,12 @@ strict interval $F_n=(0,\delta_n^*)$. This is a uniform
 procedure. Its finite tests require no unspecified large-order
 cutoff.
 
+The separate [parity theorem](thm-parity.md) simplifies the
+procedure to a single even order $2\lfloor n/2\rfloor$ whenever
+$n\ge8$, with [explicit formulas](thm-exceptional-odd.md) at the
+four smaller odd caps. The proof below is independent of that
+computer-assisted classification.
+
 ## A fast enclosure for the even orders
 
 Use $s_m=\arcsin(\delta_{2m}^*)/\pi$. In the polynomial

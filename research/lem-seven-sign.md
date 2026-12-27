@@ -35,6 +35,8 @@ below can be checked by expansion alone. Specifically, for any
 coefficient $A+Bh+Ch^2$ use the two endpoints of
 $I=[0.71073327,0.71073328]$ in each term separately, taking the
 smaller products for a lower bound and the larger for an upper bound.
+The [integer and rational check](../scripts/check_seven.py)
+replays the tangency inequalities and both tables by finite differences.
 
 ## Selecting the tangency
 
