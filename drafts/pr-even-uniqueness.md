@@ -144,3 +144,23 @@ in turn. The loss dominates $m^{-4}$ times the product of the sum
 of the minima in this first excursion and the minimum of the first
 opening in the following excursion. Sum using the inverse squares
 from T-LOCAL-ORDER to remove dependence on the excursion sizes.
+
+## Testing for another crossing
+
+At fixed positions of the cuts in the rectangle differentiate
+$Y_x=F(x,Y,c)$ in their two opening parameters. The common
+$F_Y$ cancels in $\partial_x\log(Y_b/Y_a)$. The remaining
+factor $F_c$ is negative and the difference in the two rates
+of $c$ per unit height is negative for a right and left pair,
+by the turn inequality. The derivative of the log ratio is
+therefore positive and comparable to the distance of the
+two turns. Integrate at every state on the same contour
+chosen at the original center. This tests all other centers
+without having to order the steps on any other contour.
+
+In particular, for a pair tied at an optimal center with
+ordered lists, the crossing is unique in the entire interval,
+even with interlaced changes. A linear bound in the center
+distance persists with near ties if one pays for the two
+ends of the contour described above. This cannot decide on
+which side of zero the crossing lies.
