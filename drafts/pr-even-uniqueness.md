@@ -267,3 +267,42 @@ decreases hyperbolic distance from the point above the cut and
 belongs to the extended integral modular group. This permits a disk
 with radius independent of the error tolerance at a given height,
 even when the vertical line runs through a very thin cusp.
+
+## Ordering inside a split
+
+For a parent edge $[A,B]$ with primitive columns of denominators
+$q<r$, consider the determinant $-1$ map interchanging the two
+columns. It fixes the mediant and sends the smaller of the two
+child intervals to the larger one. In a check on the trees
+through cap 4096 the first child always contains the entire
+reflection of the second child. This suggests testing the
+whole family of integral reflections in the logarithmic plane.
+
+Write their axes as $|c\zeta-a|=1$, with $a^2=1$ modulo $c$.
+On the outside of an axis the reflected denominator of a rational
+$x$ is multiplied by $|cx-a|$. The image of the lower central
+triangle is the triangle of the split $a/c$. If the split is
+missing, the reflected interior domain fits entirely under the
+root arc. In this case direct folding is available at any order.
+With the split present one cannot do that without checking the
+unpaired region at the root. In particular the Green function
+is zero on the old slit but need not be zero inside its image.
+
+For an unbounded $c$ and both $a,c-a>1$, the scale of the
+annulus about the axis is large compared with the mesh whenever
+$a/c$ is present. Changes are confined to a bounded annulus by
+the two mesh bounds. Outside it the original fields are ordered
+at corresponding points by the smooth approximation and local
+propagation to the bottom. If one of $a,c-a$ is one the reflection
+is a vertical reflection on the fan of a global endpoint.
+
+For fixed $c$ the relevant pointwise bias is
+$|cx-a|^4 w(x)/w(\sigma x)$. The derivative estimates in
+L-MIDPOINT-SLOPE actually bound the absolute logarithmic derivative
+by $5.48$, by adding the derivatives at opposite points. This gives
+strict bias even for $c=3$. Near a fixed interior vertex of the
+reflection the error in the field comparison must be of smaller
+order than the distance to that vertex. Linearize the reflection
+in a real fractional linear chart and compare the two fans at the
+same vertex. Their alignment differs by a constant translation
+in inverted coordinates.
