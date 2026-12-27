@@ -6,6 +6,7 @@
 
 Does the factor family of [Charles and Boston](../docs/REFERENCES.md#cb)
 always contain a quasi-stable optimum under the full degree cap?
+At an even cap is the normalized, oriented maximizer unique?
 
 ## Current Result
 
@@ -24,6 +25,14 @@ one. This is a computer-assisted theorem in the full proper class.
 The [eventual plateau](thm-odd-plateau.md) and its
 [equality cases](thm-odd-equality.md) also have independent
 analytic proofs.
+
+Uniqueness of the ordered winner holds [through 86](thm-chain-ties.md)
+and, for every $\eta>0$, at [a further $\Omega_\eta(M^{3/4-\eta})$ sizes](thm-periodic-orders.md)
+$m$ in every sufficiently large interval $[M,2M]$.
+Every size reached by a maximizing price for squared height
+has [a single winner with a gap](lem-price-gap.md). A
+[positive proportion](thm-skipped-orders.md) of sizes is
+missed by all such prices.
 
 ## Proof Routes
 
@@ -133,6 +142,64 @@ The following arguments restrict and then exclude it.
   to complete the angle comparison. The [replay](../docs/RUNNING.md)
   needs no list of high-order winners.
 
+For uniqueness beyond the table, there are four further routes.
+
+- [Strict interaction](thm-split-interaction.md) forces a
+  [gap at a fixed price](lem-price-gap.md). Track one
+  [end branch](thm-many-unique.md), then [several rational
+  vertices](thm-unique-orders.md). For a first improvement use
+  [changes of the side trees](lem-fan-transport.md) and
+  [the marginal kernel](lem-wall-kernel.md) for a
+  [quadratic approximation in time](lem-window-quadratic.md).
+  Count [nearly simultaneous changes](lem-ratio-lattice.md)
+  to obtain the [short-interval bound](thm-window-orders.md).
+  The stronger [count on the entire price range](thm-periodic-orders.md)
+  uses [periodic cells](lem-periodic-row.md), a
+  [local field comparison](lem-cell-field.md) and
+  [averaging over cells](lem-periodic-average.md). The
+  [first three moments](lem-periodic-moments.md) give a
+  [common nonlinear correction](thm-periodic-wall.md).
+  Its curvature controls [simultaneous transitions](lem-curved-clocks.md).
+  The [paired rounding calculation](lem-paired-walls.md)
+  also gives the [lower bound on skipped sizes](thm-skipped-orders.md).
+- Within a single tree, [polarization](lem-fan-polarization.md)
+  orders [successive side trees after reflection](thm-fan-order.md).
+  For two trees use [translation](lem-fan-shift.md) for
+  [interlacing](thm-fan-interlace.md), and
+  [mixed split estimates](thm-two-split-size.md) for
+  [local inclusion](thm-local-order.md). The
+  [one-step bound](thm-one-step.md) controls the integer
+  lengths of the two arms at small rational vertices.
+  The [two leading sine coefficients](lem-fan-moments.md)
+  give the [favored center](lem-wall-center.md) for a fixed
+  total. The [strict derivative at the middle](lem-midpoint-slope.md)
+  then fixes the [order at every vertex](thm-incident-order.md),
+  including an exact allocation rule for $q\le c\sqrt m$.
+  Comparing the [fields at reflected points](lem-mirror-fields.md)
+  gives [inclusion of the reflected left half in the right](thm-mirror-order.md)
+  with a surplus of $\Omega(m)$ right splits for large $m$.
+- [Move the center](lem-tree-germs.md). A permutation
+  argument and [separation of jets](lem-jet-separation.md)
+  control the [exceptional set](thm-center-exceptions.md).
+  An [interaction formula](lem-center-kernel.md) and
+  [uniform estimates](thm-center-uniform.md) give a
+  [common list](thm-center-search.md) and
+  [interval certificates](thm-center-intervals.md).
+  If one difference is entirely to the right of the other,
+  there is [at most one crossing](thm-one-crossing.md)
+  with [a quantitative slope bound](lem-crossing-gap.md).
+- At the original center use the [mixed derivative](lem-turn-monge.md)
+  to [exchange four groups](thm-four-blocks.md). The balanced
+  alternating pattern there is impossible even for
+  [sufficiently close competitors](thm-four-gap.md). More generally
+  [the highest and lowest prefix differences](thm-prefix-return.md)
+  each occur just once around the cycle of exclusive splits.
+  This [limits the number of ties](lem-prefix-rank.md) and gives
+  [a unique nearby crossing](thm-prefix-crossing.md) when
+  the sorted lists are coordinatewise ordered. The stronger
+  [quasipolynomial bound on all ties](thm-quasi-search.md)
+  follows from a [separate interaction comparison](lem-independent-changes.md).
+
 ## Obstructions
 
 The unrestricted theorem gives no fixed-degree extremizer.
@@ -143,7 +210,9 @@ particular [reported configuration](index-candidates.md).
 
 ## Next Steps
 
-Is the maximizing ordered tree unique at every even cap?
-Uniqueness is verified through 86. The
-[greedy counterexample](fail-greedy.md) shows that one cannot
-deduce uniqueness by assuming that the winners are nested.
+At a skipped size, can the single crossing for two separated
+difference sets occur **at zero** for two winners? Even one
+removed and one added split gives this question. The cyclic criterion
+still permits even the two consecutive positive and two consecutive
+negative steps of $++--$. The [failure of greedy refinement](fail-greedy.md)
+precludes assuming a nested sequence of winners.

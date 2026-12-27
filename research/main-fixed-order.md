@@ -27,16 +27,27 @@ test. At fixed $d=\lceil n/2\rceil+1$ the even order allows one
 additional support point in each row. Common entries, roots
 at zero, missing degrees and both gain signs are covered.
 
+Below $0<\gamma<8/51$ is fixed and
+$C(n)=\exp(O(\log^6(n+1)))$ denotes a bit bound,
+with constants allowed to vary between uses.
+
 | Requested output | Bound |
 |---|---|
 | Exact description at any cap | [One polynomial system](thm-common-selector.md#size-and-interpretation) with $O(n^2)$ arithmetic gates and no pattern list |
-| Additive error $O(n^{-1-1/384})$ | [Polynomial bit time in $n$](thm-power-saving.md#error-in-the-finite-search) |
+| Additive error $O(n^{-2-\gamma})$ | [Polynomial bit time in $n$](thm-price-defect.md), including a tree |
 | Certified width $2^{-p}$ | [Dynamic programming](thm-profile-search.md) in $\operatorname{poly}(\log(n+1))\exp(O(p^4))$ bit operations |
 | One tree and its normalized controller to $p$ bits | [Polynomial bit time in $n,p$](thm-tree-bits.md) |
-| Certified width $2^{-p}$ at high precision | [Candidate evaluation](thm-exact-bits.md) in $\exp(O(n^{767/768}\log n))\operatorname{poly}(n,p)$ bit operations |
-| Exact maximum of uniquely specified tree values | [Subexponential generation](thm-tree-search.md) and [explicit bound](thm-power-saving.md) $\exp(O(n^{767/768}\log n))$ on the number of exact comparisons for the even representative of each pair |
-| Exact selection using integer operations and signs | [Subexponential operation count](thm-circuit-search.md) $\exp(O(n^{767/768}\log(n+1)))$ |
-| Exact selection with ties, including precision | [Singly exponential bit bound](thm-exact-bits.md#resolving-equality) $2^{O(n)}$, also achievable in [polynomial space](thm-circuit-search.md#polynomial-space-and-singly-exponential-bit-time) |
+| Certified width $2^{-p}$ at high precision | [Quasipolynomial enumeration](thm-quasi-search.md) in $C(n)\operatorname{poly}(n,p)$ bit time |
+| All winning trees, possibly with extra candidates | [Quasipolynomial enumeration](thm-quasi-search.md) in $C(n)$ bit time and polynomial space |
+| Exact threshold, normalized extremizer, first winning tree and tie count as coordinates of a unique isolated solution | [One nonsingular quadratic system in a rational box](thm-bit-selector.md) in $C(n)$ bit time |
+| Winning tree as ordinary bits and a uniqueness test | $C(n)$ bit time plus [at most $O(\log^6(n+1))$ nonadaptive integer-circuit signs](thm-bit-selector.md#rational-approximation-to-a-discrete-test) |
+| Winning tree as ordinary bits, including sign costs | [Singly exponential bit bound](thm-exact-bits.md#resolving-equality) $2^{O(n)}$, also achievable in [polynomial space](thm-circuit-search.md#polynomial-space-and-singly-exponential-bit-time) |
+
+For every $\eta>0$, a [polynomial bit algorithm](thm-periodic-orders.md)
+finds $\Omega_\eta(M^{3/4-\eta})$ distinct sizes $m$ in each sufficiently
+large $[M,2M]$ and prints the unique winner for each of them.
+The [skipped sizes](thm-skipped-orders.md) explain a limitation
+of this procedure.
 
 The [cost convention](thm-fixed-order.md#cost-conventions)
 distinguishes representing the exact answer, comparing algebraic
@@ -65,7 +76,11 @@ quantifier elimination.
    leaf counts of the union and intersection with an actual
    maximizer. This gives [computable radii](thm-tree-search.md#a-certified-radius-at-a-retained-tip)
    in the space of split sets and [subexponential size](thm-tree-search.md#counting-the-remaining-ordered-systems)
-   for the remaining lists.
+   for the remaining lists. With the [sharper count](thm-price-count.md)
+   one [single ball](thm-one-ball.md) suffices. A
+   [quadratic penalty on block counts](lem-block-modulus.md)
+   preserves submodularity and yields the smaller
+   [family of lists](thm-block-search.md) covering a wider band.
 4. For a specified width one can bypass the lists altogether.
    Use [local linear constraints](lem-cylinder-grid.md) for the
    two probabilities on a cylinder. Along each vertical cut,
@@ -73,6 +88,16 @@ quantifier elimination.
    gives a short description of the transmitted values.
    [Match successive intervals](thm-profile-search.md#matching-successive-intervals)
    by reachability, retaining the least number of leaves.
+   For the smaller list above, [compare two pairs of trees
+   with the same union and intersection](lem-independent-changes.md).
+   This bounds the number of independent alternatives at
+   each spatial scale. Use it to [count the possible leaf
+   lists](lem-path-count.md) and then
+   [enumerate them](thm-quasi-search.md) with no duplicates.
+   This step uses the [profile test with fixed splits](lem-constrained-profile.md),
+   which also gives a [separate list bound](thm-prefix-search.md) via
+   [cyclic extrema](thm-prefix-return.md) and
+   [matrix rank](lem-prefix-rank.md).
 5. For high precision on an individual tree, [truncate the
    channels](lem-cusp-cover.md) and [fit local harmonic
    polynomials](lem-harmonic-bits.md). Their overlap estimates
@@ -86,6 +111,11 @@ quantifier elimination.
    for the ordered solution and its inverse Jacobian.
    The [integer search](thm-circuit-search.md) separates the
    cost of constructing circuits from the bit cost of signs.
+
+7. To encode the answer exactly, use the
+   [rational approximants and Boolean equations](thm-bit-selector.md)
+   to force the first winning index. Activate only its algebraic
+   system. The entire output has a unique real solution in the box.
 
 ## Obstructions
 
@@ -102,4 +132,10 @@ Can the [precision bound](lem-tree-separation.md#a-uniform-comparison-precision)
 be reduced to $2^{o(n)}$ bits for the screened candidates?
 That would give a subexponential bit bound for the full exact
 selection. A direct comparison from triangulations could also
-bypass worst-case algebraic separation.
+bypass worst-case algebraic separation. The
+[common list for all centers](thm-center-search.md) and
+[interval certificates](thm-center-intervals.md) give the
+winning words in quasipolynomial time outside rational
+intervals of total length at most $2^{-p}$ in $(-1,1)$,
+with a polynomial factor in $p$. These intervals can
+contain the prescribed center zero.
