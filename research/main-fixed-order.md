@@ -65,7 +65,7 @@ quantifier elimination.
 2. The [threshold table](index-thresholds.md) identifies
    the even winners through 86. The
    [conditional split comparison](thm-even-range.md) gives
-   the next 981 winners through 2048. For any larger order one
+   the next 2005 winners through 4096. For any larger order one
    needs only the even cap $2\lfloor n/2\rfloor$.
    The [height gap and angle bounds](thm-high-ties.md)
    exclude all primitive odd maxima. The independent

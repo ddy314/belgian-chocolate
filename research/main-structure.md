@@ -26,7 +26,7 @@ The [eventual plateau](thm-odd-plateau.md) and its
 [equality cases](thm-odd-equality.md) also have independent
 analytic proofs.
 
-Uniqueness of the ordered winner holds [through 2048](thm-even-range.md)
+Uniqueness of the ordered winner holds [through 4096](thm-even-range.md)
 and, for every $\eta>0$, at [a further $\Omega_\eta(M^{3/4-\eta})$ sizes](thm-periodic-orders.md)
 $m$ in every sufficiently large interval $[M,2M]$.
 Every size reached by a maximizing price for squared height
@@ -70,8 +70,10 @@ maximizing tree. The [next comparison](thm-twenty-one.md) gives
 uniqueness at twenty-two. A [split chain](thm-chain-ties.md)
 extends uniqueness through 86. [Charging a split after specified
 omissions](lem-conditional-charges.md) extends the comparison
-[through 2048](thm-even-range.md), including 44 steps where
-the new winner drops at least one previous split.
+[through 4096](thm-even-range.md), including 112 steps where
+the new winner drops at least one previous split. A
+[fixed set of 1860 splits](lem-forced-prefix.md) occurs in
+every winning tree from cap 4096 onward.
 The two smaller calculations use a [relative error test](lem-tree-box.md)
 for each candidate. The [smaller cases](thm-ten-twelve.md) also
 have explicit [tables of centers](index-tree-boxes.md).
@@ -223,7 +225,7 @@ particular [reported configuration](index-candidates.md).
 
 ## Next Steps
 
-Beyond 2048, at a skipped size, can the single crossing for two ordered
+Beyond 4096, at a skipped size, can the single crossing for two ordered
 lists occur **at zero** for two winners? Even one
 removed and one added split gives this question. The cyclic criterion
 still permits even the two consecutive positive and two consecutive

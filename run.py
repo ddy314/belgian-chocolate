@@ -28,14 +28,10 @@ def main():
                         nargs="?", default="check")
     target = parser.parse_args().target
     for name, script in (CHECKS | EXTENDED).items():
-        if target == "all" and name == "uniform":
-            continue  # Replayed by the even check with the same certified chain.
         if target in ("all", name) or (target == "check" and name in CHECKS):
             if target == "all":
                 print(f"Running {name}", flush=True)
             cmd = [sys.executable, str(ROOT / "scripts" / script)]
-            if target == "all" and name == "even":
-                cmd.append("--with-uniform")
             subprocess.run(cmd, cwd=ROOT, check=True)
 
 

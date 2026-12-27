@@ -1,7 +1,7 @@
 """Certified log heights and positions of Farey vertices for large trees."""
 
 from bisect import bisect_left
-from collections import deque
+from concurrent.futures import as_completed
 import ctypes as ct
 from dataclasses import dataclass
 from fractions import Fraction
@@ -104,11 +104,12 @@ class Trees:
             raise ValueError(f"no floating seed at size {len(x)}")
         return y
 
-    def extend(self, marks, i):
+    def extend(self, marks, i, ref=None):
         data = self.arguments(marks)
         if len(marks) == 3:
             return self.guess(data, [1., .25, -1.], 9.5)
-        ref = self.samples[-1]
+        if ref is None:
+            ref = self.samples[-1]
         for scale in (0, 1.08, 1.15, 1.03, 1.01, 1.5, 2.):
             try:
                 return self.guess(data, insert_seed(ref.points, i-1, scale), ref.params[0])
@@ -116,29 +117,56 @@ class Trees:
                 continue
         raise ValueError(f"no insertion at {self.values[marks[i]]}")
 
+    def blocks(self):
+        """Get starting guesses at sparse prefixes for independent sweeps."""
+        a, ref = 0, None
+        while a < len(self.seq):
+            b = min(a+max(1, min(48, a//4)), len(self.seq))
+            while True:
+                marks = sorted([0, self.n-1] + self.seq[:b])
+                if b == a+1:
+                    sample = self.extend(marks, bisect_left(marks, self.seq[a]), ref)
+                    break
+                data = self.arguments(marks)
+                x = np.interp(data[0], ref.vertices, ref.points)
+                try:
+                    sample = self.guess(data, x, ref.params[0])
+                    break
+                except ValueError:
+                    b = (a+b)//2
+            yield a, b, ref, sample
+            a, ref = b, sample
+
+    def sweep(self, a, b, ref, end):
+        """Check every prefix with a < size <= b, including the block end."""
+        marks = sorted([0, self.n-1] + self.seq[:a])
+        results = []
+        for k in range(a+1, b+1):
+            if k == b:
+                ref = end
+            else:
+                j = self.seq[k-1]
+                i = bisect_left(marks, j)
+                marks.insert(i, j)
+                ref = self.extend(marks, i, ref)
+            bounds = tuple(map(int, self.certify(ref)[-1]))
+            results.append((k, ref, bounds))
+        return results
+
     def chain(self, pool, report=None):
-        """Start ball checks as the floating sweep reaches each prefix."""
-        marks = [0, self.n-1]
-        jobs = deque()
-        heights = [(0, 0)]
-
-        def collect():
-            z = jobs.popleft().result()
-            i = len(heights)
-            heights.append(tuple(map(int, z[-1])))
-            if report and (i % 200 == 0 or i == len(self.seq)):
-                report(i, heights[-1])
-
-        for j in self.seq:
-            i = bisect_left(marks, j)
-            marks.insert(i, j)
-            ref = self.extend(marks, i)
-            self.samples.append(ref)
-            jobs.append(pool.submit(self.certify, ref))
-            while jobs and jobs[0].done():
-                collect()
-        while jobs:
-            collect()
+        """Certify all prefixes, processing the largest blocks first."""
+        heights = [(0, 0)] + [None]*len(self.seq)
+        self.samples = [None]*len(heights)
+        jobs = [pool.submit(self.sweep, *args) for args in reversed(list(self.blocks()))]
+        done = 0
+        for job in as_completed(jobs):
+            for k, ref, bounds in job.result():
+                require(heights[k] is None and len(ref.points) == k+2, "prefix index")
+                self.samples[k], heights[k] = ref, bounds
+                done += 1
+                if report and (done % 200 == 0 or done == len(self.seq)):
+                    report(done, bounds)
+        require(done == len(self.seq), "all prefixes certified")
         return heights
 
     def certify(self, ref):

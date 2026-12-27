@@ -1,25 +1,48 @@
 """Certify the unique even winners using conditional split charges."""
 
-import argparse
 from concurrent.futures import ThreadPoolExecutor
 from fractions import Fraction
 from pathlib import Path
 
 from flint import ctx
 
-from check_uniform import WORKERS, check_angles, global_bounds
-from height_boxes import BUILD, HEIGHT, Trees, bits, compile_solver, read_sequence, require
+from check_uniform import WORKERS, global_bounds
+from height_boxes import BUILD, HEIGHT, Trees, bits, compile_solver, require
 import numpy as np
-from split_prices import count_tail
+from split_prices import allowed_sizes, comparison
 
 # Counts here are numbers of splits. Cap 2m has m - 1 splits.
-FIRST, LAST, CORE = 43, 1023, 1110
-WINDOW = HEIGHT // (2 * 10**10)
-GAP = HEIGHT // (25 * 10**9)
+FIRST, LAST, CORE, LIMIT = 43, 2047, 2600, 7000
+# Last split count, comparison window and required strict margin in height units.
+RANGES = [(1023, 500000, 400000), (LAST, 50000, 7000)]
+
+
+def sequence():
+    comparison()
+    first = allowed_sizes(LIMIT)
+    core = list(map(Fraction, Path(__file__).with_name("even_chain.txt").read_text().split()))
+    require(len(core) == len(set(core)) == CORE and set(core) <= first.keys(), "core")
+    tail = sorted(first.keys()-set(core), key=lambda v: (first[v], v.denominator, v))
+    require(len(first) == 4039, "complete charge list")
+    return core + tail
 
 
 def prefix(k):
     return (1 << k) - 1
+
+
+def sorted_halves(fractions):
+    splits = set(fractions)
+    return all(1-v in splits for v in splits if 2*v < 1)
+
+
+def forced_prefix(values, heights):
+    # Delete the final selected split and insert the first missing one.
+    bound = max(values.outside, *values.charges[2047:CORE])
+    cost = min(b[0]-a[1] for a, b in zip(heights[:1860], heights[1:]))
+    require(cost-bound > 130000000, "forced prefix margin")
+    require(sorted_halves(values.fractions[:1860]), "sorted prefix")
+    print("forced prefix", 1860, cost, bound, cost-bound, flush=True)
 
 
 class Values:
@@ -29,7 +52,7 @@ class Values:
         self.t = trees
         self.seq = trees.seq[:CORE]
         self.fractions = [trees.values[v] for v in self.seq]
-        require(len(trees.seq) == 2389 and len(heights) == 2390, "chain size")
+        require(len(trees.seq)+1 == len(heights) and len(self.seq) == CORE, "chain size")
         self.known = {prefix(k): pair for k, pair in enumerate(heights[:CORE+1])}
         rank = {v: j for j, v in enumerate(self.seq)}
         vertices = sum(1 << v for v in self.seq)
@@ -41,8 +64,8 @@ class Values:
         self.down = [chronological(trees.down[v]) for v in self.seq]
         self.charges = [b[1]-a[0] for a, b in zip(heights, heights[1:])]
         require(min(self.charges) > 0, "positive increments")
-        # Every unlisted split has gain at most 1/(260 * 2402).
-        den = 260 * 2402
+        # Every unlisted split has gain at most 1/(260 * (LIMIT+2)).
+        den = 260 * (LIMIT+2)
         self.outside = max((HEIGHT+den-1)//den, *self.charges[CORE:])
 
     def legal(self, mask):
@@ -75,7 +98,7 @@ def conditional(values, pool):
     # covered by supermodularity. Indices start at zero.
     for j in range(CORE):
         watched.append(sum(1 << i for i in range(j)
-                           if w[i] < w[j] and not (values.up[j] & (1 << i))
+                           if w[j] >= 5500000000 and w[i] < w[j] and not (values.up[j] & (1 << i))
                            and (i+j)*abs(v[i]-v[j]) <= 24))
     queries = {}
     for j, earlier in enumerate(watched):
@@ -173,16 +196,22 @@ class Bounds:
 
 def check_even(trees, heights, pool):
     values = Values(trees, heights)
+    forced_prefix(values, heights)
     bounds = Bounds(values, *conditional(values, pool))
     sizes = range(FIRST, LAST+1)
     # Each trial only gives a lower bound. A prefix is always available.
     trials = {k: next(bounds.candidates(k, bounds.upper[k]), prefix(k)) for k in sizes}
     n_trial = values.extend(pool, trials.values())
     lower = {k: max(values.known[trials[k]][0], heights[k][0]) for k in sizes}
-    lists = {}
-    for k in sizes:
-        require(bounds.outside_bound(k) < lower[k]-WINDOW, f"outside comparison at {k}")
-        lists[k] = list(bounds.candidates(k, lower[k]-WINDOW))
+    lists, cut, gap = {}, {}, {}
+    start = FIRST
+    for stop, window, margin in RANGES:
+        for k in range(start, stop+1):
+            gap[k], cut[k] = margin, lower[k]-window
+            require(bounds.outside_bound(k) < cut[k], f"outside comparison at {k}")
+            lists[k] = list(bounds.candidates(k, cut[k]))
+        start = stop+1
+    require(list(lists) == list(sizes), "all counts compared")
     n_more = values.extend(pool, (s for row in lists.values() for s in row))
     print("tree comparisons", n_trial, n_more, sum(map(len, lists.values())),
           max(map(len, lists.values())), flush=True)
@@ -192,15 +221,18 @@ def check_even(trees, heights, pool):
     initial = list(map(Fraction, initial))
     require(set(initial[:FIRST-1]) == set(values.fractions[:FIRST-1]),
             "starting winner matches the previous certificate")
+    require(all(sorted_halves(initial[:k]) for k in range(FIRST)), "earlier reflections")
     changes, margins = [], []
     report = ["cap\tg_lower\tg_upper\tother_upper\tdeleted\tinserted"]
     for k in sizes:
         ranked = sorted(((values.known[s], s) for s in lists[k]), reverse=True)
         (low, high), winner = ranked[0]
         require(low >= lower[k], "cutoff witnessed")
-        other = max([lower[k]-WINDOW] + [u for (_, u), _ in ranked[1:]])
-        require(low > other+GAP, f"unique winner at {k} splits")
+        other = max([cut[k]] + [u for (_, u), _ in ranked[1:]])
+        require(low > other+gap[k], f"unique winner at {k} splits")
         cap = 2*(k+1)
+        require(sorted_halves(values.fractions[j] for j in bits(winner)),
+                f"left-to-right inclusion at cap {cap}")
         if cap <= 164:
             expected = (initial[:k] if cap < 164 else
                         initial[:79]+[Fraction(5, 13), Fraction(5, 14)])
@@ -213,18 +245,20 @@ def check_even(trees, heights, pool):
                       f"{values.labels(old & ~winner)}\t{values.labels(winner & ~old)}")
         old = winner
 
-    # Identify the closest pair over all the new levels.
-    margin, cap = min(margins)
-    k = cap//2-1
-    pairs = sorted(((values.known[s], s) for s in lists[k]), reverse=True)
-    (first, winner), (second, runner) = pairs[:2]
-    require(second[0] > max([lower[k]-WINDOW] + [u for (_, u), _ in pairs[2:]]),
-            "unique second place")
-    upper_gap = first[1]-second[0]
-    require(upper_gap < min(m for m, n in margins if n != cap), "closest level")
-    require(upper_gap < WINDOW, "second place in the comparison")
-    print("closest gap", cap, margin, upper_gap, values.labels(winner & ~runner),
-          values.labels(runner & ~winner), flush=True)
+    # Identify the closest pair through each of the stated endpoints.
+    for stop, window, _ in RANGES:
+        block = margins[:stop-FIRST+1]
+        margin, cap = min(block)
+        k = cap//2-1
+        pairs = sorted(((values.known[s], s) for s in lists[k]), reverse=True)
+        (first, winner), (second, runner) = pairs[:2]
+        require(second[0] > max([cut[k]] + [u for (_, u), _ in pairs[2:]]),
+                "unique second place")
+        upper_gap = first[1]-second[0]
+        require(upper_gap < min(m for m, n in block if n != cap), "closest level")
+        require(upper_gap < window, "second place in the comparison")
+        print("closest gap", cap, margin, upper_gap, values.labels(winner & ~runner),
+              values.labels(runner & ~winner), first, second, flush=True)
     print("nonnested steps", len(changes), changes[0], max(changes, key=lambda z: z[1]),
           flush=True)
     (BUILD / "even-winners.tsv").write_text("\n".join(report)+"\n", encoding="utf-8")
@@ -232,21 +266,12 @@ def check_even(trees, heights, pool):
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--with-uniform", action="store_true",
-                        help="reuse the chain to check the high odd orders as well")
-    args = parser.parse_args()
     ctx.prec = 128
-    trees = Trees(read_sequence(), compile_solver())
-    require(set(trees.values[1:-1]) == count_tail(), "complete charge list")
+    trees = Trees(sequence(), compile_solver())
     with ThreadPoolExecutor(max_workers=WORKERS) as pool:
         heights = trees.chain(pool, lambda k, _: print("chain", k, flush=True))
         global_bounds(trees, heights)
         check_even(trees, heights, pool)
-        if args.with_uniform:
-            print("Running uniform", flush=True)
-            check_angles(trees, heights, pool)
-            print("PASS all odd caps from 87", flush=True)
 
 
 if __name__ == "__main__":

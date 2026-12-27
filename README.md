@@ -86,7 +86,7 @@ is $2^{O(n)}$ bit operations in polynomial space.
   the problem to [a finite set of splits](research/thm-split-universe.md).
   [Joint bounds on the angles](research/lem-angle-envelopes.md)
   exclude all surviving families.
-* At [every even order through 2048](research/thm-even-range.md)
+* At [every even order through 4096](research/thm-even-range.md)
   the relaxed maximizer is unique up to scaling and reversal.
   At [many larger even orders](research/thm-periodic-orders.md) one can
   print the unique winning tree in polynomial bit time, including
@@ -146,11 +146,11 @@ A [chain comparison](research/thm-chain-ties.md) gives the unique
 winning tree at every even order through 86. For example,
 $0.985787153982702759<\delta_{86}^*<0.985787153982702760$.
 [Conditional split charges](research/lem-conditional-charges.md)
-extend the [comparison through 2048](research/thm-even-range.md).
+extend the [comparison through 4096](research/thm-even-range.md).
 The first failure of [greedy refinement](research/fail-greedy.md)
 is at cap 164. The optimum deletes $13/15$ and inserts $5/13,5/14$
 in the winner at 162. At the upper end of the comparison,
-$0.987170198636787<\delta_{2048}^*<0.987170198636788$.
+$0.987203150061484<\delta_{4096}^*<0.987203150061485$.
 
 The [running guide](docs/RUNNING.md) describes the lightweight
 checks below and the dependencies for `python run.py all`, which

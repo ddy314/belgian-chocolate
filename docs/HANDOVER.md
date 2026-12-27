@@ -167,11 +167,14 @@ give this pairwise bound.
 ## Open question · Uniqueness at a prescribed even cap
 
 The [consecutive certificates](../research/thm-even-range.md)
-now reach 2048. The next even cap is 2050. To extend this check
+now reach 4096. The next even cap is 4098. To extend this check
 use the [conditional charges](../research/lem-conditional-charges.md)
 and recheck the upper bound for every split outside the list.
-The closest comparison in the range from 88 to 2048 exchanges
-$4/35$ and $19/35$ at 1224.
+The closest comparison in the range from 88 to 4096 exchanges
+$15/56$ and $76/87$ at 3152.
+At every cap $2m\ge4096$ keep the
+[compulsory prefix](../research/lem-forced-prefix.md) of 1860 splits.
+It applies even at sizes skipped by pricing.
 
 For large $m$ consider two trees with $G\ge G_m-m^{-3}$.
 [Incident order](../research/thm-incident-order.md) rules out

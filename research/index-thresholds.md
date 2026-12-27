@@ -82,11 +82,11 @@ $$
 \qquad 0.985787153982702759<\delta_{86}^*<0.985787153982702760.
 $$
 
-## Orders 88 through 2049
+## Orders 88 through 4097
 
 The [extended comparison](thm-even-range.md) gives the
 unique ordered tree for each even cap in this range.
-Use the [replay](../docs/RUNNING.md#even-winners-through-2048)
+Use the [replay](../docs/RUNNING.md#even-winners-through-4096)
 for the exact changes from the preceding tree. With
 $g=\log(\alpha/\sqrt3)$ the threshold is
 $(1+e^{-2g}/3)^{-1/2}$. Substitution of the outward bounds gives
@@ -97,10 +97,12 @@ $(1+e^{-2g}/3)^{-1/2}$. Substitution of the outward bounds gives
 | 164 | 0.986460088820319 | 0.986460088820321 |
 | 1224 | 0.987126717937265 | 0.987126717937266 |
 | 2048 | 0.987170198636787 | 0.987170198636788 |
+| 3152 | 0.987193225419002 | 0.987193225419003 |
+| 4096 | 0.987203150061484 | 0.987203150061485 |
 
 At 164 the [alternative to the greedy path](fail-greedy.md#witness-and-comparison)
 is the unique maximizer. Each intervening odd cap and cap
-2049 have the same threshold as the preceding even cap by
+4097 have the same threshold as the preceding even cap by
 [the high-order plateau](thm-high-ties.md).
 
 ## Arbitrary orders

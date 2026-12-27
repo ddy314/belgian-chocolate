@@ -99,23 +99,26 @@ independent of the sample. Set `CHOCOLATE_REFERENCE=1` for the
 `even` or `uniform` command to use binary128 refinement and
 direct Arb evaluation of all pairs instead.
 
-## Even winners through 2048
+## Even winners through 4096
 
 With the same compiler and packages run
 `.venv/bin/python run.py even` for the
-[comparison from 88 through 2048](../research/thm-even-range.md).
-This replays the fraction count, height ceiling and 2389 prefix
-certificates. The [program](../scripts/check_even.py) then bounds
+[comparison from 88 through 4096](../research/thm-even-range.md).
+This checks the [2600 initial splits](../scripts/even_chain.txt),
+recomputes the rest of the size-7000 list, bounds the height
+ceiling and certifies 4039 prefixes. The [program](../scripts/check_even.py) then bounds
 all competitors using [conditional charges](../research/lem-conditional-charges.md).
 Expect the following lines after the prefix checks.
 
 ~~~text
-conditional increments 116 155 273
-components 1002 65 10 outside charge 21597314054
-tree comparisons 440 143 1133 11
-closest gap 1224 468236 468806 19/35 4/35
-nonnested steps 44 (164, 1) (1138, 3)
-PASS unique even winners 88 2048 981
+forced prefix 1860 7220951907 7090360092 130591815
+conditional increments 275 394 705
+components 2341 158 10 outside charge 5750397268
+tree comparisons 650 402 2455 43
+closest gap 1224 468236 468806 19/35 4/35 (12706927640058266, 12706927640058551) (12706927639589745, 12706927639590030)
+closest gap 3152 7023 7594 76/87 15/56 (12733332575336871, 12733332575337157) (12733332575329563, 12733332575329848)
+nonnested steps 112 (164, 1) (1138, 3)
+PASS unique even winners 88 4096 2005
 ~~~
 
 The output `build/even-winners.tsv` gives the cap, lower and
@@ -125,8 +128,8 @@ relative to the previous winner. A dash denotes the empty set.
 All three height columns use $10^{-16}$ as the unit for
 $g=\log(\alpha/\sqrt3)$. Start with the first 42 entries of
 [the earlier list](../scripts/split_chain.txt) at cap 86.
-The `all` replay reuses the certified prefixes in memory for
-the high odd orders and the even comparison.
+The even and high odd comparisons each build and certify
+their own ordered list.
 
 Run **all** checks, including the independent 21/22 replay,
 from a clean checkout with the same dependencies by using
