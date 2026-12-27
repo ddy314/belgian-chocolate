@@ -50,6 +50,7 @@ of the results and the next checks.
   [periodic count](research/thm-periodic-orders.md),
   [incident splits](research/thm-incident-order.md),
   [reflection at every fork](research/thm-reflection-order.md),
+  [the limiting cost of an individual split](research/thm-split-threshold.md),
   [cyclic comparison](research/thm-prefix-return.md),
   [common roots](research/thm-cyclic-marks.md) and
   [crossings for ordered lists](research/thm-global-crossing.md).

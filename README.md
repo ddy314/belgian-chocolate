@@ -98,9 +98,13 @@ is $2^{O(n)}$ bit operations in polynomial space.
   in their multisets of distances from the midpoint.
   At all sufficiently large orders the
   [wider child at every fork](research/thm-reflection-order.md)
-  contains the reflected narrower child. Together with
-  [unique cyclic extrema](research/thm-prefix-return.md)
-  this restricts possible ties. Uniqueness at every even order is open.
+  contains the reflected narrower child. The
+  [three rules on split addresses](research/lem-turn-words.md)
+  express all these reflection comparisons. Possible ties must
+  have [unique cyclic extrema](research/thm-prefix-return.md),
+  and all their differences must lie in a shrinking relative
+  band around a [common split threshold](research/thm-split-threshold.md).
+  Uniqueness at every even order is open.
 
 ## Exact asymptotics
 

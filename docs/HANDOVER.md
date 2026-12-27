@@ -198,6 +198,16 @@ checks every reflection independently. The
 give both orientations of inclusion along each side.
 They still leave incomparable pairs of splits.
 
+For the scale of any such exchange see
+[the common split threshold](../research/thm-split-threshold.md).
+Two different positions or counts can be compared by
+[aligning their parent columns](../research/lem-aligned-rows.md).
+At a rational limiting ratio this gives the
+[switch of a periodic problem](../research/lem-periodic-splits.md).
+On either side of the relative boundary band the choice is
+forced even at a skipped count. Inside the band this comparison
+does not determine the sign of a height difference.
+
 Start with two distinct winners differing by one removed split
 and one added split at separate vertices. The
 [one-crossing theorem](../research/thm-one-crossing.md) and

@@ -33,6 +33,10 @@ Every size reached by a maximizing price for squared height
 has [a single winner with a gap](lem-price-gap.md). A
 [positive proportion](thm-skipped-orders.md) of sizes is
 missed by all such prices.
+At large sizes all possible disagreements lie on the same
+[limiting split boundary](thm-split-threshold.md). It depends
+on the ratio of the parent denominators as well as the location
+and size of the split. It leaves the choice at the boundary open.
 
 ## Proof Routes
 
@@ -174,6 +178,11 @@ For uniqueness beyond the table, there are four further routes.
   Its curvature controls [simultaneous transitions](lem-curved-clocks.md).
   The [paired rounding calculation](lem-paired-walls.md)
   also gives the [lower bound on skipped sizes](thm-skipped-orders.md).
+  A separate [comparison on a common local grid](lem-aligned-rows.md)
+  gives a [continuous threshold for individual splits](thm-split-threshold.md).
+  Its values at rational ratios are given by
+  [periodic switches](lem-periodic-splits.md), including
+  explicit formulas for the first two.
 - Within a single tree, [polarization](lem-fan-polarization.md)
   orders [successive side trees after reflection](thm-fan-order.md).
   For two trees use [translation](lem-fan-shift.md) for
@@ -243,6 +252,8 @@ particular [reported configuration](index-candidates.md).
 Beyond 4096, at a skipped size, can the single crossing for two ordered
 lists occur **at zero** for two winners? Even one exchange of
 splits incomparable by the reflection rules gives this question.
+At large sizes both splits must be in the same shrinking band
+of [normalized costs](thm-split-threshold.md).
 The cyclic criterion
 still permits even the two consecutive positive and two consecutive
 negative steps of $++--$. The [failure of greedy refinement](fail-greedy.md)
