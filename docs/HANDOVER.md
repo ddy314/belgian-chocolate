@@ -193,8 +193,10 @@ their total at every vertex. For the quantifiers, combine
 [small circles](../research/lem-small-circles.md) with the
 finitely many [fixed circles](../research/lem-fixed-circle.md)
 left over. The threshold is not explicit. The finite search
-checks every reflection independently. These comparisons
-still leave incomparable pairs of splits.
+checks every reflection independently. The
+[equivalent address rules](../research/lem-turn-words.md)
+give both orientations of inclusion along each side.
+They still leave incomparable pairs of splits.
 
 Start with two distinct winners differing by one removed split
 and one added split at separate vertices. The

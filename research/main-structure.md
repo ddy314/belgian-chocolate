@@ -196,6 +196,9 @@ For uniqueness beyond the table, there are four further routes.
   The argument uses [integral circle reflections](lem-farey-reflection.md),
   [small circles](lem-small-circles.md) and the
   [comparison at a fixed circle](lem-fixed-circle.md).
+  Equivalently the [turn words](lem-turn-words.md) are closed
+  under replacing $1$ by $0$, deleting $0$ and replacing
+  $010$ by $11$. The side trees are nested in both orientations.
 - [Move the center](lem-tree-germs.md). A permutation
   argument and [separation of jets](lem-jet-separation.md)
   control the [exceptional set](thm-center-exceptions.md).

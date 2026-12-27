@@ -162,6 +162,12 @@ required exterior split. For each pair check inclusion of
 the sets of sizes at which the two splits occur, preserving
 all separate runs if a split is deleted and later restored.
 
+The same program reads the [turn words](lem-turn-words.md)
+by subtraction on the numerator and its complement in
+the denominator. It verifies closure under all three rules
+directly, with 9102 distinct pairs of addresses to check.
+The longest selected word has length 242.
+
 ## When the best single refinement first fails
 
 There are 112 steps at which the new optimum omits a split in

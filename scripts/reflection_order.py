@@ -6,6 +6,44 @@ from fractions import Fraction
 from height_boxes import bits, require
 
 
+def turn_word(v):
+    """Read the turns by subtracting in the ordinary Stern–Brocot tree."""
+    a, b = v.numerator, v.denominator-v.numerator
+    word = []
+    right = True
+    while a != b:
+        step = a > b
+        word.append("0" if step == right else "1")
+        right = step
+        if step:
+            a -= b
+        else:
+            b -= a
+    require(a == 1, "primitive path")
+    return "".join(word)
+
+
+def consequences(word):
+    for i, bit in enumerate(word):
+        if bit == "0":
+            yield word[:i]+word[i+1:]
+        else:
+            yield word[:i]+"0"+word[i+1:]
+        if word.startswith("010", i):
+            yield word[:i]+"11"+word[i+3:]
+
+
+def check_words(seen):
+    table = {turn_word(v): sizes for v, sizes in seen.items()}
+    require(len(table) == len(seen), "unique addresses")
+    count = 0
+    for word, sizes in table.items():
+        for other in set(consequences(word)):
+            require(sizes & ~table.get(other, 0) == 0, f"address {word} to {other}")
+            count += 1
+    print("turn words", len(table), max(map(len, table), default=0), count, flush=True)
+
+
 def exterior_splits(v):
     """Partners of a split v on the inside of an integral circle."""
     p, d = v.numerator, v.denominator
@@ -47,3 +85,4 @@ def check_order(fractions, winners):
             require(sizes & ~seen.get(other, 0) == 0, f"circle comparison {v} to {other}")
             count += 1
     print("integral reflections", len(winners), len(seen), count, flush=True)
+    check_words(seen)

@@ -92,6 +92,9 @@ of either of its endpoints by $h-b$, so pairs it
 with the later cell, reversing orientation. Thus
 $T_r\supseteq T_{r'}^*$ whenever both cells occur.
 The left side follows by coordinate reversal as above.
+Combining this with the ordering inside each cell gives
+inclusion also **without** reflection. See the
+[equivalent rules on words](lem-turn-words.md).
 
 ## Consequences for possible ties
 
