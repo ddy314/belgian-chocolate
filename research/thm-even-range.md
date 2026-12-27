@@ -1,8 +1,8 @@
 ---
 id: T-EVEN-RANGE
 status: computer-assisted
-statement: "At every positive even cap through 4096 there is one maximizing ordered tree. At caps 88 through 4096 all log-height gaps from the winner exceed 7 times 10⁻¹³, with first and second places closest at cap 3152. In every winning tree in this range all left splits are present in reflection on the right."
-requires: [T-TREE, T-TREE-FACTORS, T-LIFT-EQUALITY, T-EVEN-TWENTY, T-CHAIN-TIES, L-CONDITIONAL-CHARGES, T-SPLIT-INTERACTION, L-SPLIT-PRICE, L-HIGH-SPLIT, T-SPLIT-UNIVERSE, L-STRUCTURED-BOX, L-INTEGER-BOX]
+statement: "At every positive even cap through 4096 there is one maximizing ordered tree. At caps 88 through 4096 all log-height gaps from the winner exceed 7 times 10⁻¹³, with first and second places closest at cap 3152. Every winner in this range is sorted about the middle line and for all circles of L-FAREY-REFLECTION."
+requires: [T-TREE, T-TREE-FACTORS, T-LIFT-EQUALITY, T-EVEN-TWENTY, T-CHAIN-TIES, L-CONDITIONAL-CHARGES, T-SPLIT-INTERACTION, L-SPLIT-PRICE, L-HIGH-SPLIT, T-SPLIT-UNIVERSE, L-STRUCTURED-BOX, L-INTEGER-BOX, L-FAREY-REFLECTION]
 ---
 
 # A comparison at every even order through 4096
@@ -141,6 +141,26 @@ mediants with zero and one and use the
 [ordered system](thm-tree-factors.md#the-rule) with its unique
 solution above the cutoff. The two endpoints for $g$ in the
 file enclose the height of this algebraic selector.
+
+## Checking all integral reflections
+
+[The reflection test](../scripts/reflection_order.py) checks
+(1) of [the simultaneous comparison](thm-reflection-order.md)
+directly on the winners. It uses no asymptotic cutoff and
+does not discard any competitors.
+
+For a selected split recover the Farey parents $l/q,h/r$
+by modular inversion. If this is the inner interval of a pair
+in [L-FAREY-REFLECTION](lem-farey-reflection.md), both parents
+are on the same side of $a/c$, strictly away from that center
+and at distance at most $1/c$. Thus $1/(qr)<1/c$. For each
+$3\le c<qr$ the only possibilities for $a$ are
+$\lfloor cl/q\rfloor$ and $\lceil ch/r\rceil$. Test the
+divisibility, both endpoint positions and the condition that
+the image lies in $[0,1]$. The reflected mediant is then the
+required exterior split. For each pair check inclusion of
+the sets of sizes at which the two splits occur, preserving
+all separate runs if a split is deleted and later restored.
 
 ## When the best single refinement first fails
 

@@ -190,6 +190,12 @@ For uniqueness beyond the table, there are four further routes.
   Comparing the [fields at reflected points](lem-mirror-fields.md)
   gives [inclusion of the reflected left half in the right](thm-mirror-order.md)
   with a surplus of $\Omega(m)$ right splits for large $m$.
+  For exact winners at all sufficiently large sizes the
+  [same ordering at every fork](thm-reflection-order.md)
+  gives the allocation of incident splits at **all** denominators.
+  The argument uses [integral circle reflections](lem-farey-reflection.md),
+  [small circles](lem-small-circles.md) and the
+  [comparison at a fixed circle](lem-fixed-circle.md).
 - [Move the center](lem-tree-germs.md). A permutation
   argument and [separation of jets](lem-jet-separation.md)
   control the [exceptional set](thm-center-exceptions.md).
@@ -232,8 +238,9 @@ particular [reported configuration](index-candidates.md).
 ## Next Steps
 
 Beyond 4096, at a skipped size, can the single crossing for two ordered
-lists occur **at zero** for two winners? Even one
-removed and one added split gives this question. The cyclic criterion
+lists occur **at zero** for two winners? Even one exchange of
+splits incomparable by the reflection rules gives this question.
+The cyclic criterion
 still permits even the two consecutive positive and two consecutive
 negative steps of $++--$. The [failure of greedy refinement](fail-greedy.md)
 precludes assuming a nested sequence of winners.

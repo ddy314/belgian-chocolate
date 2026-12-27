@@ -9,6 +9,7 @@ from flint import ctx
 from check_uniform import WORKERS, global_bounds
 from height_boxes import BUILD, HEIGHT, Trees, bits, compile_solver, require
 import numpy as np
+from reflection_order import check_order
 from split_prices import allowed_sizes, comparison
 
 # Counts here are numbers of splits. Cap 2m has m - 1 splits.
@@ -222,11 +223,14 @@ def check_even(trees, heights, pool):
     require(set(initial[:FIRST-1]) == set(values.fractions[:FIRST-1]),
             "starting winner matches the previous certificate")
     require(all(sorted_halves(initial[:k]) for k in range(FIRST)), "earlier reflections")
+    rank = {v: j for j, v in enumerate(values.fractions)}
+    winners = [sum(1 << rank[v] for v in initial[:k]) for k in range(FIRST)]
     changes, margins = [], []
     report = ["cap\tg_lower\tg_upper\tother_upper\tdeleted\tinserted"]
     for k in sizes:
         ranked = sorted(((values.known[s], s) for s in lists[k]), reverse=True)
         (low, high), winner = ranked[0]
+        winners.append(winner)
         require(low >= lower[k], "cutoff witnessed")
         other = max([cut[k]] + [u for (_, u), _ in ranked[1:]])
         require(low > other+gap[k], f"unique winner at {k} splits")
@@ -261,6 +265,7 @@ def check_even(trees, heights, pool):
               values.labels(runner & ~winner), first, second, flush=True)
     print("nonnested steps", len(changes), changes[0], max(changes, key=lambda z: z[1]),
           flush=True)
+    check_order(values.fractions, winners)
     (BUILD / "even-winners.tsv").write_text("\n".join(report)+"\n", encoding="utf-8")
     print("PASS unique even winners", 2*(FIRST+1), 2*(LAST+1), len(report)-1, flush=True)
 

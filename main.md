@@ -49,7 +49,7 @@ of the results and the next checks.
   [price gap](research/lem-price-gap.md),
   [periodic count](research/thm-periodic-orders.md),
   [incident splits](research/thm-incident-order.md),
-  [reflection](research/thm-mirror-order.md),
+  [reflection at every fork](research/thm-reflection-order.md),
   [cyclic comparison](research/thm-prefix-return.md),
   [common roots](research/thm-cyclic-marks.md) and
   [crossings for ordered lists](research/thm-global-crossing.md).

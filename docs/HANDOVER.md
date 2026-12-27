@@ -186,7 +186,15 @@ opposite changes with a shared endpoint of the parent intervals.
 [Mirror order](../research/thm-mirror-order.md) forces each reflected
 left split into the right half of the same tree. Between two trees
 the reflection conclusion applies outside the stated central interval.
-Neither inclusion orders the two whole trees.
+For exact winners at sufficiently large sizes,
+[integral reflections](../research/thm-reflection-order.md)
+also determine the allocation of the incident splits from
+their total at every vertex. For the quantifiers, combine
+[small circles](../research/lem-small-circles.md) with the
+finitely many [fixed circles](../research/lem-fixed-circle.md)
+left over. The threshold is not explicit. The finite search
+checks every reflection independently. These comparisons
+still leave incomparable pairs of splits.
 
 Start with two distinct winners differing by one removed split
 and one added split at separate vertices. The

@@ -96,9 +96,11 @@ is $2^{O(n)}$ bit operations in polynomial space.
   each split to the left of the midpoint is also present in
   reflection on the right. Two winners would have to differ
   in their multisets of distances from the midpoint.
-  The [order at each vertex](research/thm-incident-order.md) and
-  [unique cyclic extrema](research/thm-prefix-return.md) constrain
-  ties. Uniqueness at every even order is open.
+  At all sufficiently large orders the
+  [wider child at every fork](research/thm-reflection-order.md)
+  contains the reflected narrower child. Together with
+  [unique cyclic extrema](research/thm-prefix-return.md)
+  this restricts possible ties. Uniqueness at every even order is open.
 
 ## Exact asymptotics
 

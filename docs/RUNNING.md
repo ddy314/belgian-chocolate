@@ -118,9 +118,13 @@ tree comparisons 650 402 2455 43
 closest gap 1224 468236 468806 19/35 4/35 (12706927640058266, 12706927640058551) (12706927639589745, 12706927639590030)
 closest gap 3152 7023 7594 76/87 15/56 (12733332575336871, 12733332575337157) (12733332575329563, 12733332575329848)
 nonnested steps 112 (164, 1) (1138, 3)
+integral reflections 2048 2047 27933
 PASS unique even winners 88 4096 2005
 ~~~
 
+[The circle test](../scripts/reflection_order.py) covers the
+2048 winning sets, 2047 distinct selected splits and 27933
+implications between paired splits.
 The output `build/even-winners.tsv` gives the cap, lower and
 upper endpoints of the winning log height, the upper bound on
 all other log heights, and the deleted and inserted mediants
