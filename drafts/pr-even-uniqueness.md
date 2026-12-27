@@ -81,3 +81,34 @@ by the invertible Jacobian of an individual tree. Even with a
 simple transverse zero, the exceptional set for the moving
 center may contain zero. A general argument is still needed at
 fixed center. The finite proof uses no separation conjecture.
+
+## The gap containing an extremal cyclic cut
+
+Write a plus for a split only in $Q$ and a minus for one only in
+$P$. At a minimum rotate to nonnegative prefixes. Follow a level
+from $Q$ to $P$ in this order, closing plus steps and opening minus
+steps. In the physical coordinate the opening turn $k$ need not
+be smaller than the closing turn $l$. For an original interior
+mark $t_v$ in the cut gap, the inverse velocity (2) in T-ONE-CROSSING
+gives a change in $\operatorname{arctanh} t_v$ with sign
+$$
+                 \operatorname{sign}
+                 \frac{l-k}{(t_v-k)(t_v-l)}=+1 .
+$$
+Both numerator and denominator change sign precisely when the pair
+wraps. At the maximum reverse the two trees. At the exterior gap
+use $\log p$, with $f(t)\sim p/t$, in place of the mark.
+
+For quantitative stability, spend the entire level discrepancy
+only on the opening steps whose midpoints are at least $m^b$ in
+scaled distance from every closing step. For $0<b<59/255$ these
+include all but $o(h)$ of the $h$ opening steps by T-LOCAL-ORDER.
+At any such pair the separation in $t$ is at least a constant times
+$m^{-3/2+b}$. The tilt of the path is controlled by using just
+the increments on these steps with the closing group absent.
+This avoids any assertion about a uniform upper bound for one
+mark velocity when an adjacent cut is nearly closed.
+
+The comparison has value even at a transverse tie. It distinguishes
+the positive parameters and orders them at certain common vertices.
+It does not by itself contradict coincidence of the heights.
