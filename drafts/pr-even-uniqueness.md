@@ -197,3 +197,45 @@ trial, the best upper bounds there use splits at indices over
 2389 with many earlier omissions. Move these few splits
 forward and recompute the affected bounds. Reordering is
 permitted as long as all ancestors are still earlier.
+
+## A longer comparison and a uniform prefix
+
+Reorder the first 2600 entries of a list extending to $U_{7000}$
+by frequency among the best legal upper-bound trees in the
+range 1024 through 2047. Ties use the old order, so this
+preserves the parent condition. The 4039 prefix tests and
+1757 further enclosures then leave one winner from 88 through
+4096. The earlier rows agree exactly with the smaller comparison.
+An independent count, sorting the 2183 isolated vertices together
+and reconstructing ancestors by modular inversion, keeps 2252
+trees with cutoffs below the eventual winners, at most nine per
+level. The closest comparison, at 3152, exchanges $76/87$ and
+$15/56$ with log gap in $[7023,7594]$ times $10^{-16}$.
+
+For any count of at least 2047 splits a tree missing an entry of
+the first 1860 can be improved at that count. Delete the last
+selected split, ordering the unlisted splits after all others,
+and insert the first missing one. Both estimates follow from
+supermodularity, with opposite directions. The lower bound on
+the improvement is $130591815$ units, independent of the count.
+
+## Reflecting a whole half for every count
+
+The compulsory prefix includes a smaller tree suitable for
+an explicit harmonic comparison. On a domain at tip $h$ use the
+payoff $A+qB$ from the upper arc and the two slit banks.
+At a tip between the old and new balancing tips the secant
+coefficient $q$ can be bounded above using the compulsory
+tree, the angular velocity of the radial turn and a tail
+estimate summed from the end of the list. To compare the
+payoffs by reflection, the new right-hand payoff must be at
+least $q$ on the reflection of the slit in the imaginary axis.
+For a small fixed reference tree this last test is a comparison
+along a single seam in the rational map. Use a finite part
+in the logarithm of the value followed by a strip at the pole.
+
+The two-leaf tree at its own tip weights has equality along
+this seam. In a check on a symmetric four-leaf tree the margin
+is positive. The underlying conditional harmonic ratio can
+be nonmonotone on the old lower semicircle, so pointwise
+ordering of the data on that entire arc is not assumed.
