@@ -13,4 +13,4 @@ This is an external theorem from the cited preprint. Its definition of the balan
 
 [Liu](../docs/REFERENCES.md#liu) reports $\delta^*\approx0.987237027$. The decimal is a numerical evaluation. For arguments requiring exact comparisons, use the harmonic-measure formula with a certified enclosure.
 
-At the critical disk parameter the normalized holomorphic interpolant is unique by Theorem 2.1 of Ji, Wang and Yu. The finite-controller endpoint is excluded. A fixed-order upper bound requires a further argument controlling the rational degree.
+At the critical disk parameter the normalized holomorphic interpolant is unique by Theorem 2.1 of Ji, Wang and Yu. The finite-controller endpoint is excluded. The [finite-cover argument](goal-rate.md) recovers the value of the supremum and gives two-sided bounds on the gap at each degree.

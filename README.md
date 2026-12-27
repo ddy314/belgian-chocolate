@@ -1,29 +1,134 @@
-# The Belgian chocolate problem
+# The Belgian chocolate problem at fixed order
 
-How much instability can a stable, minimum-phase controller handle when its order is capped at $n$? For the plant
+For the plant
 
 $$
 P_\delta(s)=\frac{s^2-1}{s^2-2\delta s+1},\qquad 0<\delta<1,
 $$
 
-we study the supremum $\delta_n^*$ of feasible parameters over proper real rational controllers of order at most $n$.
+how large can $\delta$ be for a stable minimum-phase controller
+of order at most $n$? The numerator is arbitrary subject to
+properness. Write $\delta_n^*$ for the supremum and $\delta^*$
+for its limit.
 
-**[Research map](main.md)** · [Problem and conventions](research/def-stabilization.md) · [Annotated bibliography](docs/REFERENCES.md)
+**[Fixed-order guide](research/main-fixed-order.md)** · [Research map](main.md) · [Conventions](research/def-stabilization.md) · [Threshold table](research/index-thresholds.md) · [Bibliography](docs/REFERENCES.md)
 
-## First question
+## The last improving odd order is seven
 
-Is $\delta_6^*$ the largest real root $d\approx0.962973955961027$ of $16d^6-16d^4+1=0$?
+For the full proper controller class, the [parity theorem](research/thm-parity.md)
+gives
 
-The [published construction](research/con-order-six.md) gives $\delta_6^*\ge d$. The [matching upper bound](research/main-six.md) must cover every allowed numerator and denominator. The [unrestricted threshold](research/main-asymptotic.md) is about $0.987237027$ and answers a different question.
+$$
+\delta_1^*<\delta_2^*<\cdots<\delta_8^*,\qquad
+\delta_{2m-1}^*<\delta_{2m}^*=\delta_{2m+1}^*\quad(m\ge4).
+$$
 
-## Research directions
+Thus 8 and 9 have the same threshold, as do 10 and 11 and
+every subsequent even–odd pair. From cap nine, every relaxed
+odd maximum comes from a preceding even maximum by allowing
+a common quasi-stable factor of degree at most one.
+The proof combines analytic estimates with [certified finite
+comparisons](docs/RUNNING.md). The [handover](docs/HANDOVER.md)
+gives a review route.
 
-- [Algebraic configurations](research/main-structure.md) · Which root patterns can realize a fixed-order supremum in the closure?
-- [Order six](research/main-six.md) · Can a different root pattern improve on the known construction?
-- [Order versus accuracy](research/main-asymptotic.md) · How fast does $\delta_n^*$ approach the unrestricted threshold?
+## Determining the answer at a given order
 
-See [AGENTS.md](AGENTS.md) for the research workflow and [the running guide](docs/RUNNING.md) for reproducible checks.
+Strict feasibility holds precisely on
+[$(0,\delta_n^*)$](research/lem-closure.md). For every $n\ge8$
+put $m=\lfloor n/2\rfloor$. Take the maximum over
+[ordered trees with $m$ leaves](research/thm-tree.md).
+Each has a [unique ordered algebraic solution](research/thm-tree-factors.md)
+above the cutoff. The [small-order table](research/index-thresholds.md)
+specifies the earlier answers. The independent
+[common selector](research/thm-common-selector.md) uses three
+real root lists and a linear test at every cap.
+The strict perturbation gives a controller for every smaller
+positive parameter.
 
-```sh
+The [fixed-order procedure](research/thm-fixed-order.md)
+uses [subexponential candidate generation](research/thm-tree-search.md)
+and a polynomial-time enclosure in the order. For a prescribed
+width $2^{-p}$ there is a separate [dynamic program](research/thm-profile-search.md)
+using $\operatorname{poly}(\log(n+1))\exp(O(p^4))$ bit operations.
+At high precision [each tree](research/thm-tree-bits.md) takes
+polynomial bit time in $n,p$. There are at most
+$\exp(O(n^{767/768}\log n))$ candidates to compare.
+[Exact comparisons](research/thm-tree-circuits.md) reduce to
+signs of short integer circuits. The [full search](research/thm-circuit-search.md)
+uses subexponentially many integer operations and signs.
+A separate implementation uses polynomial space and $2^{O(n)}$
+bit operations. Whether the total bit cost can be made
+subexponential remains open.
+
+## Structure and parity
+
+* At every even cap the [Charles–Boston factor family](research/conj-configuration.md)
+  attains the endpoint in the quasi-stable class.
+  [All relaxed maxima](research/thm-lift-equality.md) have that
+  form up to scaling and reversal. A [colored polygon](research/thm-tree-factors.md)
+  gives one ordered algebraic system per tree. Every tree gives
+  a [strict local maximum](research/thm-linear-stability.md).
+* The [four exceptional odd caps](research/thm-exceptional-odd.md)
+  each have a unique relaxed maximizer up to scaling and reversal.
+  They are precisely the orders where the
+  [displayed factor family fails](research/fail-odd-display.md).
+* To prove the ties one must also rule out primitive maximizers
+  **at equality**. The [first six ties](research/thm-odd-nineteen.md)
+  follow by bounding the [motion of the roots](research/lem-odd-displacement.md).
+  For [21 to 85](research/thm-chain-ties.md) split charges and
+  [pruning a triangle](research/thm-pruned-angles.md) control
+  the denominator angles. For [all higher odd caps](research/thm-high-ties.md)
+  a [necessary height gap](research/thm-height-gap.md) reduces
+  the problem to [a finite set of splits](research/thm-split-universe.md).
+  [Joint bounds on the angles](research/lem-angle-envelopes.md)
+  exclude all surviving families.
+
+## Exact asymptotics
+
+With $N(\varepsilon)$ the least sufficient order for a strict
+parameter above $\delta^*-\varepsilon$, the
+[leading constant](research/thm-leading-constant.md) and the
+[marginal law](research/thm-increment-limit.md) give
+
+$$
+\lim_{n\to\infty} n(\delta^*-\delta_n^*)
+=\lim_{\varepsilon\downarrow0}\varepsilon N(\varepsilon)
+=\lim_{m\to\infty}2m^2(\delta_{2m+2}^*-\delta_{2m}^*)
+=\mathcal C.
+$$
+
+The [formula for $\mathcal C$](research/main-asymptotic.md)
+combines a universal half-plane capacity integral with the geometry
+of the [unrestricted domain](research/thm-global.md). It admits
+[certified evaluation](research/lem-constant-evaluation.md) independently
+of the finite thresholds. The [geometric factor](research/thm-circular-bits.md)
+takes polynomial bit time in the requested number of bits.
+There is a [power remainder](research/thm-power-saving.md)
+in the first two limits and a [sharp local length law](research/thm-rational-law.md)
+at rational vertices of optimal trees.
+
+## Finite results and checks
+
+[Order six](research/conj-six.md) has threshold the largest real
+root of $16d^6-16d^4+1=0$, about $0.962973955961027$.
+The [comparison through order twenty](research/thm-even-twenty.md)
+gives a unique winning tree at each even order in that range,
+with [improvements at twelve and twenty](research/con-improvements.md).
+In particular $0.9808727246213234<\delta_{20}^*<0.9808727246213235$.
+[At order 22](research/thm-twenty-one.md) the winning tree is again
+unique, with $0.98148774141431063097<\delta_{22}^*<0.98148774141431063098$.
+A [chain comparison](research/thm-chain-ties.md) gives the unique
+winning tree at every even order through 86. For example,
+$0.985787153982702759<\delta_{86}^*<0.985787153982702760$.
+An [integer certificate](research/fail-greedy.md) shows that
+best single refinements fail by 82 leaves and gives strict
+witnesses at caps 72 and 164.
+
+The [running guide](docs/RUNNING.md) describes the lightweight
+checks below and the dependencies for `python run.py all`, which
+also replays the computer-assisted parity comparisons.
+See [AGENTS.md](AGENTS.md) for the research workflow.
+
+~~~sh
 python3 run.py check
-```
+~~~

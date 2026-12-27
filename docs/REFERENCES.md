@@ -29,8 +29,9 @@ W. Bergweiler and A. Eremenko (2013). [Gol'dberg's constants](https://doi.org/10
 Z. Charles and N. Boston (2018). [Exploiting algebraic structure in global optimization and the Belgian chocolate problem](https://doi.org/10.1007/s10898-018-0659-5). Journal of Global Optimization 72, 241–254. [Preprint](https://arxiv.org/abs/1708.08114).
 
 - Theorem 3.5 and §6 explain how to move from a quasi-stable witness to strict feasibility at smaller parameters under a degree cap.
-- Equations (5.2)–(5.4) and Figure 1 define and tabulate [root multiplicity patterns](../research/index-candidates.md).
-- Conjecture 7.1 motivates [the structural question](../research/conj-configuration.md). Check the quantifier against the even-degree form displayed in §5.
+- We use [arXiv v1](https://arxiv.org/pdf/1708.08114v1) for the equation numbers and lists. Equations (5.2)–(5.4) and Figure 1 define and tabulate [root multiplicity patterns](../research/index-candidates.md). At degree twenty the worked polynomials on p. 8 and Figure 1 on p. 10 differ in the factors of the output. See the [comparison](../research/fail-twenty-row.md) and the [enclosure for Theorem 5.1](../research/con-twenty.md).
+- The [improved witnesses](../research/con-improvements.md) and [finite comparison](../research/thm-even-twenty.md) are local results. The reported patterns are optimal at the listed even caps except twelve and twenty. The paper presents search results, without claiming global optimality of the individual entries.
+- Conjecture 7.1 on p. 14 motivates [the even-cap theorem](../research/conj-configuration.md). The paragraph following (5.4) on p. 9 gives a root restriction with two exceptions. The cubic of §4 uses a broader specification. The [odd-cap obstruction](../research/fail-odd-display.md) addresses the §5 restriction, and the [sharp odd count](../research/thm-odd-structure.md) motivates a replacement.
 
 ## Cheng
 
@@ -45,5 +46,19 @@ M. Liu (2026). [An Analytical Solution to the Generalized Belgian Chocolate Prob
 X. Ji, L. Wang and W. Yu (2026). [The Exact Stabilizability Threshold for the Belgian Chocolate Problem](https://arxiv.org/abs/2611.38786v1). Preprint, arXiv:2611.38786v1.
 
 - Theorems 1.1 and 2.1 establish the unrestricted endpoint and the critical disk interpolants.
+- Section 3 describes the balanced slit and the exponential cusp coordinate. The [finite lower arcs](../research/def-balance.md) retain the upper arc and replace the lower semicircle with a boundary determined by the degree.
+- Proposition 4.2 uses two annuli to mark a lift for disk parameters at most $1/10$. The [one-annulus calculation](../research/lem-cusp.md) keeps the general cusp column in the outer trace and proves the version needed here through $\sqrt{17}-4$. An additional two-cusp estimate through $\sqrt{10}-3$ suffices for comparing ordered trees. The subsequent [face argument](../research/lem-face.md) uses rationality and the bound on critical points.
 - Example 6.1 separates constant and variable numerators at order six. It also gives the exact [order-six construction](../research/con-order-six.md).
 - Theorem 6.2 classifies sharpness of the continued-fraction bound for **constant** numerators. In this repository $\delta_n^*$ covers all proper numerators. Check the scope whenever reading the same symbol in §6.
+
+## Half-plane capacity
+
+S. P. Lalley, G. F. Lawler and H. Narayanan (2009). [A Geometric Interpretation of Half-Plane Capacity](https://arxiv.org/abs/0909.0488). See [the opening definition](https://www.math.uchicago.edu/~lawler/LLN.pdf) for the Brownian normalization in the upper half-plane. [D-FLAT](../research/def-flat-capacity.md) gives the proofs needed here for semicircular obstacles.
+
+## Integer circuits
+
+E. Allender, P. Bürgisser, J. Kjeldgaard-Pedersen and P. Bro Miltersen (2009). [On the Complexity of Numerical Analysis](https://doi.org/10.1137/070697926), SIAM Journal on Computing. See [the author version](https://www.cs.rutgers.edu/~allender/papers/slp.pdf), §2 and Theorem 1.4, for division-free straight-line programs and the counting hierarchy bound on their positivity problem. The [tree comparison circuits](../research/thm-tree-circuits.md) and [space bound](../research/thm-circuit-search.md) have direct proofs here. Only the counting hierarchy corollary uses the external upper bound.
+
+## Submodular minimization
+
+A. Schrijver (2000). [A Combinatorial Algorithm Minimizing Submodular Functions in Strongly Polynomial Time](https://doi.org/10.1006/jctb.2000.1989). Journal of Combinatorial Theory, Series B 80, 346–355. [Author archive](https://ir.cwi.nl/pub/2108/2108D.pdf). We use the minimization theorem for a real-valued submodular function on a finite power set with a value oracle. It bounds the number of oracle calls and arithmetic operations. Costs of providing the values and performing exact real comparisons require separate analysis.
