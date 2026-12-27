@@ -306,3 +306,47 @@ order than the distance to that vertex. Linearize the reflection
 in a real fractional linear chart and compare the two fans at the
 same vertex. Their alignment differs by a constant translation
 in inverted coordinates.
+
+## An address for a split
+
+Encode the choice of the smaller retained denominator as zero
+and of the larger as one, with zero for the right child at the
+root. From the second letter on, the bit says whether the
+direction changes. On a side where the other denominator grows
+by one unit of the retained denominator, reflection pairs
+successive side trees. The first bit inside the side tree
+changes to its complement, and the remaining bits agree.
+Together with a preference for zero at each fork, this gives
+both orientations of inclusion. In particular every zero can
+be deleted from a split address.
+
+Deletion and changing one to zero do not suffice. The address
+00000010 (19/22) forces 11 (2/5) by a circle but has only
+one turn. There is an additional rule 010 to 11. The two
+cells here have adjacent indices. Tests with all words through
+length ten found no circle comparison outside the closure
+of these three rules. In the dual tree, project two paired
+triangles onto the path joining the old root to its reflection.
+If the attachments differ, the extra path has a turn after
+the first divergent letter, including the departure from the
+path. This gives the reduction even when both of the first
+two required letters are one.
+
+## Aligning two neighborhoods
+
+A second comparison concerns distinct locations, including
+different rows. For comparable scaled parent denominators
+align the two endpoint columns. If the normalized denominators
+agree up to a common dilation, the two rows have the same
+local Farey grid in the limit. A strict price bias should
+order all selections on this grid. Retest just the differences
+in a large finite window. The unpaid interactions across the
+window ends grow logarithmically at worst, and a second cut
+through the sparse differences should make that error vanish.
+
+For different limiting ratios the two poles in a common chart
+differ. A possible additional test is to exchange a component
+of the difference of the harmonic fields. The count is
+preserved across the two rows if whole ideal triangles change
+sides. Before invoking such a test one must control the ends
+at both poles and justify the change of domains and energies.
