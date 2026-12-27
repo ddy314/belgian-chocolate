@@ -49,18 +49,18 @@ The [fixed-order procedure](research/thm-fixed-order.md)
 admits [polynomial bit approximations](research/thm-price-defect.md)
 of error $O_\gamma(n^{-2-\gamma})$ for every $0<\gamma<8/51$.
 For width $2^{-p}$ there is a [dynamic program](research/thm-profile-search.md)
-using $\operatorname{poly}(\log(n+1))\exp(O(p^4))$ bit operations.
+using $\operatorname{poly}(\log(n+1))\exp(O(p^3))$ bit operations.
 The [quasipolynomial enumeration](research/thm-quasi-search.md)
-uses $\exp(O(\log^6(n+1)))\operatorname{poly}(n,p)$ bit operations.
+uses $\exp(O(\log^5(n+1)))\operatorname{poly}(n,p)$ bit operations.
 It also lists all possible winners, allowing extra candidates.
 
 The [exact selector](research/thm-bit-selector.md) writes
 a quadratic system with a single nonsingular real solution
-in a specified box in $\exp(O(\log^6(n+1)))$ bit time.
+in a specified box in $\exp(O(\log^5(n+1)))$ bit time.
 Its coordinates include the threshold, a normalized extremizer,
 the first winning tree and the number of winners. Printing the
 tree as ordinary bits still involves up to
-$O(\log^6(n+1))$ [integer-circuit signs](research/thm-tree-circuits.md).
+$O(\log^5(n+1))$ [integer-circuit signs](research/thm-tree-circuits.md).
 The [general bound including signs](research/thm-circuit-search.md)
 is $2^{O(n)}$ bit operations in polynomial space.
 

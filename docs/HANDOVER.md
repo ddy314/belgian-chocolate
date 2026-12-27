@@ -142,9 +142,9 @@ analytic proofs independent of the finite certificates.
 ## Open question · Printing the exact winning tree
 
 The [exact selector](../research/thm-bit-selector.md)
-takes $\exp(O(\log^6(n+1)))$ bit operations for a single
+takes $\exp(O(\log^5(n+1)))$ bit operations for a single
 isolated real solution representing all outputs. To print the tree
-as ordinary bits the same work suffices up to $O(\log^6(n+1))$
+as ordinary bits the same work suffices up to $O(\log^5(n+1))$
 nonadaptive integer signs. Their bit cost still leaves a general
 bound of $2^{O(n)}$ in polynomial working space.
 
