@@ -197,10 +197,19 @@ For uniqueness beyond the table, there are four further routes.
   alternating pattern there is impossible even for
   [sufficiently close competitors](thm-four-gap.md). More generally
   [the highest and lowest prefix differences](thm-prefix-return.md)
-  each occur just once around the cycle of exclusive splits.
+  each occur just once around the cycle of exclusive splits. A
+  repeated extremum costs a power of the size by the
+  [distances between opposite turns](lem-rival-distance.md).
   This [limits the number of ties](lem-prefix-rank.md) and gives
   [a unique nearby crossing](thm-prefix-crossing.md) when
-  the sorted lists are coordinatewise ordered. The stronger
+  the sorted lists are coordinatewise ordered.
+  At the two extremal gaps the
+  [common marked roots](thm-cyclic-marks.md) move in opposite
+  directions. At an exterior extremum the comparison orders the
+  gains at every positive argument. The [ratio of two opening
+  derivatives](thm-global-crossing.md) extends the single crossing
+  to the entire center interval for ordered winners, including
+  interlaced changes. The stronger
   [quasipolynomial bound on all ties](thm-quasi-search.md)
   follows from a [separate interaction comparison](lem-independent-changes.md).
 
@@ -214,8 +223,8 @@ particular [reported configuration](index-candidates.md).
 
 ## Next Steps
 
-Beyond 2048, at a skipped size, can the single crossing for two separated
-difference sets occur **at zero** for two winners? Even one
+Beyond 2048, at a skipped size, can the single crossing for two ordered
+lists occur **at zero** for two winners? Even one
 removed and one added split gives this question. The cyclic criterion
 still permits even the two consecutive positive and two consecutive
 negative steps of $++--$. The [failure of greedy refinement](fail-greedy.md)

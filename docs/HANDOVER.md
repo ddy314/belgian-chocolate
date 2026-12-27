@@ -187,7 +187,15 @@ and one added split at separate vertices. The
 [slope estimate](../research/lem-crossing-gap.md) control the
 crossing but allow its location to be zero. For larger differences
 check the [cyclic prefix criterion](../research/thm-prefix-return.md)
-before using the [ordered-prefix argument](../research/thm-prefix-crossing.md).
+and [turn separations](../research/lem-rival-distance.md).
+For ordered lists the [ordered-prefix argument](../research/thm-prefix-crossing.md)
+gives a positive slope difference. The
+[global test](../research/thm-global-crossing.md) gives a single
+crossing even for interlaced changes. At equality the two
+[positive controllers](../research/thm-cyclic-marks.md) are
+strictly ordered on the positive real axis. The problem leaves
+their values free. When the ordinary prefixes have both signs,
+common marked roots in the two extremal gaps move oppositely.
 A general proof must also handle unordered prefixes and any
 finite range excluded by eventual estimates. Do not assume
 [nested winners](../research/fail-greedy.md) or that the
