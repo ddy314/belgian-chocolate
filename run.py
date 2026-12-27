@@ -16,6 +16,7 @@ EXTENDED = {
     "early": "check_early.py",
     "twenty-one": "check_twenty_one.py",
     "parity": "check_parity.py",
+    "native": "check_native.py",
     "even": "check_even.py",
     "uniform": "check_uniform.py",
 }

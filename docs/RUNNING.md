@@ -81,12 +81,23 @@ PASS angular bounds 704 15234 13222 47993831739 11
 PASS all odd caps from 87
 ~~~
 
-The [floating iteration](../scripts/height_seed.hpp) finds
-centers and two columns. The [native test](../scripts/height_boxes.cpp)
-uses only ball enclosures for the [contraction and inverse
-bounds](../research/lem-structured-box.md). Candidate selection
-and the final angular inequalities use integer arithmetic.
+The [mixed precision iteration](../scripts/height_mixed.hpp)
+finds centers and two columns with the
+[structured solver](../scripts/height_seed.hpp). The
+[native test](../scripts/height_boxes.cpp) verifies the
+[contraction and inverse bounds](../research/lem-structured-box.md)
+with [integer error bounds](../research/lem-integer-box.md)
+in the pair loop and Arb enclosures in each row. Candidate
+selection and the final angular inequalities use integer arithmetic.
 The program does not read previous outputs or local search data.
+
+Run `.venv/bin/python run.py native` for a
+[cross-check](../scripts/check_native.py) of all output intervals
+on 66 trees through 512 vertices, plus two malformed inputs.
+This is a regression test. The proof of the error bounds is
+independent of the sample. Set `CHOCOLATE_REFERENCE=1` for the
+`even` or `uniform` command to use binary128 refinement and
+direct Arb evaluation of all pairs instead.
 
 ## Even winners through 2048
 

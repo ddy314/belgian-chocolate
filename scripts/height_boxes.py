@@ -20,16 +20,21 @@ POSITION = 10**11
 HEIGHT = 10**16
 
 
-def compile_solver():
+def compile_solver(reference=None):
     BUILD.mkdir(exist_ok=True)
     with TemporaryDirectory(dir=BUILD) as folder:
         dest = Path(folder) / "libheight_boxes.so"
-        subprocess.run([os.environ.get("CXX", "g++"), "-std=gnu++17", "-O3", "-fPIC",
+        subprocess.run([os.environ.get("CXX", "g++"), "-std=gnu++17", "-O3", "-march=native", "-fPIC",
                         "-shared", str(HERE / "height_boxes.cpp"), "-o", str(dest),
                         "-lflint", "-lquadmath"], check=True)
         lib = ct.CDLL(str(dest))
     lib.guess.argtypes = [ct.c_int] + [ct.c_void_p]*4
     lib.certify.argtypes = [ct.c_int] + [ct.c_void_p]*5
+    lib.certify_reference.argtypes = lib.certify.argtypes
+    if reference is None:
+        reference = os.environ.get("CHOCOLATE_REFERENCE") == "1"
+    if reference:
+        lib.certify = lib.certify_reference
     return lib
 
 
@@ -59,7 +64,7 @@ class Trees:
         self.lib = solver
         self.values = tuple(sorted([Fraction(0), Fraction(1), *sequence]))
         self.n = len(self.values)
-        require(3 <= self.n <= 2400 and len(set(self.values)) == self.n, "distinct marks")
+        require(3 <= self.n <= 16384 and len(set(self.values)) == self.n, "distinct marks")
         require(self.values[0] == 0 and self.values[-1] == 1, "unit interval")
         idx = {v: i for i, v in enumerate(self.values)}
         self.seq = [idx[v] for v in sequence]
