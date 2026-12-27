@@ -15,10 +15,10 @@ of the results and the next checks.
 
 | Target | Result | Further question |
 |---|---|---|
-| [All fixed orders](research/main-fixed-order.md) | [One selector for both parities](research/thm-common-selector.md), [subexponential exact candidate search](research/thm-fixed-order.md) and [dynamic programming at any precision](research/thm-profile-search.md) | Can the [exact bit bound](research/thm-exact-bits.md) be made subexponential? |
-| [Charles–Boston configurations](research/main-structure.md) | [The even factor family](research/conj-configuration.md), [the four exceptional odd caps](research/thm-exceptional-odd.md) and [all equality cases](research/thm-parity.md) | Is the maximizing ordered tree unique at every even cap? |
+| [All fixed orders](research/main-fixed-order.md) | [One selector for both parities](research/thm-common-selector.md), [quasipolynomial enumeration](research/thm-quasi-search.md) and [a quasipolynomial bit algorithm for an isolated solution](research/thm-bit-selector.md) | Can one print a winning tree in subexponential bit time including [integer signs](research/thm-tree-circuits.md)? |
+| [Charles–Boston configurations](research/main-structure.md) | [The even factor family](research/conj-configuration.md), [the four exceptional odd caps](research/thm-exceptional-odd.md) and [unique winners on many sizes](research/thm-periodic-orders.md) | Is the maximizing ordered tree unique also at every [skipped size](research/thm-skipped-orders.md)? |
 | [Order six](research/main-six.md) | [Exact lower](research/con-order-six.md) and [upper](research/conj-six.md) bounds for the full class and a [linear distance bound](research/thm-linear-stability.md) | What is the sharp constant for the distance to the two limits? |
-| [Order versus accuracy](research/main-asymptotic.md) | [Exact constant](research/thm-leading-constant.md), [power saving](research/thm-power-saving.md) and [exact adjacent increments in the limit](research/thm-increment-limit.md) | What is the next term on the even subsequence? |
+| [Order versus accuracy](research/main-asymptotic.md) | [Two-term expansion and inverse](research/thm-second-term.md), [sign of the correction](research/lem-second-sign.md) and [adjacent increments with an error bound](research/thm-local-price.md) | What happens at scale $n^{-3/2}$? |
 
 ## Reading the results
 
@@ -40,7 +40,14 @@ of the results and the next checks.
   test a single projected map by [linear inequalities](research/thm-odd-lift.md).
 - For the leading term follow the [price proof](research/thm-price-limit.md)
   and the [passage to a fixed budget](research/thm-leading-constant.md).
-  For a finer scale read the [local law at rational points](research/thm-rational-law.md).
+  For the correction read the [finite part](research/thm-farey-second.md),
+  [physical price expansion](research/thm-price-second.md) and
+  [proof at fixed order](research/thm-second-term.md).
+- For uniqueness, see the [price gap](research/lem-price-gap.md),
+  [periodic count](research/thm-periodic-orders.md),
+  [incident splits](research/thm-incident-order.md),
+  [reflection](research/thm-mirror-order.md) and
+  [cyclic comparison](research/thm-prefix-return.md).
 - For the [reported configurations](research/index-candidates.md),
   distinguish the multiplicity lists, actual witnesses and optimality.
   At cap twenty the [worked example](research/con-twenty.md) and

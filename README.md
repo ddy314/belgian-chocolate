@@ -46,19 +46,23 @@ The strict perturbation gives a controller for every smaller
 positive parameter.
 
 The [fixed-order procedure](research/thm-fixed-order.md)
-uses [subexponential candidate generation](research/thm-tree-search.md)
-and a polynomial-time enclosure in the order. For a prescribed
-width $2^{-p}$ there is a separate [dynamic program](research/thm-profile-search.md)
+admits [polynomial bit approximations](research/thm-price-defect.md)
+of error $O_\gamma(n^{-2-\gamma})$ for every $0<\gamma<8/51$.
+For width $2^{-p}$ there is a [dynamic program](research/thm-profile-search.md)
 using $\operatorname{poly}(\log(n+1))\exp(O(p^4))$ bit operations.
-At high precision [each tree](research/thm-tree-bits.md) takes
-polynomial bit time in $n,p$. There are at most
-$\exp(O(n^{767/768}\log n))$ candidates to compare.
-[Exact comparisons](research/thm-tree-circuits.md) reduce to
-signs of short integer circuits. The [full search](research/thm-circuit-search.md)
-uses subexponentially many integer operations and signs.
-A separate implementation uses polynomial space and $2^{O(n)}$
-bit operations. Whether the total bit cost can be made
-subexponential remains open.
+The [quasipolynomial enumeration](research/thm-quasi-search.md)
+uses $\exp(O(\log^6(n+1)))\operatorname{poly}(n,p)$ bit operations.
+It also lists all possible winners, allowing extra candidates.
+
+The [exact selector](research/thm-bit-selector.md) writes
+a quadratic system with a single nonsingular real solution
+in a specified box in $\exp(O(\log^6(n+1)))$ bit time.
+Its coordinates include the threshold, a normalized extremizer,
+the first winning tree and the number of winners. Printing the
+tree as ordinary bits still involves up to
+$O(\log^6(n+1))$ [integer-circuit signs](research/thm-tree-circuits.md).
+The [general bound including signs](research/thm-circuit-search.md)
+is $2^{O(n)}$ bit operations in polynomial space.
 
 ## Structure and parity
 
@@ -82,20 +86,38 @@ subexponential remains open.
   the problem to [a finite set of splits](research/thm-split-universe.md).
   [Joint bounds on the angles](research/lem-angle-envelopes.md)
   exclude all surviving families.
+* At [many even orders](research/thm-periodic-orders.md) one can
+  print the unique winning tree in polynomial bit time, including
+  all comparisons. For each $\eta>0$, the algorithm certifies
+  $\Omega_\eta(M^{3/4-\eta})$ distinct sizes $m$ in every sufficiently
+  large $[M,2M]$. The [order at each vertex](research/thm-incident-order.md),
+  [reflection across the midpoint](research/thm-mirror-order.md) and
+  [unique cyclic extrema](research/thm-prefix-return.md) constrain
+  ties. Uniqueness at every even order is open.
 
 ## Exact asymptotics
 
 With $N(\varepsilon)$ the least sufficient order for a strict
 parameter above $\delta^*-\varepsilon$, the
-[leading constant](research/thm-leading-constant.md) and the
-[marginal law](research/thm-increment-limit.md) give
+[second term](research/thm-second-term.md) is the same on
+both parities. For each $\eta>0$,
 
 $$
-\lim_{n\to\infty} n(\delta^*-\delta_n^*)
-=\lim_{\varepsilon\downarrow0}\varepsilon N(\varepsilon)
-=\lim_{m\to\infty}2m^2(\delta_{2m+2}^*-\delta_{2m}^*)
-=\mathcal C.
+\begin{aligned}
+\delta^*-\delta_n^*
+ &= \mathcal C/n+\mathcal D/n^{4/3}+O_\eta(n^{-3/2+\eta}),\\
+N(\varepsilon)
+ &= \mathcal C/\varepsilon+
+    \mathcal D\mathcal C^{-1/3}\varepsilon^{-2/3}
+     +O_\eta(\varepsilon^{-1/2-\eta}).
+\end{aligned}
 $$
+
+The coefficient $\mathcal D$ is [strictly negative](research/lem-second-sign.md).
+The [finite part over reduced fractions](research/thm-farey-second.md)
+has half weight at both endpoints. The ratio
+$\mathcal D/\mathcal C^{2/3}$ admits
+[polynomial bit evaluation](research/thm-second-bits.md).
 
 The [formula for $\mathcal C$](research/main-asymptotic.md)
 combines a universal half-plane capacity integral with the geometry
@@ -103,8 +125,9 @@ of the [unrestricted domain](research/thm-global.md). It admits
 [certified evaluation](research/lem-constant-evaluation.md) independently
 of the finite thresholds. The [geometric factor](research/thm-circular-bits.md)
 takes polynomial bit time in the requested number of bits.
-There is a [power remainder](research/thm-power-saving.md)
-in the first two limits and a [sharp local length law](research/thm-rational-law.md)
+The [adjacent even increment](research/thm-local-price.md)
+is $\mathcal C/(2m^2)+O_\eta(m^{-2-10/39+\eta})$.
+There is a [sharp local length law](research/thm-rational-law.md)
 at rational vertices of optimal trees.
 
 ## Finite results and checks

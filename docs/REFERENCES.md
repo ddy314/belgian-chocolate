@@ -62,3 +62,30 @@ E. Allender, P. Bürgisser, J. Kjeldgaard-Pedersen and P. Bro Miltersen (2009). 
 ## Submodular minimization
 
 A. Schrijver (2000). [A Combinatorial Algorithm Minimizing Submodular Functions in Strongly Polynomial Time](https://doi.org/10.1006/jctb.2000.1989). Journal of Combinatorial Theory, Series B 80, 346–355. [Author archive](https://ir.cwi.nl/pub/2108/2108D.pdf). We use the minimization theorem for a real-valued submodular function on a finite power set with a value oracle. It bounds the number of oracle calls and arithmetic operations. Costs of providing the values and performing exact real comparisons require separate analysis.
+
+## Modular inverses
+
+V. Blomer, M. S. Risager and I. E. Shparlinski (2025).
+[Triple sums of Kloosterman sums and the discrepancy of modular inverses](https://doi.org/10.1112/jlms.70291).
+Journal of the London Mathematical Society 112(3), e70291.
+We use [arXiv:2411.17823v3](https://arxiv.org/pdf/2411.17823v3),
+§4.3, Lemma 4.3 and the kernels in (4.3)–(4.4). These give the
+level-one Kuznetsov formula for either sign and the spectral large
+sieve on a unit interval, including the continuous spectrum. The
+[estimate for translated functions](../research/lem-inverse-average.md)
+below uses both inputs with a smooth modulus cutoff. It is a
+separate deduction for cell energies depending on the modulus.
+
+## Rational points near a surface
+
+J.-J. Huang (2020). [The density of rational points near hypersurfaces](https://arxiv.org/abs/1711.01390v4).
+Duke Mathematical Journal 169, 2045–2077.
+We use [arXiv:1711.01390v4](https://arxiv.org/pdf/1711.01390v4),
+Theorem 1 with (1.1) and (1.11), for smooth surface patches
+in three dimensions with nonzero Gaussian curvature. In
+[the slope packing estimate](../research/lem-slope-packing.md)
+the distance is $O(Q^{-2})$ and the common denominator is at
+most $2Q$. The section checks curvature and recovers the
+two fractions from a single projective point. The
+[product argument](../research/lem-ratio-product.md) for
+approximate rational ratios is separate.
