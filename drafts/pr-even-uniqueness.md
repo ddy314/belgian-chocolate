@@ -239,3 +239,31 @@ this seam. In a check on a symmetric four-leaf tree the margin
 is positive. The underlying conditional harmonic ratio can
 be nonmonotone on the old lower semicircle, so pointwise
 ordering of the data on that entire arc is not assumed.
+
+## The number of possible ties
+
+In a spatial subdivision, suppose two competitors use equal counts
+on both sides of every cut, even in bands at geometrically decreasing
+distances from those cuts. Their internal opposite-sign interactions
+then dominate the sum of the interactions across different cells.
+To see the scaling, for a band of width $\eta r$ at distance $r$
+containing $a$ changes of each sign the internal sum is at least
+$a^2/(\eta r)^2$. Against a band of width $\eta s$ at another cell
+the off-diagonal kernel, normalized by these square roots, is at
+most $4\eta^2 rs/d^2$ for a separation $d\ge r+s$. Its row sum
+is $O(\eta)$ by integration over the disjoint bands. Both sides of
+each cell are used separately. This controls a simultaneous
+replacement by unions and intersections whenever the numbers of
+changes can be signed to sum to zero. It does not control the
+number of remaining cells if the few unbalanced counts carry
+most of the interaction.
+
+Instead use the existing path representation, improving the cost
+of a state at a cut. The loss of a factor $p$ in the number of
+height pieces comes from bounding a function between two lower arcs
+by an escape probability. The datum is zero on both of these arcs.
+One may reflect oddly any number of times. Each required reflection
+decreases hyperbolic distance from the point above the cut and
+belongs to the extended integral modular group. This permits a disk
+with radius independent of the error tolerance at a given height,
+even when the vertical line runs through a very thin cusp.
