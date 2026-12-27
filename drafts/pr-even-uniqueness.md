@@ -42,3 +42,42 @@ one optimal chain passes through every size.
 
 Record uniform implications and finite checks separately. Check the
 equality cases, the structure map, the threshold index and the handover.
+
+## A conditional bound and a check at 981 more sizes
+
+For each later split choose a few earlier nonancestors. If some of
+these are absent, remove them with their descendants from the base
+for its charge. This base still contains the actual preceding set.
+The bound is therefore valid with all omitted interactions, and
+splits in different connected components of the resulting graph
+can be optimized by count. All unlisted splits can be charged on
+the union of the actual base with the whole height chain. This
+allows use of the high split estimate whatever the initial height.
+There is no odd-order or price-attainment assumption.
+
+With 1110 listed splits treated conditionally, the 2389-prefix
+replay and an additional 856 interval evaluations isolate one
+winner at every even cap from 88 through 2048. From the same
+intervals a second search built parents by modular inversion
+and counted the 937 singleton components separately by sorting.
+Using a cutoff 500000 units below the final winning lower bound,
+this search returned 1107 trees, at most eight per size.
+The first search uses a trial lower bound, keeps 1133 trees and
+has the same winner throughout.
+
+At 1224 the first two trees differ only in the choice of
+$19/35$ over $4/35$. The log-height gap lies between
+$468236$ and $468806$ units of $10^{-16}$. This is an example
+of the outstanding single exchange problem at the original
+center. No prefix assumption is valid over the entire range.
+At 164, exactly the pair of exchanges in F-GREEDY gives the
+winning tree. At 1138 the preceding winner loses three splits
+and gains four.
+
+## Limits of these arguments
+
+A common height need not force equality of all marked positions
+by the invertible Jacobian of an individual tree. Even with a
+simple transverse zero, the exceptional set for the moving
+center may contain zero. A general argument is still needed at
+fixed center. The finite proof uses no separation conjecture.
