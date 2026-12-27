@@ -88,6 +88,35 @@ bounds](../research/lem-structured-box.md). Candidate selection
 and the final angular inequalities use integer arithmetic.
 The program does not read previous outputs or local search data.
 
+## Even winners through 2048
+
+With the same compiler and packages run
+`.venv/bin/python run.py even` for the
+[comparison from 88 through 2048](../research/thm-even-range.md).
+This replays the fraction count, height ceiling and 2389 prefix
+certificates. The [program](../scripts/check_even.py) then bounds
+all competitors using [conditional charges](../research/lem-conditional-charges.md).
+Expect the following lines after the prefix checks.
+
+~~~text
+conditional increments 116 155 273
+components 1002 65 10 outside charge 21597314054
+tree comparisons 440 143 1133 11
+closest gap 1224 468236 468806 19/35 4/35
+nonnested steps 44 (164, 1) (1138, 3)
+PASS unique even winners 88 2048 981
+~~~
+
+The output `build/even-winners.tsv` gives the cap, lower and
+upper endpoints of the winning log height, the upper bound on
+all other log heights, and the deleted and inserted mediants
+relative to the previous winner. A dash denotes the empty set.
+All three height columns use $10^{-16}$ as the unit for
+$g=\log(\alpha/\sqrt3)$. Start with the first 42 entries of
+[the earlier list](../scripts/split_chain.txt) at cap 86.
+The `all` replay reuses the certified prefixes in memory for
+the high odd orders and the even comparison.
+
 Run **all** checks, including the independent 21/22 replay,
 from a clean checkout with the same dependencies by using
 

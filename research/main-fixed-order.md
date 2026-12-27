@@ -63,7 +63,9 @@ quantifier elimination.
    [parity selector](thm-common-selector.md) directly or the
    [colored polygon](thm-tree-factors.md) at even orders.
 2. The [threshold table](index-thresholds.md) identifies
-   the even winners through 86. For any larger order one
+   the even winners through 86. The
+   [conditional split comparison](thm-even-range.md) gives
+   the next 981 winners through 2048. For any larger order one
    needs only the even cap $2\lfloor n/2\rfloor$.
    The [height gap and angle bounds](thm-high-ties.md)
    exclude all primitive odd maxima. The independent

@@ -166,8 +166,14 @@ give this pairwise bound.
 
 ## Open question · Uniqueness at a prescribed even cap
 
-The first cap beyond the consecutive certificates is 88. For
-large $m$ consider two trees with $G\ge G_m-m^{-3}$.
+The [consecutive certificates](../research/thm-even-range.md)
+now reach 2048. The next even cap is 2050. To extend this check
+use the [conditional charges](../research/lem-conditional-charges.md)
+and recheck the upper bound for every split outside the list.
+The closest comparison in the range from 88 to 2048 exchanges
+$4/35$ and $19/35$ at 1224.
+
+For large $m$ consider two trees with $G\ge G_m-m^{-3}$.
 [Incident order](../research/thm-incident-order.md) rules out
 opposite changes with a shared endpoint of the parent intervals.
 [Mirror order](../research/thm-mirror-order.md) forces each reflected

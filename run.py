@@ -16,6 +16,7 @@ EXTENDED = {
     "early": "check_early.py",
     "twenty-one": "check_twenty_one.py",
     "parity": "check_parity.py",
+    "even": "check_even.py",
     "uniform": "check_uniform.py",
 }
 
@@ -26,10 +27,15 @@ def main():
                         nargs="?", default="check")
     target = parser.parse_args().target
     for name, script in (CHECKS | EXTENDED).items():
+        if target == "all" and name == "uniform":
+            continue  # Replayed by the even check with the same certified chain.
         if target in ("all", name) or (target == "check" and name in CHECKS):
             if target == "all":
                 print(f"Running {name}", flush=True)
-            subprocess.run([sys.executable, str(ROOT / "scripts" / script)], cwd=ROOT, check=True)
+            cmd = [sys.executable, str(ROOT / "scripts" / script)]
+            if target == "all" and name == "even":
+                cmd.append("--with-uniform")
+            subprocess.run(cmd, cwd=ROOT, check=True)
 
 
 if __name__ == "__main__":
