@@ -350,3 +350,38 @@ of the difference of the harmonic fields. The count is
 preserved across the two rows if whole ideal triangles change
 sides. Before invoking such a test one must control the ends
 at both poles and justify the change of domains and energies.
+
+## A threshold at each limiting denominator ratio
+
+Write $E$ for an arbitrary split interval with parent denominators
+$q,r$, mediant $x$ and
+$\lambda=qr(q+r)^2/(w(x)R^4)$. On the ray $q/(q+r)\to t$
+the two possible statuses give closed sets of limiting values of
+$\lambda$. An absence at a strictly lower value than a presence
+would give two limiting grids which agree after dilation. In
+the common coordinate the costs per split are different.
+
+Index the leaves of the stronger limit which the weaker one
+subdivides. Their lengths are uniformly bounded. For long
+leaves, pass along a diagonal to an incident vertex of vanishing
+scaled denominator and apply L-ARM-PRECISION. The two terminal
+positions would be ordered the wrong way. Thus whole refinements
+can be tested on any finite set of indices with errors bounded by
+the sum of inverse squared distances across its cut. Retesting
+on [-L,L] first bounds the total number of disagreements there by
+a logarithm. Averaging the radius from L to 2L then contradicts
+even a single disagreement. Every radius here is taken only
+after the limit to a common lattice.
+
+At rational $t=a/(a+b)$ the lattice is periodic. A minimizer of
+the one-period problem also minimizes against every finite
+modification. To pass to longer periods sort all translates
+in the split lattice by union and intersection, and to test a
+finite change repeat it at widely spaced periods. Hence the
+threshold is the ordinary transition price for a particular
+split of the one-period problem, multiplied by $ab(a+b)^2$.
+In particular the middle ratio uses the first transition,
+from the unsplit cell to two equal halves. The law specifies
+a common continuous boundary on which all opposite choices
+of two tied winners must concentrate. It does not decide
+rounding on the boundary.
