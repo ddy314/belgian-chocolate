@@ -74,6 +74,12 @@ omissions](lem-conditional-charges.md) extends the comparison
 the new winner drops at least one previous split. A
 [fixed set of 1860 splits](lem-forced-prefix.md) occurs in
 every winning tree from cap 4096 onward.
+This includes a reference tree on which the
+[range of possible tips](lem-tip-span.md) and the
+[payoff on a reflected slit](lem-reflected-bank.md)
+can be bounded explicitly. As a result, [every winner at
+every even order](thm-sorted-halves.md) contains the reflection
+of every one of its left splits on the right.
 The two smaller calculations use a [relative error test](lem-tree-box.md)
 for each candidate. The [smaller cases](thm-ten-twelve.md) also
 have explicit [tables of centers](index-tree-boxes.md).

@@ -92,8 +92,11 @@ is $2^{O(n)}$ bit operations in polynomial space.
   print the unique winning tree in polynomial bit time, including
   all comparisons. For each $\eta>0$, the algorithm certifies
   $\Omega_\eta(M^{3/4-\eta})$ distinct sizes $m$ in every sufficiently
-  large $[M,2M]$. The [order at each vertex](research/thm-incident-order.md),
-  [reflection across the midpoint](research/thm-mirror-order.md) and
+  large $[M,2M]$. At [every even cap](research/thm-sorted-halves.md)
+  each split to the left of the midpoint is also present in
+  reflection on the right. Two winners would have to differ
+  in their multisets of distances from the midpoint.
+  The [order at each vertex](research/thm-incident-order.md) and
   [unique cyclic extrema](research/thm-prefix-return.md) constrain
   ties. Uniqueness at every even order is open.
 

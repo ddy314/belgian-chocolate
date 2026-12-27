@@ -131,6 +131,28 @@ $g=\log(\alpha/\sqrt3)$. Start with the first 42 entries of
 The even and high odd comparisons each build and certify
 their own ordered list.
 
+## Reflection at every order
+
+With the same dependencies run
+`.venv/bin/python run.py mirror` for the
+[reference comparison](../scripts/check_mirror.py).
+It certifies two trees, with 512 and 4039 splits, checks the
+[upper tail and radial turn](../research/lem-tip-span.md),
+and follows the central inverse on the
+[reflected radius](../research/lem-reflected-bank.md).
+
+~~~text
+PASS reference ceiling 52426 finite prices
+PASS reference turn, value and pole 98
+PASS seam continuation 641 disks and 601 lower bounds
+~~~
+
+The [sorting theorem](../research/thm-sorted-halves.md) also
+uses the earlier winners and the forced prefix from the
+`even` check.
+
+## Complete replay
+
 Run **all** checks, including the independent 21/22 replay,
 from a clean checkout with the same dependencies by using
 

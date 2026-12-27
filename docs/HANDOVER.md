@@ -175,6 +175,10 @@ $15/56$ and $76/87$ at 3152.
 At every cap $2m\ge4096$ keep the
 [compulsory prefix](../research/lem-forced-prefix.md) of 1860 splits.
 It applies even at sizes skipped by pricing.
+At [every even cap](../research/thm-sorted-halves.md), a
+winner is determined by the multiset of distances of its
+splits from the midpoint. Ties with the same multiset,
+including any purely reflected exchange, are excluded.
 
 For large $m$ consider two trees with $G\ge G_m-m^{-3}$.
 [Incident order](../research/thm-incident-order.md) rules out

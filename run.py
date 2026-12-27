@@ -18,6 +18,7 @@ EXTENDED = {
     "parity": "check_parity.py",
     "native": "check_native.py",
     "even": "check_even.py",
+    "mirror": "check_mirror.py",
     "uniform": "check_uniform.py",
 }
 

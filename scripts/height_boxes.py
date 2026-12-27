@@ -117,11 +117,11 @@ class Trees:
                 continue
         raise ValueError(f"no insertion at {self.values[marks[i]]}")
 
-    def blocks(self):
+    def blocks(self, max_block=48):
         """Get starting guesses at sparse prefixes for independent sweeps."""
         a, ref = 0, None
         while a < len(self.seq):
-            b = min(a+max(1, min(48, a//4)), len(self.seq))
+            b = min(a+max(1, min(max_block, a//4)), len(self.seq))
             while True:
                 marks = sorted([0, self.n-1] + self.seq[:b])
                 if b == a+1:
